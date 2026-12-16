@@ -69,8 +69,8 @@ $n = 422$ & 1,82 & 0,063 \\
 
 O efeito estimado encolheu para menos de um sexto à medida que a amostra
 cresceu, quando o esperado, para um efeito real, seria a estabilização do ponto
-com estreitamento do intervalo. O achado que teria sido publicado como
-significativo em 2026, $p = 0{,}040$, isolado, dissolveu-se como a teoria prevê para uma descoberta falsa. O controle de Benjamini-Hochberg
+com estreitamento do intervalo. O achado que, isolado, teria sido publicado como
+significativo em 2026 ($p = 0{,}040$) dissolveu-se como a teoria prevê para uma descoberta falsa. O controle de Benjamini-Hochberg
 já o rejeitava quando apareceu.
 
 \subsection*{O que a extração por modelo de linguagem entregou}
@@ -105,8 +105,8 @@ testes de regressão, é a leitura que melhor reproduz o que o tribunal declara.
 
 \subsection*{A auditoria da variável dependente}
 
-A pesquisa enfrentou dois defeitos de extração em sentidos opostos, um
-que acrescentava ao texto um bloco decisório que não era do tribunal, e
+A pesquisa enfrentou dois defeitos de extração em sentidos opostos: um
+que acrescentava ao texto um bloco decisório que não era do tribunal; e
 outro, introduzido pela própria rotina escrita para removê-lo, que
 truncava documentos legítimos ao confundir citação de precedente com
 rodapé do sistema. Ambos afetavam diretamente a variável dependente, e
@@ -120,11 +120,11 @@ plausíveis.
 Duas recomendações se impõem, e excedem o caso concreto:
 
 \begin{enumerate}
-\item nenhuma regra de extração deve ancorar-se em posição relativa no
+\item Nenhuma regra de extração deve ancorar-se em posição relativa no
 texto (``o último marcador'', ``o bloco final'') sem uma âncora de
 identidade que a valide. No caso, a exigência de casamento com o número
 do processo eliminou dois defeitos opostos de uma vez.
-\item adote-se um controle externo barato e disponível em qualquer
+\item Adote-se um controle externo barato e disponível em qualquer
 acórdão, comparando o desfecho lido no dispositivo com o resultado que a
 ementa declara. Essa medida acusou os dois defeitos antes que qualquer
 teste fosse computado, e a magnitude da queda de concordância que ela
@@ -144,7 +144,7 @@ taxa de acolhimento entre precedentes semelhantes.
 
 Governar pelo limite inferior é o que torna a regra conservadora. O tópico de
 competência tem 50,0\% de acolhimento, taxa que parece equilibrada, mas
-limite inferior de 29,9\%, e não autoriza linguagem forte. Aplicada ao corpus,
+limite inferior de 29,9\%, e, por isso, não autoriza linguagem forte. Aplicada ao corpus,
 a calibração classifica seis tópicos como controvertidos e dois como
 minoritários: nenhum autoriza expressão peremptória. O sistema emite, além da faixa, a lista de expressões
 vedadas, que é injetada na etapa de redação e verificada depois.
@@ -154,7 +154,7 @@ todos os tópicos de mérito caíam em ``controvertido'' \emph{por falta de base
 e a escala não discriminava: emitia sempre o mesmo veredicto, qualquer que fosse
 a tese. Com 422, dois tópicos recebem faixa \emph{minoritário} sustentada por evidência real (um com $n = 59$, outro com limite superior em 43,0\%), e nenhum fica sem base empírica. A escala passou a fazer o que foi desenhada para
 fazer: distinguir. E permaneceu conservadora onde deve ser, pois nenhum tópico
-alcançou faixa superior a ``controvertido'' mesmo com a amostra multiplicada por
+alcançou faixa superior a ``controvertido'', mesmo com a amostra multiplicada por
 sete.
 
 O mecanismo converte incerteza estatística em restrição de linguagem jurídica, e é essa tradução, e não a predição de desfechos, a ponte que o trabalho
@@ -196,7 +196,7 @@ O par de defeitos documentado no Capítulo~\ref{cap:resultados} não é peculiar
 TJCE nem ao e-SAJ. Qualquer pesquisa que extraia desfecho por regra textual de
 documentos judiciais está exposta ao mesmo tipo de falha, e a experiência aqui
 relatada sugere um protocolo mínimo: âncora de identidade em toda regra
-posicional, controle externo do rótulo contra a ementa, e caso de regressão
+posicional, controle externo do rótulo contra a ementa e caso de regressão
 nomeado para cada defeito corrigido, de modo que a correção de um erro não
 introduza silenciosamente o seguinte, que foi precisamente o que ocorreu neste
 trabalho e o que os testes passaram a impedir.
@@ -216,7 +216,7 @@ de raspagem recebeu apenas o formulário vazio.
 \item[Composição do colegiado.] A lista de participantes não consta dos
 documentos publicados. O trabalho não afirma quantos desembargadores
 participaram de cada julgamento.
-\item[Cobertura do campo de votação.] Identificado em 23,2\% do corpus, o que
+\item[Cobertura do campo de votação.] O campo foi identificado em 23,2\% do corpus, o que
 restringe as análises de unanimidade ao caráter indicativo.
 \item[Qualidade do agrupamento.] A silhueta de 0,018 indica grupos pouco
 separados no espaço textual, com um tópico concentrando 257 dos 426 acórdãos
@@ -224,7 +224,7 @@ agrupados. Os
 tópicos organizam o material de modo exploratório; não constituem taxonomia
 dogmática.
 \item[Tendência temporal.] Há queda da taxa de acolhimento ao longo da série
-(razão de chances de 0,887 por ano) e ela \emph{sobrevive} ao controle de
+(razão de chances de 0,887 por ano), e ela \emph{sobrevive} ao controle de
 multiplicidade ($q = 0{,}036$). O que não se pode afirmar é a sua causa: a explicação concorrente (mudança na composição por classe recursal, que é o outro achado sobrevivente) não foi separada. Refazer a série dentro de cada
 classe é a verificação que decide, e é a primeira da lista de trabalhos
 futuros.
@@ -282,7 +282,7 @@ sobre inteiro teor, e não apenas sobre este corpus. A cauda espúria documentad
 na Seção~\ref{subsec:cauda} e a cautela expressa quanto ao campo de votação na
 Seção~\ref{subsec:camaras} são duas faces do mesmo problema, e um protocolo de
 segmentação as trataria de uma vez.
-\item \textbf{Inclusão do STJ.} Necessária para o capítulo sobre critério de
+\item \textbf{Inclusão do STJ.} Necessária para a análise do critério de
 apuração de haveres, em que a lei não decide a questão e a jurisprudência opera
 como garantia autônoma, e não como mero respaldo. Depende de adaptar a coleta ao
 novo sistema de pesquisa do tribunal.

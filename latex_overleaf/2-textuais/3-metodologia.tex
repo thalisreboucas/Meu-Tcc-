@@ -6,7 +6,7 @@ extraída, como os resultados foram agregados e calibrados, e como o conjunto se
 converte em peça processual. A exposição segue as quatro etapas encadeadas do
 trabalho, cada uma com entrada, saída e critério de verificação explícitos.
 
-Duas escolhas atravessam o capítulo inteiro e conviria enunciá-las de saída,
+Duas escolhas atravessam o capítulo inteiro e conviria enunciá-las logo de início,
 porque explicam decisões que de outro modo pareceriam excessivas.
 
 A primeira é que toda regra de extração precisa de âncora de
@@ -21,19 +21,19 @@ pode ser executada com a qualidade pretendida (porque falta chave de modelo, por
 entregar resultado aparentemente normal. É a contrapartida operacional da
 exigência de auditabilidade.
 
-A implementação usa Python com \emph{scikit-learn} (PEDREGOSA \emph{et al.},
+A implementação usa Python com \emph{scikit-learn} (Pedregosa \emph{et al.},
 2011) para vetorização, agrupamento e o modelo logístico, e \emph{spaCy}
-(HONNIBAL; MONTANI, 2017) para o reconhecimento de entidades da etapa de
+(Honnibal; Montani, 2017) para o reconhecimento de entidades da etapa de
 anonimização. O núcleo consiste em quatro arquivos: um módulo compartilhado, que
 concentra toda regra de decisão do projeto, e três executáveis correspondentes
 às etapas 1, 2--3 e 4; scripts auxiliares, numerados de 04 a 10, geram o painel
 do corpus e reproduzem verificações específicas (votação, citações, métricas da
-extração, dependência entre acórdãos e $\kappa$). O código, os dados processados
-e os resultados estão disponíveis em
-\url{https://github.com/thalisreboucas/Meu-Tcc-}. A concentração é deliberada: a versão anterior do
+extração, dependência entre acórdãos e $\kappa$). A concentração é deliberada: a versão anterior do
 \emph{pipeline} mantinha três definições diferentes de ``dispositivo citado'' e
 duas de ``desfecho'', de modo que tabelas do mesmo trabalho eram incomparáveis
-entre si. Com fonte única, essa classe de inconsistência torna-se impossível.
+entre si. Com fonte única, essa classe de inconsistência torna-se impossível. O
+código e os resultados agregados estão disponíveis em
+\url{https://github.com/thalisreboucas/Meu-Tcc-}.
 
 \section{Delineamento: quatro etapas}\label{sec:delineamento}
 
@@ -141,8 +141,8 @@ heurística que acerta por acaso.
 Antes de qualquer segmentação, o texto pode ser truncado ao fim do rodapé, mas
 apenas sob duas condições cumulativas: que o rodapé cite o número do
 processo do próprio registro, pela razão exposta na Seção~\ref{subsec:rodape}; e
-que a parte a remover apresente ao menos um sinal objetivo de espuriedade, participante repetido, provimento incompatível com a classe recursal, data
-genérica sem mês nem hora. Ausente qualquer das duas, o texto é preservado
+que a parte a remover apresente ao menos um sinal objetivo de espuriedade (participante repetido, provimento incompatível com a classe recursal ou data
+genérica sem mês nem hora). Ausente qualquer das duas, o texto é preservado
 integralmente.
 
 O procedimento grava, por documento, um diagnóstico com o motivo da decisão e os
@@ -220,7 +220,7 @@ A \emph{ratio decidendi} corresponde, nesse mapeamento, ao par garantia mais
 respaldo, e não ao conjunto do voto. A distinção importa porque é a garantia,
 e não a narrativa fática, que se transporta de um caso a outro.
 
-Registra-se ainda o papel do acórdão na argumentação: em matérias nas quais a lei não decide a questão (o critério de apuração de haveres é o exemplo canônico, pois o art.~606 do CPC manda apurar por balanço de determinação mas não resolve a disputa com o fluxo de caixa descontado), o precedente opera como \emph{garantia autônoma}, e não como mero respaldo da lei.
+Registra-se ainda o papel do acórdão na argumentação: em matérias nas quais a lei não decide a questão (o critério de apuração de haveres é o exemplo canônico, pois o art.~606 do CPC manda apurar por balanço de determinação, mas não resolve a disputa com o fluxo de caixa descontado), o precedente opera como \emph{garantia autônoma}, e não como mero respaldo da lei.
 
 
 \subsection{Definição operacional dos seis elementos}
@@ -283,7 +283,7 @@ Três decisões merecem registro. A primeira é que a \emph{ratio decidendi}
 corresponde ao par garantia mais respaldo, e não ao conjunto do voto, porque é a
 garantia que se transporta de um caso a outro. A segunda é que os limites de
 extensão não servem para truncar conteúdo, mas para detectar o caso em que o
-modelo escreveu um parágrafo onde se pediu uma proposição: o campo que excede o
+modelo escreveu um parágrafo em que se pediu uma proposição: o campo que excede o
 limite é marcado como inválido e o fato é reportado. A terceira é que o
 qualificador aqui extraído é o \emph{enunciado pelo tribunal}, objeto distinto do
 qualificador calibrado que a Seção~\ref{sec:etapa3} propõe, o qual deriva do
@@ -320,7 +320,7 @@ que a troca de qualquer um desses elementos gera cache próprio e não mistura
 versões.
 
 Duas propriedades dessa escolha merecem registro. A primeira é que a execução
-com pesos fixos e temperatura nula é mais reprodutível do que a chamada a
+com pesos fixos e temperatura nula é mais reprodutível do que a chamada à
 interface comercial, que substitui versões de modelo sem aviso e sem que o
 identificador citado no trabalho deixe de resolver. A segunda diz respeito à
 proteção de dados: nenhum documento do corpus é transmitido a terceiro, o que é
@@ -364,7 +364,7 @@ outra.
 Acórdãos que caiam em grupos menores que o mínimo são reportados como ``fora de
 tópico'', jamais descartados em silêncio.
 
-Detecta-se automaticamente a situação em que o grupo se forma pelo rito (vocabulário distintivo processual, como ``embargos'', ``omissão'', ``contradição''), e não pela tese de mérito. Nesses casos o tópico recebe rótulo
+Detecta-se automaticamente a situação em que o grupo se forma pelo rito (vocabulário distintivo processual, como ``embargos'', ``omissão'', ``contradição''), e não pela tese de mérito. Nesses casos, o tópico recebe rótulo
 e aviso próprios, pois sua taxa de acolhimento mede o sucesso daquele recurso, e
 não a aceitação da tese societária.
 
@@ -372,7 +372,7 @@ não a aceitação da tese societária.
 
 Esta é a contribuição central do trabalho. Seja $k$ o número de acolhimentos
 entre os $n$ precedentes do tópico e $[\,\hat{p}_{\text{inf}},
-\hat{p}_{\text{sup}}\,]$ o intervalo de Wilson (WILSON, 1927) da proporção. A
+\hat{p}_{\text{sup}}\,]$ o intervalo de Wilson (Wilson, 1927) da proporção. A
 faixa do qualificador é determinada pelo limite inferior:
 
 \begin{equation}
@@ -417,7 +417,7 @@ que ele mesmo acabou de construir produz autocrítica complacente.
 \textbf{Cotejo analítico verificável.} O art.~489, §1º, VI, do CPC exige que a
 decisão que deixe de seguir precedente demonstre a distinção. Operacionaliza-se
 esse cotejo como junção campo a campo entre os seis elementos do caso e os do
-paradigma, atribuindo a cada campo um estado, coincidente, divergente ou
+paradigma, atribuindo a cada campo um estado: coincidente, divergente ou
 ausente. A comparação das \emph{refutações} é, ela própria, a operação de
 \emph{distinguish}: dois casos que sustentam a mesma conclusão por caminhos com
 limites diferentes distinguem-se ali.
@@ -477,7 +477,7 @@ p_i \sim \operatorname{Beta}(\alpha,\, \beta),
 \label{eq:beta-binomial}
 \end{equation}
 com hiperparâmetros $(\alpha, \beta)$ estimados por máxima verossimilhança
-marginal (abordagem bayesiana empírica; EFRON; MORRIS, 1975). A média a
+marginal (abordagem bayesiana empírica; Efron; Morris, 1975). A média a
 posteriori de $p_i$,
 \begin{equation}
 \hat{p}_i \;=\; \frac{\alpha + y_i}{\alpha + \beta + n_i},
@@ -490,11 +490,11 @@ avaliada de duas formas: pelo teste da razão de verossimilhanças entre o
 modelo beta-binomial e o binomial homogêneo, cuja hipótese nula se situa na
 fronteira do espaço paramétrico e requer a mistura
 $\tfrac{1}{2}\chi^2_0 + \tfrac{1}{2}\chi^2_1$ como distribuição de
-referência (SELF; LIANG, 1987); e pelo qui-quadrado com $p$-valor obtido por
+referência (Self; Liang, 1987); e pelo qui-quadrado com valor-$p$ obtido por
 simulação Monte Carlo, dispensando o pressuposto de frequência esperada
 mínima. A visualização adota o \textit{funnel plot} com limites de controle
 binomiais exatos, formato recomendado para comparação de desempenho entre
-unidades com volumes distintos (SPIEGELHALTER, 2005).
+unidades com volumes distintos (Spiegelhalter, 2005).
 
 \subsection{Similaridade textual e quase-duplicatas}
 
@@ -502,12 +502,12 @@ A similaridade entre pares de acórdãos cumpre duas funções distintas: alimen
 agrupamento em tópicos da Seção~\ref{subsec:agrupamento} e identifica
 quase-duplicatas a remover antes das estatísticas. Em ambos os casos ela é
 calculada sobre o texto já mascarado pela regra da
-Seção~\ref{subsec:mascara}, do contrário, dois acórdãos ficariam próximos por
+Seção~\ref{subsec:mascara}; do contrário, dois acórdãos ficariam próximos por
 compartilharem a fórmula do desfecho, e o agrupamento passaria a ser circular com
 a variável que se pretende explicar.
 
 A representação é TF-IDF
-(SALTON; BUCKLEY, 1988) em duas granularidades, palavras (1--2 gramas),
+(Salton; Buckley, 1988) em duas granularidades: palavras (1--2-gramas),
 que captura semelhança \emph{temática}, e $n$-gramas de caracteres
 ($k = 5$), que captura semelhança de \emph{redação}, combinada à
 similaridade de cosseno
@@ -519,13 +519,13 @@ similaridade de cosseno
 Pares com similaridade de redação acima de limiar (0,80, com análise de
 sensibilidade em 0,70 e 0,90) são tratados como quase-duplicatas; a
 concentração desses pares dentro de um mesmo gabinete é testada por
-permutação dos rótulos de relator (GOOD, 2005).
+permutação dos rótulos de relator (Good, 2005).
 
 \subsection{Termos distintivos por tópico}
 
 O vocabulário característico de cada tópico é identificado pelo método
 das razões de chances logarítmicas com \textit{a priori} de Dirichlet
-(``Fightin' Words''; MONROE; COLARESI; QUINN, 2008): para o termo $w$ no
+(``Fightin' Words''; Monroe; Colaresi; Quinn, 2008): para o termo $w$ no
 tópico $g$ contra o restante do corpus,
 \begin{equation}
 \hat{\delta}_w^{(g)} =
@@ -545,10 +545,10 @@ idiossincrasia do processo, não característica da tese.
 \subsection{Intervalo de confiança de Wilson}\label{subsec:wilson}
 
 Para proporções estimadas sobre amostras pequenas, adota-se o intervalo de
-Wilson (WILSON, 1927), e não o intervalo normal de Wald. A escolha não é
+Wilson (Wilson, 1927), e não o intervalo normal de Wald. A escolha não é
 estilística: com $n$ da ordem de algumas dezenas e proporções próximas de zero ou
 um, o intervalo de Wald produz limites fora de $[0,1]$ e cobertura muito abaixo do
-nominal (BROWN; CAI; DASGUPTA, 2001), exatamente o regime deste corpus, em que
+nominal (Brown; Cai; Dasgupta, 2001), exatamente o regime deste corpus, em que
 um tópico registra 3 acolhimentos em 16 casos.
 
 \subsection{Controle de multiplicidade}\label{subsec:bh}
@@ -576,7 +576,7 @@ ocorre na estratificação por relator ou por classe processual.
 avaliação}\label{metricas-e-criterios-de-avaliacao}
 
 Como o trabalho não prediz desfechos, não há métricas de classificação a
-reportar, não há acurácia, revocação nem $F_1$. As métricas aqui consolidadas
+reportar (acurácia, revocação ou $F_1$). As métricas aqui consolidadas
 avaliam três coisas distintas: a integridade do corpus, a
 qualidade da extração e a força da evidência.
 
@@ -593,7 +593,7 @@ métrica mais importante do trabalho, porque é o único controle externo da
 variável dependente: ela acusou as duas contaminações descritas no
 Capítulo~\ref{cap:resultados} antes de qualquer teste ser computado.
 \item[Estado de segmentação.] A classificação de cada documento em completo,
-sem dispositivo ou resumido, que delimita o que cada análise pode afirmar,
+sem dispositivo ou resumido, que delimita o que cada análise pode afirmar:
 afirmações sobre fundamentação só valem para os acórdãos com voto.
 \end{description}
 
@@ -641,28 +641,28 @@ ao domínio jurídico.
 
 \textbf{Conformidade com a LGPD.} Embora as decisões judiciais sejam
 documentos públicos, o tratamento massivo e automatizado dos dados pessoais
-nelas contidos enquadra-se nas disposições da Lei Geral de Proteção de Dados
-(BRASIL, 2018), o que exige medidas de proteção. Convém precisar o que foi
+nelas contidos enquadra-se nas disposições da Lei Geral de Proteção de Dados,
+a LGPD (Brasil, 2018), o que exige medidas de proteção. Convém precisar o que foi
 aplicado a cada conjunto, porque o tratamento não é uniforme.
 
 No corpus de acórdãos, os identificadores fiscais são redigidos por regra
-determinística, com validação por dígito verificador: 18 CPF e 73 CNPJ foram
+determinística, com validação por dígito verificador: 18 CPFs e 73 CNPJs foram
 substituídos, sem resíduo. Os nomes de magistrados são preservados, e essa é
 uma decisão deliberada: o relator e o órgão julgador são variáveis de análise
-do Capítulo~\ref{cap:resultados}, e constam da publicação oficial do acórdão.
+do Capítulo~\ref{cap:resultados} e constam da publicação oficial do acórdão.
 Nomes de partes não são removidos do corpus, de modo que ele permanece
 equivalente ao documento público de onde veio, acrescido da supressão dos
 identificadores fiscais.
 
 O regime pleno de pseudonimização descrito na Seção~\ref{sec:anonimizacao},
 com rótulos estáveis e falha bloqueante, aplica-se aos documentos do caso
-concreto submetidos à etapa 4, que não são públicos. No contexto societário
+concreto submetidos à etapa 4, que não são públicos. No contexto societário,
 essa distinção importa, pois a identificação de sócios e empresas em litígio
 pode acarretar consequências comerciais e reputacionais significativas.
 
 \textbf{Vieses nos dados.} Reconhece-se que os modelos de
 linguagem, tanto pré-treinados quanto ajustados, podem replicar e
-amplificar vieses presentes nos dados de treinamento (BENDER \emph{et al.},
+amplificar vieses presentes nos dados de treinamento (Bender \emph{et al.},
 2021). No contexto desta pesquisa, isso inclui: vieses geográficos (as
 decisões refletem a jurisprudência específica do TJCE, que pode divergir
 de outros tribunais estaduais ou do STJ); vieses temporais (a
@@ -680,11 +680,11 @@ encontram taxas elevadas de alucinação jurídica mesmo em modelos de fronteira
 Um risco inerente ao uso de modelos
 generativos é a produção de conteúdo factualmente incorreto, fenômeno
 amplamente documentado na literatura e conhecido como
-\emph{hallucination} (JI et al., 2023). No contexto do Direito
+\emph{hallucination} (JI \emph{et al.}, 2023). No contexto do Direito
 Societário, esse risco é particularmente grave, pois pode
 materializar-se na citação de artigos inexistentes do Código Civil ou da
-Lei das Sociedades por Ações, referência a precedentes fabricados do STJ
-ou articulação de teses juridicamente insustentáveis sobre dissolução de
+Lei das Sociedades por Ações, na referência a precedentes fabricados do STJ
+ou na articulação de teses juridicamente insustentáveis sobre dissolução de
 sociedades e exclusão de sócios. Para mitigar esse risco, implementam-se
 verificações cruzadas das referências legais geradas pelos modelos,
 confrontando-as com bases de dados legislativas e jurisprudenciais.
@@ -693,9 +693,9 @@ confrontando-as com bases de dados legislativas e jurisprudenciais.
 ferramentas desenvolvidos nesta pesquisa são concebidos como
 instrumentos de apoio à atividade jurídica, jamais como
 substitutos do julgamento humano. A decisão judicial em matéria
-societária envolve dimensões de valoração ética, como a ponderação
+societária envolve dimensões de valoração ética (como a ponderação
 entre a preservação da empresa e a proteção dos direitos do sócio
-minoritário, sensibilidade social e responsabilidade institucional
+minoritário), de sensibilidade social e de responsabilidade institucional
 que transcendem a capacidade de modelos computacionais. Os resultados
 desta pesquisa devem ser interpretados como contribuições ao
 instrumental analítico disponível para profissionais do Direito e

@@ -19,7 +19,7 @@ multiplicidade. A Seção~\ref{sec:discussao} discute o conjunto.
 
 Adianta-se o achado central, porque ele organiza a leitura de tudo o que vem
 depois: de dezessete testes de hipótese, dois sobrevivem ao controle de
-taxa de descoberta falsa, a classe processual e o ano de julgamento. Não a
+taxa de descoberta falsa: a classe processual e o ano de julgamento. Não a
 tese jurídica, não a câmara, não o relator. E os dois sobreviventes não são
 independentes: a tendência temporal se confunde com a classe pela própria composição do corpus, porque o que mudou ao longo da série pode ser a \emph{composição} dos recursos
 que chegam ao segundo grau, e não a disposição do tribunal. A característica do acórdão que
@@ -110,7 +110,7 @@ correção então adotada foi truncar o texto ao fim do rodapé do e-SAJ.
 
 \subsubsection*{A recoleta} A origem do bloco não pôde ser determinada com os dados
 de então, e a verificação na fonte ficou registrada como pendência. Ela foi
-executada duas vezes, com 522 e depois com 1.221 documentos rebaixados
+executada duas vezes, com 522 e depois com 1.221 documentos baixados
 diretamente do e-SAJ e reprocessados do zero. O resultado é inequívoco: a
 expressão ``Ante o exposto, ACORDAM'' na posição de cauda não ocorre nos
 documentos recoletados. O bloco não vinha do tribunal; era artefato de etapa
@@ -199,8 +199,8 @@ colunas é 2022--2025; a da última, 2015--2026.
 \subsubsection*{Consequência metodológica} Os dois defeitos são simétricos e
 instrutivos. O primeiro acrescentava ao documento um dispositivo que não era
 dele; o segundo retirava do documento o dispositivo que era dele. Ambos
-produziam corpora que \emph{pareciam} corretos, os campos estavam
-preenchidos, os desfechos distribuídos de modo plausível, os testes rodavam sem
+produziam \emph{corpora} que \emph{pareciam} corretos: os campos estavam
+preenchidos, os desfechos se distribuíam de modo plausível e os testes rodavam sem
 erro. O que os denunciou não foi inspeção visual nem verossimilhança dos
 números, mas dois controles externos e baratos: a comparação do desfecho com o
 resultado declarado na ementa (Seção~\ref{subsec:coerencia}) e a exigência de
@@ -221,14 +221,14 @@ Compara-se, então, o desfecho lido no \emph{dispositivo} com o desfecho
 \emph{declarado na ementa}. Nos 325 acórdãos do corpus em que a ementa
 declara explicitamente o resultado, há 299 concordâncias e 26
 divergências (92,0\%). As divergências não são descartadas: ficam marcadas no
-campo \texttt{coerencia\_desfecho} para conferência manual. Nos demais registros
+campo \texttt{coerencia\_desfecho} para conferência manual. Nos demais registros,
 a ementa não declara o resultado de forma inequívoca, e a verificação
 simplesmente não se aplica.
 
 A concordância bruta, porém, não é medida suficiente quando as categorias são
 desbalanceadas, porque parte do acordo decorre da simples prevalência do
 desfecho mais frequente. Calculou-se, por isso, o coeficiente $\kappa$ de Cohen
-(COHEN, 1960) sobre os 325 acórdãos em que ambas as leituras estão disponíveis,
+(Cohen, 1960) sobre os 325 acórdãos em que ambas as leituras estão disponíveis,
 na base de 426 registros anterior à remoção das quatro duplicatas exatas: a
 concordância observada é de 0,920 e a esperada por acaso, de 0,415, resultando
 em $\kappa = 0{,}863$, com intervalo de 95\% por \emph{bootstrap} de
@@ -383,7 +383,7 @@ existe no acórdão. A comparação é feita por sobreposição de 5-gramas de p
 normalizados, tolerando diferença de pontuação e acentuação, mas não
 reescrita.
 
-Em 338 das 389 extrações válidas, isto é 86,9\%, o trecho é citação literal. A
+Em 338 das 389 extrações válidas, isto é, 86,9\%, o trecho é citação literal. A
 sobreposição mediana é de 1,000, e a correspondência é exata em 293 casos; em 94
 o trecho passa pelo critério de 5-gramas sem ser exato, e em 2 é curto demais
 para que o teste tenha sentido.
@@ -398,7 +398,7 @@ não de acerto interpretativo, conforme delimita o objetivo específico 4.
 
 \subsection{Comparação com o rotulador determinístico}\label{subsec:llm-vs-regra}
 
-O prompt de extração pede também o desfecho, o que permite comparar a leitura do
+O \emph{prompt} de extração pede também o desfecho, o que permite comparar a leitura do
 modelo com a do rotulador determinístico sobre os mesmos documentos. A
 comparação é feita na escala em que a variável dependente do trabalho é
 definida: acolhido, reunindo provido e parcialmente provido, contra o restante.
@@ -408,7 +408,7 @@ provido de parcialmente provido, distinção que a variável dependente não uti
 Restringindo aos acórdãos que possuem dispositivo segmentado, e excluindo de
 ambos os lados os casos que qualquer das duas leituras classifica como não
 conhecido ou indeterminado, as duas leituras concordam em 247 de 282 casos, isto
-é 87,6\%. Sobre a inclusão no denominador, isto é sobre a decisão de tratar o
+é, 87,6\%. Sobre a inclusão no denominador, isto é, sobre a decisão de tratar o
 caso como tendo mérito julgado, a concordância é de 87,9\% (342 de 389). Na
 escala de cinco categorias, apresentada apenas como diagnóstico, a concordância
 cai a 73,8\%, e a maior parte da diferença está em pares que pertencem à mesma
@@ -434,7 +434,7 @@ válida, não o dos 384 com desfecho válido do corpus completo.
 Com a extração concluída, o mesmo acórdão passa a admitir três leituras
 independentes do desfecho: a regra determinística sobre o dispositivo, o
 resultado que a própria ementa declara e a leitura do modelo de linguagem. Em
-248 acórdãos as três estão disponíveis, e a Tabela~\ref{tab:tres-leituras}
+248 acórdãos, as três estão disponíveis, e a Tabela~\ref{tab:tres-leituras}
 apresenta a concordância par a par.
 
 \begin{table}[htb]
@@ -460,7 +460,7 @@ acolhido. Denominador: 248 acórdãos com as três leituras disponíveis.
 O resultado sustenta a escolha metodológica do trabalho. A regra determinística
 é, entre as três, a que mais concorda com a ementa, que é o resumo oficial da
 decisão publicado pelo próprio tribunal. A preferência pelo rotulador
-determinístico como fonte da variável dependente deixa portanto de ser
+determinístico como fonte da variável dependente deixa, portanto, de ser
 estipulação e passa a ter apoio empírico: além de ter regras explícitas,
 auditáveis e submetidas a testes de regressão, é a leitura que melhor reproduz o
 que o tribunal declara.
@@ -472,7 +472,7 @@ convém declará-los.
 
 A classificação do papel do acórdão na argumentação, isto é, se o precedente
 opera como garantia autônoma ou como respaldo da lei, concorda com a detecção
-por regra em 63,2\% dos casos (246 de 389). É classificação com margem de
+por regra em 63,2\% dos casos (246 de 389). É uma classificação com margem de
 julgamento maior que as demais, e o número é reportado sem que se construa
 argumento sobre ele.
 
@@ -579,9 +579,9 @@ sobre devolutividade recursal. Um deles é acolhido, o que explica a soma de 142
 acolhimentos contra 143 no total do corpus.
 \end{table}
 
-A ordenação reproduz a que a devolutividade de cada recurso prevê, a
-extensão em que o recurso transfere ao tribunal o conhecimento da matéria, na
-sistemática do CPC/2015 (DIDIER JR.; BRAGA; OLIVEIRA, 2023). Os embargos de
+A ordenação reproduz a que a devolutividade de cada recurso prevê,
+entendida como a extensão em que o recurso transfere ao tribunal o conhecimento
+da matéria na sistemática do CPC/2015 (Didier Jr.; Braga; Oliveira, 2023). Os embargos de
 declaração, que não devolvem o mérito e se destinam a sanar vício, e o agravo
 interno, que impugna decisão monocrática, ocupam a base; o agravo de instrumento
 fica no meio; a apelação, que devolve a matéria integralmente, encabeça entre as
@@ -840,7 +840,7 @@ denominador global do capítulo.
 \end{table}
 
 A Figura~\ref{fig:topicos} apresenta as mesmas taxas com os respectivos
-intervalos, e torna visível a amplitude dos intervalos nos tópicos menores.
+intervalos e torna visível a amplitude dos intervalos nos tópicos menores.
 
 \begin{figure}[htb]
 \centering
@@ -890,7 +890,7 @@ camada primeiro.
 
 Chega-se aqui à contribuição central do trabalho. No modelo de Toulmin, o
 \emph{qualifier} exprime a força com que a conclusão é sustentada: em petição, a diferença entre ``impõe-se reconhecer'', ``é de rigor'', ``há sólido
-fundamento para'' e ``a matéria é controvertida''. Na prática forense essa
+fundamento para'' e ``a matéria é controvertida''. Na prática forense, essa
 escolha é retórica e depende do hábito de quem redige: a mesma tese é afirmada
 como imperativa por um advogado e como plausível por outro.
 
@@ -943,7 +943,7 @@ verificação posterior.
 O ganho da ampliação aparece aqui com nitidez. Com 56 acórdãos, todos os tópicos
 de mérito caíam em ``controvertido'' \emph{por falta de base}, e a escala não
 discriminava: emitia sempre o mesmo veredicto, qualquer que fosse a tese. Com
-422, dois tópicos recebem faixa minoritário sustentada por evidência
+422, dois tópicos recebem a faixa ``minoritário'' sustentada por evidência
 real (um com $n = 59$ acórdãos de mérito julgado e limite superior em 26,5\%, outro
 com $n = 16$ e limite superior em 43,0\%), e nenhum fica sem base empírica. A escala passou a fazer
 o que foi desenhada para fazer: \emph{distinguir}. E continua conservadora onde
@@ -961,13 +961,13 @@ Com o corpus distribuído entre 43 relatores, taxas brutas de
 acolhimento oscilam por acaso amostral nos gabinetes com poucos processos, e um
 \emph{ranking} construído sobre elas é ruído. Adotou-se o modelo beta-binomial
 com encolhimento empírico-bayesiano, cuja calibração sobre os 384 acórdãos com
-desfecho válido resultou em média a priori de 37,9\% e desvio-padrão entre
+desfecho válido resultou em média \emph{a priori} de 37,9\% e desvio-padrão entre
 relatores de 6,2 pontos percentuais.
 
-O teste de razão de verossimilhança na fronteira do espaço paramétrico (necessário porque a hipótese nula de homogeneidade situa a variância em zero, caso não padrão tratado por Self e Liang (1987)) resulta em
+O teste de razão de verossimilhança na fronteira do espaço paramétrico, necessário porque a hipótese nula de homogeneidade situa a variância em zero, caso não padrão tratado por Self e Liang (1987), resulta em
 $G^2 = 0{,}56$ e $p = 0{,}228$. O teste de heterogeneidade por Monte Carlo sobre
 os 23 relatores com massa suficiente resulta em $X^2 = 31{,}0$ e $p = 0{,}112$. A
-Figura~\ref{fig:shrinkage} contrasta as taxas brutas com as encolhidas, e deixa
+Figura~\ref{fig:shrinkage} contrasta as taxas brutas com as encolhidas e deixa
 visível o efeito do encolhimento sobre os gabinetes com poucos processos.
 
 \begin{quote}
@@ -1092,7 +1092,7 @@ gabinete que se conseguem extrair de um acórdão respondem por parcela ínfima 
 variação do desfecho.
 
 Nenhuma variável de tese se aproxima da significância: exclusão por falta grave (RC 0,80), dissolução parcial (RC 1,49), quebra da \emph{affectio} (RC
-1,14), apuração de haveres (RC 1,13), sociedade de fato (RC 0,70), todas com
+1,14), apuração de haveres (RC 1,13) e sociedade de fato (RC 0,70), todas com
 intervalos que contêm folgadamente o 1. A 3\textsuperscript{a}~Câmara apresenta
 razão de chances de 1,82, intervalo [0,97;~3,42] e $p = 0{,}063$. O único
 coeficiente com $p$ abaixo de 0,05 é o do ano, tratado na
@@ -1123,10 +1123,10 @@ $n = 422$ & 1,82 & 0,063 & não significativa \\
 O efeito estimado encolheu para menos de um sexto à medida que a amostra
 cresceu, quando o esperado, para um efeito real, seria a estabilização do ponto
 com estreitamento do intervalo. O achado ``significativo'' não
-sobreviveu ao aumento da amostra, que é o destino previsto para uma descoberta falsa, e que o controle de multiplicidade já sinalizava
-quando ela apareceu.
+sobreviveu ao aumento da amostra, destino previsto para uma descoberta falsa e
+que o controle de multiplicidade já sinalizava quando ela apareceu.
 
-\subsubsection*{O controle} Ao longo do capítulo foram computados 17
+\subsubsection*{O controle} Ao longo do capítulo, foram computados 17
 testes de hipótese: heterogeneidade por relator, câmara, classe, comarca,
 votação e ano; razão de verossimilhança por relator; e dez coeficientes do
 modelo logístico. Submetido o conjunto ao procedimento de Benjamini-Hochberg com
@@ -1186,9 +1186,9 @@ com o rito que o desfecho apresenta a associação mais forte no corpus.
 \subsection{O que o corpus não autoriza afirmar}
 
 Composição do colegiado; efeito causal de qualquer variável sobre o desfecho;
-diferença entre gabinetes; \emph{interpretação} da tendência temporal, ela
+diferença entre gabinetes; \emph{interpretação} da tendência temporal (ela
 sobrevive ao controle, mas o corpus não distingue endurecimento do tribunal de
-mudança de composição recursal; e qualquer afirmação sobre unanimidade que
+mudança de composição recursal); e qualquer afirmação sobre unanimidade que
 ultrapasse o quarto do corpus com votação identificada.
 
 \subsection{Convergência com o estudo-piloto}
