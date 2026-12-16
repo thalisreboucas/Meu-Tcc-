@@ -19,10 +19,12 @@ multiplicidade. A Seção~\ref{sec:discussao} discute o conjunto.
 
 Adianta-se o achado central, porque ele organiza a leitura de tudo o que vem
 depois: de dezessete testes de hipótese, dois sobrevivem ao controle de
-taxa de descoberta falsa: a classe processual e o ano de julgamento. Não a
-tese jurídica, não a câmara, não o relator. E os dois sobreviventes não são
-independentes: a tendência temporal se confunde com a classe pela própria composição do corpus, porque o que mudou ao longo da série pode ser a \emph{composição} dos recursos
-que chegam ao segundo grau, e não a disposição do tribunal. A característica do acórdão que
+taxa de descoberta falsa: a classe processual e o ano de julgamento. Nem a
+tese jurídica, nem a câmara, nem o relator sobrevivem. E os dois
+sobreviventes não são independentes: a tendência temporal se confunde com a
+classe processual, porque o que mudou ao longo da série pode ser a
+\emph{composição} dos recursos que chegam ao segundo grau, e não a
+disposição do tribunal. A característica do acórdão que
 apresenta associação detectável com o desfecho é o \emph{recurso que se
 interpôs}, e não o direito material que nele se discute nem o gabinete que o
 julga.
@@ -48,7 +50,7 @@ descarte fica gravado com o motivo em \texttt{01\_relatorio\_coleta.json}.
 Etapa & $n$ & Critério \\
 \midrule
 Documentos coletados (e-SAJ, inteiro teor) & 1.221 & janela 2015--2026 \\
-Sem identificador ou sem texto & 0 &- \\
+Sem identificador ou sem texto & 0 & -- \\
 Descartados por matéria & 763 & escore lexical, competência, CNJ \\
 \quad escore societário insuficiente & 369 & \\
 \quad órgão julgador incompetente & 324 & Câmara de Direito Público \\
@@ -77,10 +79,8 @@ $-0{,}2$ ponto percentual, magnitude inferior a um décimo da largura do interva
 de confiança, de modo que nenhuma conclusão do capítulo depende dessa escolha.
 
 Os 32 acórdãos da camada \emph{amplo} permanecem no corpus curado e ficam fora
-desta análise por decisão de recorte, não por falha de coleta; podem ser
-reincorporados com a opção \texttt{-\/-camadas nucleo amplo}. As quatro duplicatas
-exatas são removidas antes de qualquer estatística, para que um mesmo julgado
-não pese duas vezes.
+desta análise por decisão de recorte, e não por falha de coleta. Eles podem
+ser reincorporados com a opção \texttt{-\/-camadas nucleo amplo}.
 
 \subsection{A cauda espúria e a recoleta: dois defeitos opostos}\label{subsec:cauda}
 
@@ -88,7 +88,7 @@ O problema mais grave enfrentado nesta pesquisa não foi um defeito, mas dois, e
 sentidos opostos. O percurso entre eles é ilustrativo do tipo de fragilidade a
 que a jurimetria automatizada está exposta, e por isso é relatado na íntegra.
 
-\subsubsection*{Primeiro defeito: texto a mais} Numa coleta anterior, de 128
+\subsubsection*{Primeiro defeito: texto a mais} Em uma coleta anterior, de 128
 documentos, havia, \emph{depois} do rodapé com que o e-SAJ encerra o inteiro
 teor, um bloco adicional de 464 a 518 caracteres na forma:
 
@@ -113,7 +113,7 @@ de então, e a verificação na fonte ficou registrada como pendência. Ela foi
 executada duas vezes, com 522 e depois com 1.221 documentos baixados
 diretamente do e-SAJ e reprocessados do zero. O resultado é inequívoco: a
 expressão ``Ante o exposto, ACORDAM'' na posição de cauda não ocorre nos
-documentos recoletados. O bloco não vinha do tribunal; era artefato de etapa
+documentos recoletados. O bloco não vinha do tribunal: era artefato de etapa
 anterior de processamento. Dos 458 acórdãos curados, apenas 3
 apresentam cauda com sinal objetivo de espuriedade.
 
@@ -183,9 +183,9 @@ Indicador & Coleta 128 & Recoleta 522 & Corrigida 522 & Ampliada 1.221 \\
 \midrule
 Documentos de entrada & 128 & 522 & 522 & 1.221 \\
 Acórdãos curados & 64 & 172 & 173 & 458 \\
-Analisados (núcleo) & 56 &- & 163 & 422 \\
+Analisados (núcleo) & 56 & -- & 163 & 422 \\
 Com segmentação completa & 7 & 107 & 142 & 345 \\
-Sem dispositivo localizado &- & 64 & 29 & 70 \\
+Sem dispositivo localizado & -- & 64 & 29 & 70 \\
 Concordância desfecho $\times$ ementa & 93,5\% & 78,6\% & 92,7\% & 92,0\% \\
 Registros com cauda cortada & 128 & 133 & 3 & 3 \\
 Metadados lidos do rodapé & 128 & 133 & 3 & 3 \\
@@ -193,12 +193,12 @@ Metadados lidos do rodapé & 128 & 133 & 3 & 3 \\
 \end{tabular}
 
 \small Fonte: elaborada pelo autor (2026). A janela temporal das três primeiras
-colunas é 2022--2025; a da última, 2015--2026.
+colunas é 2022--2025, e a da última, 2015--2026.
 \end{table}
 
 \subsubsection*{Consequência metodológica} Os dois defeitos são simétricos e
 instrutivos. O primeiro acrescentava ao documento um dispositivo que não era
-dele; o segundo retirava do documento o dispositivo que era dele. Ambos
+dele, e o segundo retirava do documento o dispositivo que era dele. Ambos
 produziam \emph{corpora} que \emph{pareciam} corretos: os campos estavam
 preenchidos, os desfechos se distribuíam de modo plausível e os testes rodavam sem
 erro. O que os denunciou não foi inspeção visual nem verossimilhança dos
@@ -234,38 +234,38 @@ concordância observada é de 0,920 e a esperada por acaso, de 0,415, resultando
 em $\kappa = 0{,}863$, com intervalo de 95\% por \emph{bootstrap} de
 [0,812;~0,911]. Sem as duplicatas, o valor é $\kappa = 0{,}881$ ($n = 321$).
 Pela escala de Landis e Koch (1977), o valor situa-se na faixa de concordância
-quase perfeita. A matriz de confusão mostra que as discordâncias concentram-se
+quase perfeita. A matriz de confusão mostra que as discordâncias se concentram
 na fronteira entre provimento integral e parcial, que é justamente a distinção
 que a variável dependente binária não utiliza.
 
 Essa medida é o que distingue afirmar que a variável dependente é confiável de
-\emph{demonstrar} que ela é. Registre-se seu desempenho como sensor: aplicada ao
-corpus contaminado pelo primeiro defeito, resultava em 45\%; aplicada ao
-contaminado pelo segundo, caiu para 78,6\%; no corpus corrigido, situa-se entre
-89\% e 93\%. Em ambos os casos de contaminação, ela acusou o problema antes que
+\emph{demonstrar} que ela é. Registre-se seu desempenho como sensor. Aplicada ao
+corpus contaminado pelo primeiro defeito, antes do truncamento da cauda,
+resultava em 45\%. Aplicada ao contaminado pelo segundo, caiu para 78,6\%. No
+corpus corrigido, foi de 92,7\% e, após a ampliação, de 92,0\% (Tabela~\ref{tab:efeito-cauda}). Em ambos os casos de contaminação, ela acusou o problema antes que
 qualquer teste fosse computado.
 
 \subsection{Metadados autoritativos: rodapé contra listagem}\label{subsec:metadados}
 
 Da correção descrita na Seção~\ref{subsec:cauda} decorre a política atual: classe,
 relator, órgão e datas são lidos do rodapé do e-SAJ somente quando o
-rodapé cita o número do processo do registro; do contrário, prevalecem os
+rodapé cita o número do processo do registro. Do contrário, prevalecem os
 valores da listagem de resultados, preservados em campos com sufixo
 \texttt{\_listagem} para que qualquer divergência permaneça auditável. No corpus
-atual, apenas 3 registros têm rodapé com casamento de identificador; nos demais,
+atual, apenas 3 registros têm rodapé com casamento de identificador. Nos demais,
 os metadados vêm da listagem.
 
 \subsection{Qualidade da segmentação}\label{subsec:segmentacao}
 
 O e-SAJ publica dois formatos de acórdão. O inteiro teor traz relatório, voto e
-dispositivo; o \emph{acórdão resumido} traz ementa e fórmula decisória, e nada
+dispositivo. O \emph{acórdão resumido} traz ementa e fórmula decisória, e nada
 mais. Dos 422 acórdãos analisados, 345 têm segmentação completa, isto
-é, relatório, voto e dispositivo identificados; 70 não têm dispositivo
+é, relatório, voto e dispositivo identificados. Outros 70 não têm dispositivo
 localizado e 7 são resumidos.
 
 A mudança em relação às versões anteriores deste trabalho é decisiva. Sobre o
 corpus de 56 acórdãos, apenas 7 tinham voto disponível, e a análise de
-fundamentação era, por isso, praticamente inviável; a limitação ocupava lugar de
+fundamentação era, por isso, praticamente inviável. A limitação ocupava lugar de
 destaque entre as ressalvas. Com 345 acórdãos com voto, o material argumentativo
 cobre a maior parte do corpus, e não uma exceção dele.
 
@@ -319,7 +319,7 @@ verificações a que essa decomposição é submetida. Os parâmetros de execuç
 constam da Seção~\ref{subsec:reprodutibilidade-llm}.
 
 A leitura desta seção exige uma distinção que o restante do capítulo mantém: o
-modelo de linguagem extrai \emph{estrutura argumentativa}; ele não produz a
+modelo de linguagem extrai \emph{estrutura argumentativa}, mas não produz a
 variável dependente. O desfecho continua sendo determinado pelo rotulador
 determinístico descrito na Seção~\ref{subsec:coerencia}, e a comparação entre os
 dois, apresentada adiante, é justamente o que sustenta essa divisão de papéis.
@@ -384,7 +384,7 @@ normalizados, tolerando diferença de pontuação e acentuação, mas não
 reescrita.
 
 Em 338 das 389 extrações válidas, isto é, 86,9\%, o trecho é citação literal. A
-sobreposição mediana é de 1,000, e a correspondência é exata em 293 casos; em 94
+sobreposição mediana é de 1,000, e a correspondência é exata em 293 casos. Em 94,
 o trecho passa pelo critério de 5-gramas sem ser exato, e em 2 é curto demais
 para que o teste tenha sentido.
 
@@ -409,7 +409,7 @@ Restringindo aos acórdãos que possuem dispositivo segmentado, e excluindo de
 ambos os lados os casos que qualquer das duas leituras classifica como não
 conhecido ou indeterminado, as duas leituras concordam em 247 de 282 casos, isto
 é, 87,6\%. Sobre a inclusão no denominador, isto é, sobre a decisão de tratar o
-caso como tendo mérito julgado, a concordância é de 87,9\% (342 de 389). Na
+caso como tendo mérito julgado, a concordância é de 90,0\% (350 de 389). Na
 escala de cinco categorias, apresentada apenas como diagnóstico, a concordância
 cai a 73,8\%, e a maior parte da diferença está em pares que pertencem à mesma
 classe binária.
@@ -421,13 +421,14 @@ os 282 casos comparáveis, o modelo classifica como acolhido um caso que a regra
 classifica como não acolhido em 24 ocasiões (8,5\%), e o inverso em 11 (3,9\%).
 A razão é superior a dois para um.
 
-A consequência é mensurável. Sobre o mesmo subconjunto de acórdãos, a taxa de
-acolhimento estimada seria de 40,2\% (IC 95\%: 35,2\% a 45,4\%; $n = 351$) sob o
-rotulador determinístico e de 45,4\% (IC 95\%: 40,4\% a 50,5\%; $n = 370$) sob a
-leitura do modelo, uma diferença de 5,2 pontos percentuais. Registre-se que
-nenhum desses dois valores é a taxa global reportada na
-Seção~\ref{subsec:desfechos}: o denominador aqui é o dos acórdãos com extração
-válida, não o dos 384 com desfecho válido do corpus completo.
+A consequência é mensurável. Sobre os acórdãos com extração válida e dispositivo
+segmentado, a taxa de acolhimento estimada seria de 40,5\% (IC 95\%: 35,0\% a
+46,2\%, $n = 294$) sob o rotulador determinístico e de 46,0\% (IC 95\%: 40,5\% a
+51,5\%, $n = 309$) sob a leitura do modelo, uma diferença de 5,5 pontos
+percentuais. Registre-se que nenhum desses dois valores é a taxa global
+reportada na Seção~\ref{subsec:desfechos}: o denominador aqui é o dos acórdãos
+com extração válida e dispositivo segmentado, não o dos 384 com desfecho válido
+do corpus completo.
 
 \subsubsection*{Três leituras independentes do mesmo documento}
 
@@ -479,11 +480,7 @@ argumento sobre ele.
 A identificação do critério de apuração de haveres adotado concorda com a
 detecção por expressão regular em apenas 27,0\% dos casos, sobre 63
 observações. É o pior indicador da rodada, por margem larga, e nenhuma
-afirmação substantiva deste trabalho se apoia na extração desse campo. O
-resultado tem interesse próprio: é justamente na matéria em que a lei não
-resolve a controvérsia, pois o art.~606 do CPC manda apurar por balanço de
-determinação sem decidir a disputa com o fluxo de caixa descontado, que a
-extração automática se mostra menos confiável.
+afirmação substantiva deste trabalho se apoia na extração desse campo.
 
 \subsection{Síntese da etapa}\label{subsec:sintese-llm}
 
@@ -492,7 +489,7 @@ cobertura média de 97,9\% nos seis elementos, ancoragem literal em 86,9\% das
 extrações e concordância de 87,6\% com a regra determinística na escala em que a
 variável dependente é definida. Não deve, porém, ser tratado como fonte de
 verdade sobre o resultado judicial: a assimetria de 8,5\% contra 3,9\% inflaria
-a taxa de acolhimento em 5,2 pontos percentuais, e a comparação com a ementa
+a taxa de acolhimento em 5,5 pontos percentuais, e a comparação com a ementa
 mostra que a regra determinística reproduz melhor o que o tribunal declara.
 
 
@@ -570,7 +567,7 @@ Embargos de Declaração Cível & 52 & 15,4\% & [8,0\%; 27,5\%] \\
 \end{tabular}
 
 \small Fonte: elaborada pelo autor (2026). Teste de heterogeneidade por Monte
-Carlo (20.000 simulações): $X^2 = 22{,}1$; $p = 0{,}0004$; $q = 0{,}0068$ após
+Carlo (20.000 simulações): $X^2 = 22{,}1$, $p = 0{,}0004$ e $q = 0{,}0068$ após
 correção de Benjamini-Hochberg. A coluna $n$ soma 381 dos 384 acórdãos com
 desfecho válido: três pertencem a classes que não são recurso em sentido
 estrito (ação rescisória, cautelar inominada e incidente de resolução de
@@ -581,12 +578,12 @@ acolhimentos contra 143 no total do corpus.
 
 A ordenação reproduz a que a devolutividade de cada recurso prevê,
 entendida como a extensão em que o recurso transfere ao tribunal o conhecimento
-da matéria na sistemática do CPC/2015 (Didier Jr.; Braga; Oliveira, 2023). Os embargos de
+da matéria na sistemática do CPC/2015 (Brasil, 2015). Os embargos de
 declaração, que não devolvem o mérito e se destinam a sanar vício, e o agravo
-interno, que impugna decisão monocrática, ocupam a base; o agravo de instrumento
-fica no meio; a apelação, que devolve a matéria integralmente, encabeça entre as
-classes de volume expressivo. Que o dado empírico reproduza a
-expectativa dogmática (sobre cinco classes, com $n = 384$) é indício forte
+interno, que impugna decisão monocrática, ocupam a base. O agravo de instrumento
+fica no meio. A apelação, que devolve ao tribunal o conhecimento da matéria
+impugnada (art.~1.013), encabeça a lista entre as classes de volume expressivo. Que o dado empírico reproduza a
+expectativa dogmática (sobre cinco classes, com $n = 381$) é indício forte
 de que a variável dependente mede o que se pretende medir.
 
 Ao contrário do que ocorria nos corpora menores, o teste de heterogeneidade
@@ -634,7 +631,7 @@ O efeito de desenho foi estimado por reamostragem \emph{bootstrap} no nível do
 processo, com quatro mil réplicas: reamostram-se processos com reposição, e não
 acórdãos, de modo que os acórdãos de um mesmo processo entram ou saem juntos.
 O erro-padrão da taxa global passa de 0,0247 sob independência para 0,0255 sob
-agrupamento, o que corresponde a um efeito de desenho de \textbf{1,063} e a um
+agrupamento, o que corresponde a um efeito de desenho de 1,063 e a um
 tamanho efetivo de amostra de 361 acórdãos, contra os 384 nominais. Na base de
 422, sem as duplicatas, o efeito de desenho é de 1,067.
 
@@ -664,7 +661,7 @@ Embargos de Declaração & 0,170 & [0,092; 0,292] & [0,056; 0,300] & 1,22 \\
 4.000 réplicas, semente 42. A coluna Razão traz a largura do intervalo por
 \emph{bootstrap} dividida pela largura do intervalo de Wilson. Denominador: 384
 acórdãos em 330 processos, na base de 426 registros anterior à remoção das
-duplicatas exatas; por isso as taxas de apelação e embargos diferem levemente
+duplicatas exatas. Por isso, as taxas de apelação e embargos diferem levemente
 das da Tabela~\ref{tab:classes}. Saída de \texttt{10\_dependencia\_e\_kappa.py
 -\/-manter-duplicatas}.
 \end{table}
@@ -705,7 +702,7 @@ mediano é de 0,0035 e 99,8\% das réplicas mantêm $p < 0{,}05$.
 As taxas por câmara variam de 34,2\% (1\textsuperscript{a} Câmara Direito
 Privado, $n = 73$) a 46,9\% (3\textsuperscript{a} Câmara, $n = 64$), mas os
 intervalos de confiança se sobrepõem amplamente e o teste de heterogeneidade não
-rejeita a hipótese de homogeneidade ($X^2 = 3{,}19$; $p = 0{,}525$). A
+rejeita a hipótese de homogeneidade ($X^2 = 3{,}19$, $p = 0{,}525$). A
 Tabela~\ref{tab:camaras} detalha as taxas por câmara e a
 Figura~\ref{fig:camaras} exibe os intervalos de Wilson correspondentes.
 
@@ -725,7 +722,7 @@ Câmara & $n$ & Acolhimento & IC 95\% (Wilson) \\
 \end{tabular}
 
 \small Fonte: elaborada pelo autor (2026). Denominador: 374 acórdãos com mérito
-julgado nas quatro Câmaras de Direito Privado; os 10 restantes foram julgados
+julgado nas quatro Câmaras de Direito Privado. Os 10 restantes foram julgados
 por outros órgãos.
 \end{table}
 
@@ -739,15 +736,16 @@ por outros órgãos.
 \end{figure}
 
 Quanto ao ano de julgamento, o teste de heterogeneidade entre os dez
-anos com massa suficiente não rejeita a homogeneidade ($X^2 = 16{,}7$;
+anos com massa suficiente não rejeita a homogeneidade ($X^2 = 16{,}7$,
 $p = 0{,}079$). O modelo logístico, contudo, capta um componente de tendência
 que o teste categórico dissolve: tratando o ano como variável contínua, a razão
 de chances é de 0,887 por ano, com intervalo de [0,817;~0,963] e
-$p = 0{,}004$, cerca de 11\% menos chance de provimento a cada ano decorrido.
+$p = 0{,}004$: a chance de acolhimento é multiplicada por 0,887 a cada ano
+decorrido.
 O valor-$q$ correspondente é $0{,}036$, de modo que o achado sobrevive
-ao controle de multiplicidade. É o segundo e último a sobreviver, e sobrevive com
-uma ressalva que o limita severamente. Registre-se ainda a explicação concorrente que o corpus não separa:
-pode ter mudado a \emph{composição} do que chega ao segundo grau (mais embargos e agravos internos, que a Seção~\ref{subsec:classe} mostra serem estruturalmente menos acolhidos) em vez do critério de julgamento. A
+ao controle de multiplicidade. É o segundo e último a sobreviver, e com uma
+ressalva que o limita severamente: há uma explicação concorrente que o corpus
+não separa. Pode ter mudado a \emph{composição} do que chega ao segundo grau (mais embargos e agravos internos, que a Seção~\ref{subsec:classe} mostra serem estruturalmente menos acolhidos) em vez do critério de julgamento. A
 verificação natural é refazer a série dentro de cada classe processual.
 
 Convém especificar essa verificação, porque dela depende a leitura do achado. Ela
@@ -756,7 +754,7 @@ acórdãos: um com o ano como único regressor e outro que acrescenta a classe
 processual como fator. O que decide é o comportamento do coeficiente do ano do
 primeiro para o segundo modelo. Se a razão de chances por ano permanecer próxima
 de 0,887 com o intervalo ainda excluindo a unidade, a tendência temporal é
-autônoma em relação ao rito; se a magnitude se aproximar de 1 e o intervalo
+autônoma em relação ao rito. Se a magnitude se aproximar de 1 e o intervalo
 passar a conter a unidade, o que se observou ao longo da série é mudança de
 composição da pauta recursal, e não do critério de julgamento. A comparação
 apoia-se na diferença de \emph{deviance} entre os modelos e no critério de
@@ -800,9 +798,9 @@ cobertura de 98,8\%, produzindo 8 tópicos e apenas
 5 acórdãos fora de tópico. Estes últimos são reportados, não
 descartados em silêncio.
 
-A silhueta baixa merece leitura honesta, e mais honesta ainda agora que o corpus
-é grande: os agrupamentos são pouco separados no espaço textual. Isso é esperado
-num corpus temático estreito, em que todos os documentos compartilham
+A silhueta baixa precisa ser lida com franqueza: os agrupamentos são pouco
+separados no espaço textual. Isso é esperado
+em um corpus temático estreito, em que todos os documentos compartilham
 vocabulário societário, mas impõe uma ressalva. Os tópicos devem ser lidos como
 organização descritiva do material, não como categorias dogmáticas
 naturais nem como estrutura latente robusta, e os grupos menores devem ser
@@ -831,7 +829,7 @@ Exclusão por falta grave & 11 & 30,0\% & [10,8\%; 60,3\%] & controvertido \\
 \end{tabular}
 
 \small Fonte: elaborada pelo autor (2026). Taxa base do corpus: 37,2\%. A coluna
-$n$ traz o número de acórdãos do tópico; a taxa é calculada sobre os que têm
+$n$ traz o número de acórdãos do tópico, e a taxa é calculada sobre os que têm
 mérito julgado. O denominador do agrupamento é 426, e não 422: o agrupamento
 ocorre antes da remoção das quatro duplicatas exatas. A coluna $n$ soma 421, e
 os 5 restantes são os acórdãos reportados como fora de tópico. Pela mesma razão,
@@ -853,15 +851,14 @@ intervalos e torna visível a amplitude dos intervalos nos tópicos menores.
 
 Ao contrário do que ocorria no corpus de 56 acórdãos (em que \emph{nenhum} intervalo excluía a taxa base), dois tópicos agora se destacam do conjunto, e
 os dois pela via da restrição. O mais nítido é o dos embargos de declaração: com
-taxa de 15,3\% e limite superior do intervalo em 26,5\%, fica
-inteiramente abaixo da taxa base de 37,2\%. Ele é, aliás, o tópico que o
-próprio \emph{pipeline} sinaliza como formado pelo rito e não pela tese (o que o torna a confirmação, dentro da própria seção de tópicos, do achado da Seção~\ref{subsec:classe}). O segundo é o da desconsideração da personalidade jurídica: taxa de 18,8\% com limite superior em 43,0\%, e vocabulário distintivo (penhora, polo passivo, inclusão, sucessão), que indica não se tratar de tese societária de mérito, mas de tentativa de \emph{redirecionamento
-patrimonial} contra sócio, matéria em que o tribunal é consistentemente
-restritivo.
+taxa de 15,3\% e limite superior do intervalo em 26,5\%, é o único cujo
+intervalo fica inteiramente abaixo da taxa base de 37,2\%. Ele é, aliás, o tópico que o
+próprio \emph{pipeline} sinaliza como formado pelo rito e não pela tese (o que o torna a confirmação, dentro da própria seção de tópicos, do achado da Seção~\ref{subsec:classe}). O segundo é o da desconsideração da personalidade jurídica: taxa de 18,8\% com limite superior em 43,0\%, abaixo de 50\% (o que o classifica como minoritário), embora o intervalo ainda contenha a taxa base. Seu vocabulário distintivo (penhora, polo passivo, inclusão, sucessão) indica não se tratar de tese societária de mérito, mas de tentativa de \emph{redirecionamento
+patrimonial} contra sócio, matéria em que a taxa observada é baixa.
 
 \subsection{Um tópico formado pelo rito: achado sobre o método}\label{subsec:rito}
 
-O segundo tópico ilustra um risco metodológico que raramente se discute em
+O tópico dos embargos de declaração ilustra um risco metodológico que raramente se discute em
 trabalhos de agrupamento textual de decisões. Seu vocabulário distintivo é
 processual (``embargos'', ``declaração'', ``omissão'', ``contradição''), e
 a matéria de fundo dos 65 acórdãos é societária, mas o que os une não é
@@ -880,8 +877,8 @@ A taxa de acolhimento aqui mede o sucesso desse recurso, e não a aceitação da
 \end{quote}
 
 O fenômeno é a contrapartida, no plano do agrupamento, do achado da
-Seção~\ref{subsec:classe}: se a classe processual é a variável com o efeito mais
-robusto sobre o desfecho, é natural que ela também domine a semelhança textual.
+Seção~\ref{subsec:classe}: se a classe processual é a variável com a associação mais
+robusta com o desfecho, é natural que ela também domine a semelhança textual.
 Acórdãos de tribunal estadual são documentos processuais antes de serem
 documentos de direito material, e qualquer agrupamento por texto capta essa
 camada primeiro.
@@ -951,8 +948,8 @@ deve ser: nenhum tópico alcança ``provável'' ou faixa superior, mesmo com a
 amostra multiplicada por sete.
 
 É o comportamento que se buscava. A calibração impede
-a linguagem peremptória (que é o hábito retórico dominante na advocacia) e
-o faz por um critério verificável, não por juízo de estilo. O mecanismo converte
+a linguagem peremptória e o faz por um critério verificável, e não por juízo
+de estilo. O mecanismo converte
 a incerteza estatística em restrição textual.
 
 \section{Heterogeneidade entre gabinetes}\label{sec:gabinetes}
@@ -971,7 +968,7 @@ Figura~\ref{fig:shrinkage} contrasta as taxas brutas com as encolhidas e deixa
 visível o efeito do encolhimento sobre os gabinetes com poucos processos.
 
 \begin{quote}
-\textbf{Conclusão que precisa constar do texto.} Não há evidência de
+\textbf{Conclusão sobre os relatores.} Não há evidência de
 heterogeneidade entre relatores. Com 422 acórdãos e 43 gabinetes, a amostra é
 grande o bastante para que a ausência de evidência não se explique apenas por
 falta de potência, o que não a converte em evidência de ausência: o
@@ -980,7 +977,7 @@ não é nulo, e o teste de razão de verossimilhança na fronteira não rejeita 
 homogeneidade ($p = 0{,}228$). O encolhimento puxa as taxas para a média global,
 comportamento esperado quando os dados não sustentam diferenças entre unidades.
 O que se afirma é que o corpus não autoriza atribuir a um gabinete taxa distinta
-da dos demais; afirmar que todos decidem igualmente exigiria análise de
+da dos demais. Afirmar que todos decidem igualmente exigiria análise de
 equivalência, que este trabalho não realizou.
 \end{quote}
 
@@ -1014,7 +1011,7 @@ as teses societárias são lidas da ementa, e a ementa é redigida pelo próprio
 julgador depois de decidir e à luz da decisão. Como medida, portanto, a tese
 invocada é posterior ao desfecho, e a direção de qualquer associação não é
 identificável neste desenho. A consequência é favorável à leitura que o trabalho
-faz: mesmo com essa vantagem informacional indevida, nenhuma das cinco teses
+faz: mesmo com essa vantagem informacional indevida, nenhuma das seis teses
 apresenta associação detectável, com valores-$q$ entre 0,468 e 0,777. Não é por
 falta de informação sobre a tese que ela deixa de aparecer.
 
@@ -1035,7 +1032,7 @@ Quebra da \emph{affectio} & 1,144 & [0,597; 2,190] & 0,686 & 0,777 \\
 Apuração de haveres & 1,134 & [0,661; 1,947] & 0,648 & 0,777 \\
 Sociedade de fato & 0,704 & [0,303; 1,633] & 0,413 & 0,702 \\
 Discussão de capital & 1,289 & [0,766; 2,167] & 0,339 & 0,640 \\
-4\textsuperscript{a}~Câmara Direito Privado & 0,864 & [0,503; 1,482] & 0,595 & 0,743 \\
+4\textsuperscript{a}~Câmara Direito Privado & 0,864 & [0,503; 1,482] & 0,595 & 0,777 \\
 1\textsuperscript{a}~Câmara Direito Privado & 0,931 & [0,504; 1,722] & 0,821 & 0,872 \\
 3\textsuperscript{a}~Câmara Direito Privado & 1,818 & [0,967; 3,417] & 0,063 & 0,268 \\
 Ano de julgamento (contínuo) & 0,887 & [0,817; 0,963] & 0,004 & 0,036 \\
@@ -1054,8 +1051,8 @@ do capítulo.
 A Figura~\ref{fig:forest} apresenta as mesmas estimativas em escala logarítmica,
 com a linha vertical na razão de chances unitária. A leitura é imediata: de dez
 covariáveis, apenas o termo do ano tem intervalo inteiramente à esquerda da
-unidade, e o da 3\textsuperscript{a}~Câmara chega a tangenciá-la sem cruzá-la,
-com limite inferior de 0,967. Todas as demais contêm a unidade com folga.
+unidade. O da 3\textsuperscript{a}~Câmara tem limite inferior de 0,967 e,
+portanto, contém a unidade por pouco. Todas as demais a contêm com folga.
 
 \begin{figure}[htb]
 \centering
@@ -1085,14 +1082,14 @@ registrada no diagnóstico de separação que o \emph{pipeline} grava para cada
 preditor.
 
 A regressão logística de acolhimento sobre taxonomia da tese, câmara e ano
-($n = 384$; pseudo-$R^2$ de McFadden $= 0{,}034$) tem a
+($n = 384$, pseudo-$R^2$ de McFadden $= 0{,}034$) tem a
 2\textsuperscript{a}~Câmara Direito Privado como categoria de referência. O
 pseudo-$R^2$ baixo é, ele próprio, informação: as características de tese e de
 gabinete que se conseguem extrair de um acórdão respondem por parcela ínfima da
 variação do desfecho.
 
 Nenhuma variável de tese se aproxima da significância: exclusão por falta grave (RC 0,80), dissolução parcial (RC 1,49), quebra da \emph{affectio} (RC
-1,14), apuração de haveres (RC 1,13) e sociedade de fato (RC 0,70), todas com
+1,14), apuração de haveres (RC 1,13), sociedade de fato (RC 0,70) e discussão de capital (RC 1,29), todas com
 intervalos que contêm folgadamente o 1. A 3\textsuperscript{a}~Câmara apresenta
 razão de chances de 1,82, intervalo [0,97;~3,42] e $p = 0{,}063$. O único
 coeficiente com $p$ abaixo de 0,05 é o do ano, tratado na
@@ -1120,7 +1117,7 @@ $n = 422$ & 1,82 & 0,063 & não significativa \\
 \small Fonte: elaborada pelo autor (2026).
 \end{table}
 
-O efeito estimado encolheu para menos de um sexto à medida que a amostra
+O efeito estimado encolheu para cerca de um sexto à medida que a amostra
 cresceu, quando o esperado, para um efeito real, seria a estabilização do ponto
 com estreitamento do intervalo. O achado ``significativo'' não
 sobreviveu ao aumento da amostra, destino previsto para uma descoberta falsa e
@@ -1128,9 +1125,9 @@ que o controle de multiplicidade já sinalizava quando ela apareceu.
 
 \subsubsection*{O controle} Ao longo do capítulo, foram computados 17
 testes de hipótese: heterogeneidade por relator, câmara, classe, comarca,
-votação e ano; razão de verossimilhança por relator; e dez coeficientes do
+votação e ano, razão de verossimilhança por relator e dez coeficientes do
 modelo logístico. Submetido o conjunto ao procedimento de Benjamini-Hochberg com
-taxa de descoberta falsa de 5\%, dois testes são rejeitados: a
+taxa de descoberta falsa de 5\%, a hipótese nula é rejeitada em dois testes: a
 heterogeneidade por classe processual, com $q = 0{,}0068$, e o coeficiente do ano
 no modelo logístico, com $q = 0{,}036$. O terceiro menor valor-$q$ é 0,268: há, portanto, uma separação nítida entre os dois sobreviventes e o resto do conjunto.
 
@@ -1149,8 +1146,8 @@ variável cuja associação com o desfecho é detectável de modo robusto e aut�
 matéria ao tribunal. Nem a tese jurídica invocada, nem a câmara, nem o relator
 sobrevivem ao controle. Sobrevive também a tendência temporal, mas confundida com a primeira. Diferentemente das versões anteriores deste
 trabalho, em que nenhum teste sobrevivia e a conclusão poderia ser atribuída a
-falta de potência, aqui há potência suficiente para detectar um efeito, e o
-efeito detectado é o do rito.
+falta de potência, aqui há potência suficiente para detectar uma associação, e a
+associação detectada é a do rito.
 \end{quote}
 
 \section{Discussão}\label{sec:discussao}
@@ -1185,11 +1182,12 @@ com o rito que o desfecho apresenta a associação mais forte no corpus.
 
 \subsection{O que o corpus não autoriza afirmar}
 
-Composição do colegiado; efeito causal de qualquer variável sobre o desfecho;
-diferença entre gabinetes; \emph{interpretação} da tendência temporal (ela
-sobrevive ao controle, mas o corpus não distingue endurecimento do tribunal de
-mudança de composição recursal); e qualquer afirmação sobre unanimidade que
-ultrapasse o quarto do corpus com votação identificada.
+O corpus não autoriza afirmar a composição do colegiado, efeito causal de
+qualquer variável sobre o desfecho, diferença entre gabinetes nem a
+\emph{interpretação} da tendência temporal (ela sobrevive ao controle, mas o
+corpus não distingue endurecimento do tribunal de mudança de composição
+recursal). Também não autoriza afirmação sobre unanimidade que ultrapasse a
+fração do corpus com votação identificada.
 
 \subsection{Convergência com o estudo-piloto}
 
@@ -1200,19 +1198,19 @@ reprocessados do zero, obtém 37,2\% sobre os que têm mérito julgado, ou
 33,9\% sobre o total de registros.
 
 A diferença tem explicação identificável, e sua identificação é ela própria um
-resultado. O estudo-piloto cobria janela temporal mais recente e estreita; o
+resultado. O estudo-piloto cobria janela temporal mais recente e estreita. O
 corpus atual alcança 2015, e a Seção~\ref{subsec:camaras} mostra que a taxa cai
 ao longo do tempo. Além disso, os dois corpora diferem na composição por classe
-recursal, a variável que este capítulo identificou como a única com efeito
-robusto. Trata-se, portanto, de confirmação da própria tese do trabalho: taxas
+recursal, a variável que este capítulo identificou como a única com associação
+robusta com o desfecho. Trata-se, portanto, de confirmação da própria tese do trabalho: taxas
 globais de temas distintos não são comparáveis sem estratificação, e as duas
 medidas divergem exatamente pelos dois eixos que o capítulo apontou como
 relevantes.
 
 Registre-se, para transparência, a sequência de erros entre as versões: a
 primeira acertava o rótulo, porque o extraía da zona da ementa, e errava o
-corpus; a segunda corrigiu o corpus e passou a errar o rótulo, ao localizar o
-dispositivo numa cauda espúria; a terceira, ao corrigir a cauda, passou a
+corpus. A segunda corrigiu o corpus e passou a errar o rótulo, ao localizar o
+dispositivo em uma cauda espúria. A terceira, ao corrigir a cauda, passou a
 truncar documentos legítimos em citações de precedente. A auditoria descrita
 neste capítulo (e, sobretudo, o hábito de submeter cada correção ao mesmo controle externo que denunciou o erro anterior) é o que tornou possível ter
 corpus e rótulo corretos ao mesmo tempo.
@@ -1222,22 +1220,21 @@ corpus e rótulo corretos ao mesmo tempo.
 \begin{description}
 \item[Tamanho amostral nos estratos.] $n = 422$ dá potência confortável ao
 conjunto, mas os tópicos menores e o grupo de conflito de competência ($n = 7$)
-permanecem com intervalos largos. A conclusão negativa sobre gabinetes é agora
-robusta; as conclusões sobre tópicos pequenos, não.
+permanecem com intervalos largos. A conclusão negativa sobre gabinetes tem
+agora base amostral maior. As conclusões sobre tópicos pequenos, não.
 \item[Ausência de acórdãos do STJ.] O recorte contém apenas o TJCE, o que impede
-o cotejo entre o balanço de determinação do art.~606 do CPC e o fluxo de caixa
-descontado admitido pela jurisprudência superior. A coleta foi tentada e falhou:
-o sistema de pesquisa do STJ foi atualizado em agosto de 2026 e passou a
-renderizar os resultados por JavaScript, de modo que a rotina de raspagem
+o cotejo com a jurisprudência superior sobre o critério de apuração de haveres
+do art.~606 do CPC. A coleta foi tentada em agosto de 2026 e falhou: o sistema
+de pesquisa do STJ passou a renderizar os resultados por JavaScript, de modo que a rotina de raspagem
 recebeu apenas o formulário vazio.
 \item[Cobertura do campo de votação.] Com 23,2\% de cobertura, as análises de
 unanimidade e divergência são meramente indicativas.
 \item[Qualidade do agrupamento.] A silhueta de 0,018 indica grupos pouco
 separados no espaço textual, e a distribuição é desequilibrada: um tópico
-concentra 257 dos 426 acórdãos agrupados e cinco dos oito rótulos saem como variações de
+concentra 257 dos 426 acórdãos agrupados e quatro dos oito rótulos saem como variações de
 ``apuração de haveres''. A leitura correta é que não há estrutura
 temática recuperável por TF-IDF neste corpus. Os tópicos organizam o material de
-modo exploratório; não constituem taxonomia. Registre-se que uma versão anterior
+modo exploratório e não constituem taxonomia. Registre-se que uma versão anterior
 desta seção tinha um grupo distinguido por \emph{nome próprio}, resíduo do
 cabeçalho institucional que a extração injetava no meio da ementa, hoje removido
 antes da segmentação.

@@ -1,15 +1,15 @@
 \chapter{Introdução}\label{introduuxe7uxe3o}
 
-\section{Contexto e Motivação}\label{contexto-e-motivauxe7uxe3o}
+\section{Contexto e motivação}\label{contexto-e-motivauxe7uxe3o}
 
 A exigência de que decisões judiciais sejam fundamentadas, coerentes e
 aplicadas de maneira consistente é anterior a qualquer técnica de análise
 e atravessa a tradição filosófica que sustenta o Estado Democrático de
 Direito. Kant a formula como universalidade: a norma legítima é aquela
-cujo princípio se aplica igualmente a todos (Kant, 1785). Rousseau a
+cujo princípio se aplica igualmente a todos (Kant, 2007). Rousseau a
 formula como pacto: os indivíduos abdicam de parcela da liberdade natural
 em favor de um corpo político que lhes garanta igualdade perante a lei
-(Rousseau, 1762). Habermas a formula como procedimento: a legitimidade da
+(Rousseau, 2002). Habermas a formula como procedimento: a legitimidade da
 norma decorre de deliberação que torne todo ato de aplicação do direito
 justificável por razões públicas e acessíveis ao escrutínio racional
 (Habermas, 1992). Os três convergem em um ponto que interessa diretamente
@@ -23,8 +23,7 @@ societárias mobilizam conceitos relacionais (a \emph{affectio
 societatis}, a quebra de confiança entre sócios, a inviabilidade da
 manutenção do vínculo) que resistem à subsunção mecânica a regras
 predefinidas. O magistrado precisa fundamentar a ruptura de um vínculo
-associativo com base em conceitos que a própria doutrina reconhece como
-de conteúdo vago e indeterminado (Coelho, 2019). É precisamente onde
+associativo com base em conceitos de conteúdo vago e indeterminado. É justamente onde
 a fundamentação é mais difícil de formalizar que examinar
 sistematicamente como os tribunais de fato decidem se torna mais
 necessário, e é essa a lacuna que a jurimetria se propõe a preencher.
@@ -33,53 +32,45 @@ Traduzir esse ideal filosófico em prática institucional é tarefa de
 enorme complexidade, sobretudo quando se consideram as dimensões do
 sistema de justiça brasileiro. Segundo o relatório \emph{Justiça em
 Números 2024}, publicado pelo Conselho Nacional de Justiça (CNJ), o
-Poder Judiciário brasileiro encerrou o ano-base de 2023 com
-aproximadamente 83,8 milhões de processos pendentes, tendo
-recebido cerca de 31,5 milhões de novos casos ao longo do período (CNJ,
-2024). Nesse cenário de escala massiva, os litígios de natureza
-societária, embora representem fração menor do total em comparação
-com demandas consumeristas ou trabalhistas, apresentam complexidade
-argumentativa desproporcional ao seu volume. A dissolução parcial ou
+Poder Judiciário brasileiro encerrou o ano de 2023 com 83,8 milhões de
+processos em tramitação e recebeu 35,3 milhões de casos novos ao longo do
+ano (CNJ, 2024). Nessa escala, os litígios societários se destacam menos
+pelo volume do que pela complexidade argumentativa. A dissolução parcial ou
 total de sociedades, a exclusão judicial de sócios e as ações de
 apuração de haveres são processos que exigem do julgador a análise de
 contratos sociais, balanços patrimoniais, laudos periciais e, sobretudo,
 a avaliação de conceitos normativos abertos como a preservação da
-empresa e o princípio da boa-fé objetiva nas relações entre sócios. A taxa de congestionamento bruta do Judiciário, de 64,3\% em 2024 (CNJ, 2025), torna ainda mais premente a necessidade de
-ferramentas que auxiliem na compreensão dos padrões decisórios nessa
-área.
+empresa e o princípio da boa-fé objetiva nas relações entre sócios. A taxa de congestionamento do Judiciário, de 64,3\% em 2024 (CNJ, 2025),
+reforça a necessidade de ferramentas que ajudem a compreender os padrões
+decisórios nessa área.
 
-É nesse contexto que a ciência de dados e a inteligência artificial
-emergem como ferramentas promissoras para auxiliar a compreensão e o
-aprimoramento do fenômeno jurídico. A digitalização acelerada dos
-tribunais brasileiros, em que 99,4\% dos novos casos de 2024 foram
-ajuizados por meio eletrônico (CNJ, 2025), transformou o Judiciário em uma das
-maiores fontes de dados textuais do país, gerando anualmente centenas de
-milhões de páginas de decisões, despachos, sentenças e acórdãos em
-formato nativo digital. No domínio específico do Direito Societário,
-essa massa textual contém um registro detalhado de como os tribunais
-interpretam e aplicam conceitos-chave na resolução de conflitos entre
-sócios, constituindo um repositório até então inexplorado por métodos
-computacionais. A convergência entre o amadurecimento de técnicas de
+Nesse contexto, a ciência de dados e a inteligência artificial surgem como
+ferramentas para auxiliar a compreensão do fenômeno jurídico. A
+digitalização dos tribunais brasileiros, em que apenas 0,4\% dos casos
+novos de 2023 ingressaram em meio físico (CNJ, 2024), fez do Judiciário uma
+grande fonte de dados textuais em formato digital. No Direito Societário,
+esse material registra como os tribunais interpretam e aplicam conceitos
+centrais na resolução de conflitos entre sócios e ainda é pouco explorado
+por métodos computacionais. A convergência entre o amadurecimento de técnicas de
 processamento de linguagem natural (PLN), a disponibilidade de grandes
 modelos de linguagem (\emph{Large Language Models}, LLMs) e a
 urgência por maior eficiência e transparência no sistema de justiça cria
 as condições para uma nova geração de pesquisas no campo da análise
 jurídica quantitativa aplicada às relações empresariais.
 
-\section{Jurimetria como Resposta}\label{jurimetria-como-resposta}
+\section{Jurimetria como resposta}\label{jurimetria-como-resposta}
 
 A aplicação de métodos quantitativos ao direito possui raízes históricas
 que antecedem a era digital. O termo \emph{jurimetrics} foi cunhado pelo
-jurista e cientista norte-americano Lee Loevinger em artigo seminal
-publicado no \emph{Minnesota Law Review}, no qual argumentou que o
+jurista norte-americano Lee Loevinger em artigo publicado na
+\emph{Minnesota Law Review}, no qual argumentou que o
 direito deveria avançar da especulação jurisprudencial para a
 investigação científica, valendo-se de métodos estatísticos e
 computacionais para compreender o funcionamento real do sistema de
 justiça (Loevinger, 1949). A proposta de Loevinger inaugurou um campo de
 pesquisa que, ao longo das décadas seguintes, se desenvolveu de forma
-heterogênea em diferentes tradições acadêmicas: a \emph{empirical
-legal research} anglo-saxã, a \emph{analyse économique du droit}
-francófona e, mais recentemente, a jurimetria brasileira, que ganhou
+heterogênea em diferentes tradições acadêmicas, como a \emph{empirical
+legal research} anglo-saxã e, mais recentemente, a jurimetria brasileira, que ganhou
 impulso a partir dos anos 2010 com a disponibilização massiva de dados
 processuais eletrônicos (Nunes, 2016).
 
@@ -95,7 +86,7 @@ ao longo do tempo, a identificação de fatores que aumentam a
 probabilidade de exclusão judicial de sócio, a estimação de padrões nos
 valores de apuração de haveres e a detecção de disparidades regionais no
 tratamento de conceitos como \emph{affectio societatis} são apenas
-algumas das aplicações que essa disciplina viabiliza.
+algumas das aplicações possíveis.
 
 Este último aspecto, a detecção de disparidades na aplicação de
 conceitos normativos abertos, ilustra tanto o potencial quanto os
@@ -103,68 +94,60 @@ riscos da aplicação de métodos quantitativos ao direito. O caso do
 sistema COMPAS (\emph{Correctional Offender Management Profiling for
 Alternative Sanctions}), utilizado em tribunais norte-americanos para
 estimar o risco de reincidência criminal, tornou-se emblemático após a
-investigação da organização jornalística ProPublica revelar que o
-algoritmo apresentava viés racial significativo (Angwin \emph{et al.},
+investigação da organização jornalística ProPublica apontar viés
+racial no algoritmo (Angwin \emph{et al.},
 2016). O caso COMPAS evidenciou que ferramentas estatísticas e
 algorítmicas, quando aplicadas ao domínio jurídico sem adequado
 escrutínio metodológico e ético, podem reproduzir e até amplificar as
-desigualdades que deveriam ajudar a combater. Essa lição é fundamental
-para qualquer empreendimento de análise quantitativa do direito e
-informa diretamente as precauções metodológicas adotadas neste trabalho.
+desigualdades que deveriam ajudar a combater. Essa lição orienta as
+precauções metodológicas adotadas neste trabalho.
 
-Apesar dos avanços significativos da jurimetria nas últimas décadas, é
-possível identificar uma lacuna relevante na literatura: a maior parte
-dos estudos jurimétricos concentra-se em dados estruturados e
-metadados processuais (duração de processos, taxa de reforma de
-sentenças, distribuição de resultados por vara ou relator e incidência de
-classes e assuntos processuais). Embora essas análises sejam valiosas e
-tenham contribuído enormemente para a transparência do sistema de
-justiça, elas não alcançam o conteúdo argumentativo das decisões judiciais. No Direito Societário, os conceitos centrais que orientam a decisão judicial nessa área (\emph{affectio societatis}, abuso de poder de controle, justa causa para
-exclusão e viabilidade econômica da empresa) são construídos
-argumentativamente no corpo da decisão e não podem ser capturados por
-variáveis processuais tradicionais. Os argumentos invocados pelos
-magistrados, a estrutura retórica dos votos, os precedentes efetivamente
-utilizados, a coerência entre fundamentação e dispositivo, todo esse
-universo textual permanece, em grande medida, inexplorado por métodos
-quantitativos. É precisamente essa lacuna que o presente trabalho busca
-enfrentar.
+Apesar dos avanços da jurimetria, há uma lacuna na literatura: grande parte
+dos estudos trabalha com dados estruturados e metadados processuais, como
+duração dos processos, taxa de reforma de sentenças, distribuição de
+resultados por vara ou relator e incidência de classes e assuntos. Essas
+análises contribuem para a transparência do sistema de justiça, mas não
+alcançam o conteúdo argumentativo das decisões. No Direito Societário, os
+conceitos que orientam a decisão (\emph{affectio societatis}, abuso de poder
+de controle, justa causa para exclusão e viabilidade econômica da empresa)
+são construídos argumentativamente no corpo do acórdão e não podem ser
+capturados por variáveis processuais. Os argumentos invocados, os
+precedentes efetivamente utilizados e a coerência entre fundamentação e
+dispositivo ainda são pouco explorados por métodos quantitativos. É essa a
+lacuna que o presente trabalho busca enfrentar.
 
-\section{O Foco: Análise Argumentativa Societária com
+\section{O foco: análise argumentativa societária com
 LLMs}\label{o-foco-anuxe1lise-argumentativa-societuxe1ria-com-llms}
 
-A compreensão de por que a análise do conteúdo argumentativo é
-particularmente relevante no Direito Societário exige um breve retorno à
-filosofia do direito. Ronald Dworkin, em \emph{O Império do Direito},
+Para entender por que o conteúdo argumentativo importa no Direito
+Societário, convém um breve retorno à filosofia do direito. Ronald Dworkin,
+em \emph{O império do direito},
 sustentou que o direito é fundamentalmente uma prática
 interpretativa: diferentemente de disciplinas que operam com dados
 brutos e relações causais diretas, o direito lida com princípios,
 valores e normas que exigem interpretação sensível ao contexto moral e
-político de sua aplicação (Dworkin, 1986). Para Dworkin, a decisão
+político de sua aplicação (Dworkin, 1999). Para Dworkin, a decisão
 judicial correta não é aquela que simplesmente aplica uma regra de forma
 mecânica, mas a que reconstrói o direito como um todo coerente, buscando
 a melhor justificação moral do sistema jurídico existente.
 
-Essa dimensão interpretativa manifesta-se nas disputas societárias. Quando um tribunal decide pela dissolução de uma
-sociedade limitada, ele não se limita a verificar o preenchimento de
-requisitos formais; precisa avaliar se a \emph{affectio societatis}, elemento intencional e subjetivo que fundamenta a convergência de
+Essa dimensão interpretativa aparece nas disputas societárias. Quando um
+tribunal decide pela dissolução de uma sociedade limitada, ele não se
+limita a verificar requisitos formais. Precisa avaliar se a \emph{affectio societatis}, elemento intencional e subjetivo que fundamenta a convergência de
 vontades dos sócios, se extinguiu de modo irremediável. Quando decide
-pela exclusão de um sócio, precisa ponderar se a conduta deste configura
-justa causa nos termos do art. 1.030 do Código Civil, balanceando a
-proteção do sócio excluído com a preservação da empresa como unidade
-produtiva e geradora de empregos. Robert Alexy, na mesma linha de
-Dworkin, desenvolveu uma teoria da argumentação jurídica segundo a qual
-decisões judiciais devem satisfazer critérios de racionalidade
-discursiva, incluindo a ponderação de princípios conflitantes por meio
-de regras de proporcionalidade (Alexy, 1989). No contexto societário,
-essa ponderação envolve ao menos três princípios em tensão permanente: a
-autonomia privada dos sócios, a preservação da empresa e a função social
-do contrato, tríade cuja conciliação exige do julgador construções
-argumentativas de alta complexidade.
+pela exclusão de um sócio, precisa avaliar se a conduta deste configura
+falta grave nos termos do art.~1.030 do Código Civil, equilibrando a
+proteção do sócio excluído com a preservação da empresa. Robert Alexy
+desenvolveu uma teoria da argumentação jurídica segundo a qual as decisões
+judiciais devem satisfazer critérios de racionalidade discursiva (Alexy,
+1989). No contexto societário, a fundamentação precisa conciliar ao menos
+três princípios em tensão: a autonomia privada dos sócios, a preservação da
+empresa e a função social do contrato.
 
 O problema que motiva este trabalho pode ser enunciado em três passos.
 Primeiro: os conceitos que decidem os litígios societários (a
 \emph{affectio societatis}, a quebra de confiança, a justa causa e a
-inviabilidade da empresa) não têm definição fechada em lei; seu conteúdo
+inviabilidade da empresa) não têm definição fechada em lei. Seu conteúdo
 é construído acórdão a acórdão, na fundamentação. Segundo: a jurimetria
 tradicional trabalha com metadados (classe processual, órgão
 julgador, relator, data e resultado) e, por isso, consegue medir
@@ -178,34 +161,30 @@ convertendo o texto da fundamentação em variáveis passíveis de
 tratamento estatístico.
 
 Os LLMs são modelos de aprendizado profundo baseados na arquitetura
-\emph{Transformer} (Vaswani \emph{et al.}, 2017), treinados em \emph{corpora}
-textuais massivos e capazes de processar, compreender e gerar texto em linguagem natural com sofisticação semântica elevada. Diferentemente de
-técnicas clássicas de PLN, como modelos de saco de palavras
-(\emph{bag of words}), TF-IDF (\emph{Term Frequency--Inverse Document Frequency}) ou tópicos latentes (LDA), que operam
-em nível léxico-estatístico, os LLMs capturam relações semânticas
-profundas, estruturas argumentativas complexas e nuances contextuais que
-se aproximam da compreensão humana do texto (Brown \emph{et al.}, 2020).
-Modelos como GPT-4 (OpenAI, 2023), Claude (Anthropic, 2024) e LLaMA
-(Touvron \emph{et al.}, 2023) demonstraram desempenho relevante em tarefas que envolvem raciocínio, interpretação e análise de textos
-especializados, incluindo textos jurídicos.
+\emph{Transformer} (Vaswani \emph{et al.}, 2017), treinados em grandes
+\emph{corpora} textuais e capazes de gerar texto em linguagem natural.
+Diferentemente de técnicas clássicas de PLN, como o modelo de saco de
+palavras (\emph{bag of words}), o TF-IDF (\emph{Term Frequency--Inverse
+Document Frequency}) e a alocação latente de Dirichlet (LDA), que operam em
+nível léxico-estatístico, os LLMs representam cada palavra em função do
+contexto e podem executar tarefas novas a partir de poucos exemplos dados no
+próprio comando (Brown \emph{et al.}, 2020). Modelos como GPT-4 (OpenAI,
+2023), Claude (Anthropic, 2024) e LLaMA (Touvron \emph{et al.}, 2023)
+apresentaram desempenho relevante em tarefas de raciocínio e de análise de
+textos especializados.
 
-A aplicação de LLMs à análise do Direito Societário abre possibilidades
-que métodos estatísticos tradicionais não conseguem alcançar: a
-identificação de como os magistrados constroem (ou não) o conceito de
-\emph{affectio societatis} em seus votos; a avaliação da coerência entre
-os fatos narrados e a conclusão pela dissolução ou manutenção da
-sociedade; a detecção de padrões na forma como a justa causa para
-exclusão de sócio é fundamentada; a classificação de tipos de raciocínio
-jurídico (dedutivo, analógico, teleológico) empregados em cada categoria
-de litígio societário; e a análise comparativa de como diferentes
-câmaras e relatores tratam os mesmos conceitos normativos. Essas
-capacidades permitem que a jurimetria avance de uma análise
-predominantemente quantitativa, centrada em contagens, proporções e
-distribuições, para uma análise quali-quantitativa, que
-integre a riqueza interpretativa da tradição hermenêutica com o rigor e
-a escala dos métodos computacionais.
+A aplicação de LLMs ao Direito Societário abre possibilidades que métodos
+estatísticos tradicionais não alcançam. Entre elas estão identificar como os
+magistrados constroem o conceito de \emph{affectio societatis} em seus votos,
+avaliar a coerência entre os fatos narrados e a conclusão pela dissolução ou
+manutenção da sociedade, detectar padrões na fundamentação da justa causa
+para exclusão de sócio e comparar como diferentes câmaras e relatores tratam
+os mesmos conceitos. Com isso, a jurimetria pode passar de uma análise
+centrada em contagens e proporções para uma análise quali-quantitativa, que
+une a leitura interpretativa da tradição hermenêutica à escala dos métodos
+computacionais.
 
-O presente trabalho situa-se, portanto, na interseção entre a jurimetria
+O presente trabalho situa-se na interseção entre a jurimetria
 e a inteligência artificial aplicada ao direito, propondo a utilização
 de LLMs como instrumento de análise da argumentação jurídica em decisões
 do Tribunal de Justiça do Estado do Ceará (TJCE),
@@ -215,16 +194,14 @@ com inteiro teor no repositório de jurisprudência do TJCE, a partir de doze
 expressões de busca entre aspas que cobrem as denominações sob as quais a
 quebra do vínculo societário é litigada, de ``exclusão de sócio'' a
 ``resolução da sociedade em relação a um sócio''. Após triagem temática
-reprodutível, 458 acórdãos compõem o corpus curado e
-\textbf{422} a camada de núcleo efetivamente analisada. A escolha desse
-recorte fundamenta-se na relevância crescente dos conflitos societários
-no cenário empresarial cearense, na riqueza argumentativa que
-caracteriza esse tipo de litígio e na representatividade do TJCE como
-tribunal estadual de porte médio-grande no panorama nacional.
+reprodutível, 458 acórdãos compõem o corpus curado e 422 formam a camada de
+núcleo efetivamente analisada. A escolha desse recorte se apoia na riqueza
+argumentativa desse tipo de litígio e no porte do TJCE, classificado como
+tribunal de médio porte no relatório Justiça em Números (CNJ, 2025).
 
 \section{Objetivos}\label{objetivos}
 
-\subsection{Objetivo Geral}\label{objetivo-geral}
+\subsection{Objetivo geral}\label{objetivo-geral}
 
 Analisar como o Tribunal de Justiça do Estado do Ceará decide os recursos
 em litígio societário julgados entre 2015 e 2026, sob perspectiva
@@ -236,7 +213,7 @@ converter a incerteza estatística medida sobre esses padrões em restrição
 verificável da linguagem modal empregada na peça processual.
 
 \subsection{Objetivos
-Específicos}\label{objetivos-especuxedficos}
+específicos}\label{objetivos-especuxedficos}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -274,7 +251,7 @@ Específicos}\label{objetivos-especuxedficos}
   fundamentação judicial em matéria societária.
 \item
   \textbf{Converter a evidência empírica em restrição de linguagem}: propor
-  e avaliar uma escala que vincula a expressão modal admissível numa peça
+  e avaliar uma escala que vincula a expressão modal admissível em uma peça
   processual ao limite inferior do intervalo de confiança da taxa de
   acolhimento entre os precedentes semelhantes, de modo que a incerteza
   estatística se traduza em vedação textual verificável, e não em juízo de
@@ -292,72 +269,54 @@ inexistência pode determinar a dissolução de uma empresa, exige do
 intérprete uma compreensão que vai além da subsunção normativa,
 alcançando dimensões econômicas, psicológicas e até interpessoais do
 vínculo entre sócios. Juízes constroem caso a caso o significado prático
-desses conceitos; advogados precisam antecipar como diferentes câmaras e
-relatores os interpretam; pesquisadores buscam mapear tendências, mas
-dispõem de ferramentas limitadas para fazê-lo em escala. Embora esses
-métodos tradicionais sejam dotados de profundidade e rigor, eles são
-inerentemente limitados em escala: a capacidade humana de leitura e
-análise não permite que um indivíduo processe centenas de decisões
-societárias com o mesmo grau de atenção e consistência.
+desses conceitos. Advogados precisam antecipar como diferentes câmaras e
+relatores os interpretam. Pesquisadores buscam mapear tendências, mas
+dispõem de ferramentas limitadas para fazê-lo em escala. A leitura humana tem
+profundidade, mas não permite que um indivíduo analise centenas de decisões
+com o mesmo grau de atenção e consistência.
 
-Essa limitação de escala tem consequências práticas significativas. No
-plano acadêmico, estudos sobre argumentação em Direito Societário tendem
-a se basear em amostras reduzidas, frequentemente dezenas de decisões
-paradigmáticas, o que compromete a generalização das conclusões e
-impede a detecção de padrões sutis que só se manifestam em volumes
-maiores de dados. No plano profissional, advogados societaristas
+Essa limitação de escala tem consequências práticas. No plano acadêmico, a
+análise manual limita os estudos a amostras reduzidas, o que compromete a
+generalização das conclusões e impede a detecção de padrões que só aparecem
+em volumes maiores de dados. No plano profissional, advogados societaristas
 formulam estratégias com base em conhecimento tácito sobre a
 jurisprudência de determinadas câmaras, sem dispor de análises
 sistemáticas que confirmem ou refutem suas intuições. No plano
 institucional, a verificação da coerência argumentativa das decisões em
 matéria societária é realizada de forma pontual e assistemática. No
 plano social, a imprevisibilidade das decisões em litígios entre sócios
-gera insegurança jurídica que afeta diretamente o ambiente de negócios:
-empreendedores hesitam em constituir sociedades quando não podem
-antecipar como eventuais conflitos serão resolvidos pelo Judiciário
-(Sadek, 2004).
+gera insegurança jurídica, tema recorrente no debate sobre a reforma do
+Judiciário (Sadek, 2004).
 
-Os LLMs oferecem uma resposta a essa limitação. Por serem capazes de processar e analisar texto em linguagem
-natural com sofisticação semântica elevada, os LLMs viabilizam a análise de argumentação jurídica em escala ampliada para o Direito Societário, sem a necessidade de supervisão humana constante para cada
-documento individual. Essa capacidade abre possibilidades concretas: a criação de ferramentas de mapeamento jurisprudencial
-que permitam a advogados e empresários compreender como diferentes
-tribunais tratam conflitos societários; o desenvolvimento de sistemas de
-avaliação da qualidade argumentativa de decisões sobre dissolução e
-exclusão de sócio; a construção de indicadores de previsibilidade
-judicial em matéria societária baseados não apenas em dados processuais
-estruturados, mas no conteúdo efetivo da fundamentação; e, em
-perspectiva mais ampla, a redução da assimetria informacional entre
-partes litigantes, tornando visíveis padrões e tendências que antes
-permaneciam acessíveis apenas aos profissionais mais especializados.
+Os LLMs oferecem uma resposta a essa limitação. Por processarem texto em
+linguagem natural, permitem analisar a argumentação jurídica em escala,
+desde que suas saídas sejam verificadas. Isso abre possibilidades concretas,
+como ferramentas de mapeamento jurisprudencial que mostrem a advogados e
+empresários como os tribunais tratam conflitos societários, indicadores de
+previsibilidade baseados no conteúdo da fundamentação, e não só em dados
+processuais, e a redução da assimetria de informação entre as partes.
 
 O presente trabalho contribui, ainda, para a fronteira do conhecimento
 ao propor uma abordagem que integra tradições epistemológicas distintas.
-De um lado, a tradição estatística e computacional da jurimetria; de
+De um lado, está a tradição estatística e computacional da jurimetria. De
 outro, a tradição hermenêutica e argumentativa da filosofia do direito e
 do Direito Empresarial. A utilização de LLMs como ponte entre essas
-tradições, como instrumentos capazes de operacionalizar
-computacionalmente conceitos qualitativos como \emph{affectio
+tradições, como instrumentos capazes de operacionalizar conceitos
+qualitativos como \emph{affectio
 societatis}, quebra de confiança e ponderação entre autonomia privada e
 preservação da empresa, representa uma contribuição original ao campo
 e dialoga com tendências internacionais de pesquisa em inteligência
 artificial aplicada ao direito (Ashley, 2017; Katz, 2013).
 
-Do ponto de vista da formação em Estatística, este trabalho demonstra a
-aplicabilidade de métodos quantitativos avançados, incluindo modelos
-de linguagem, aprendizado de máquina e processamento de linguagem
-natural, a um domínio de alta relevância econômica e social. A
-análise de 422 acórdãos do TJCE sobre litígios societários, coletados no
-período de 2015 a 2026, oferece um corpus de dimensão suficiente para a
-aplicação rigorosa de métodos estatísticos e, ao mesmo tempo,
-circunscrito o bastante para permitir validação qualitativa por
-especialistas. A Estatística, como disciplina, tem no rigor metodológico
-e na capacidade de extrair conhecimento a partir de dados sua maior
-vocação; aplicá-la ao desafio de compreender como o Judiciário resolve
-conflitos entre sócios, conflitos que afetam diretamente a dinâmica
-empresarial e o desenvolvimento econômico, representa um exercício
-pleno dessa vocação.
+Do ponto de vista da formação em Estatística, este trabalho aplica métodos
+quantitativos, modelos de linguagem e processamento de linguagem natural a
+um domínio de relevância econômica e social. A análise de 422 acórdãos do
+TJCE sobre litígios societários, julgados de 2015 a 2026, oferece um corpus
+de dimensão suficiente para a aplicação de métodos estatísticos e, ao mesmo
+tempo, circunscrito o bastante para permitir a conferência manual de casos
+na auditoria do corpus.
 
-\section{Estrutura do Trabalho}\label{estrutura-do-trabalho}
+\section{Estrutura do trabalho}\label{estrutura-do-trabalho}
 
 O presente trabalho está organizado em sete capítulos, incluindo esta
 introdução. A seguir, apresenta-se brevemente o conteúdo de cada um dos
