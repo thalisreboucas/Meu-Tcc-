@@ -1,0 +1,56 @@
+# Segredos e configuração local
+.env
+**/.env
+*.key
+**/.claude/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dados com texto de acórdão (nomes das partes) ou volumosos
+dados/
+resultados/cache_llm/
+resultados/embeddings_teses.npz
+resultados/*.npy
+resultados/*.joblib
+resultados/painel_*.json
+resultados/sanidade_teses.csv
+resultados/dossie_*
+logs/
+*.log
+
+# Material de trabalho, não versionar
+_arquivo_v1/
+_to_delete/
+_EXCLUIR/
+_backup_antes_banca/
+_conferencia_referencias/
+apresentacao/
+Claude outputs/
+referencias/
+*.antes*
+
+# LaTeX (artefatos de compilação, em qualquer subpasta)
+**/*.aux
+**/*.log
+**/*.out
+**/*.toc
+**/*.idx
+**/*.ilg
+**/*.ind
+**/*.bbl
+**/*.blg
+**/*.glo
+**/*.gls
+**/*.glg
+**/*.acn
+**/*.acr
+**/*.alg
+**/*.ist
+**/*.lof
+**/*.lot
+**/*.synctex.gz
+latex_overleaf/documento.pdf

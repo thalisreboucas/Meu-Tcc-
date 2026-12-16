@@ -1,0 +1,39 @@
+# Termos de busca — EXCLUSÃO SOCIETÁRIA (TJCE / e-SAJ)
+# Um termo por linha. As aspas fazem parte do termo: elas pedem ao e-SAJ a
+# busca pela EXPRESSÃO EXATA. Sem elas, o sistema busca as palavras soltas e
+# devolve ruído. Linhas em branco e começadas por # são ignoradas.
+#
+# Uso:
+#   python 01_coletar.py --etapa buscar --termos-arquivo termos_exclusao.txt \
+#          --inicio 01/01/2024 --fim 31/12/2025 --max-paginas 1000
+
+# --- núcleo: a exclusão propriamente dita ---------------------------------
+"exclusão de sócio"
+"exclusão do sócio"
+"exclusão judicial de sócio"
+"exclusão extrajudicial de sócio"
+"exclusão de sócio minoritário"
+"exclusão de sócio majoritário"
+"excluir o sócio"
+"exclusão do sócio remisso"
+"sócio remisso"
+"sócio excluído"
+
+# --- o veículo processual: a exclusão é pedida como dissolução parcial -----
+# (art. 599, II e III, do CPC; sem isso perde-se a maior parte dos acórdãos)
+"dissolução parcial de sociedade"
+"dissolução parcial da sociedade"
+"resolução da sociedade em relação a um sócio"
+"resolução da sociedade"
+
+# --- a causa de pedir típica ----------------------------------------------
+"quebra da affectio societatis"
+"quebra do vínculo societário"
+"affectio societatis"
+"falta grave" e "sócio"
+"justa causa" e "sócio"
+
+# --- a consequência patrimonial, que costuma vir cumulada -----------------
+"apuração de haveres"
+"direito de retirada"
+"retirada de sócio"

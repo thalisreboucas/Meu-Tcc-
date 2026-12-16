@@ -1,0 +1,470 @@
+\chapter{Processamento de Linguagem Natural e LLMs}\label{cap:pln-llm}
+
+Este capítulo reúne o instrumental computacional sobre o qual a análise
+opera. Trata primeiro do processamento de linguagem natural e da arquitetura
+dos modelos de linguagem de grande escala, com a atenção voltada ao que eles
+permitem afirmar e ao que não permitem; em seguida, da sua aplicação ao
+domínio jurídico e das limitações que a literatura já documentou; e, por fim,
+da Regressão Logística, empregada no trabalho como modelo de associação, e não
+de predição.
+
+\section{Processamento de Linguagem Natural
+(PLN)}\label{processamento-de-linguagem-natural-pln}
+
+\subsection{Do vetor esparso ao vetor
+denso}\label{breve-histuxf3rico-das-regras-uxe0s-redes-neurais}
+
+O Processamento de Linguagem Natural (PLN, ou NLP, \emph{Natural Language
+Processing}) é o campo dedicado a possibilitar que máquinas compreendam,
+interpretem e gerem linguagem humana (JURAFSKY; MARTIN, 2024). Esta seção
+não percorre sua história: retoma apenas a linha que leva às duas
+representações efetivamente empregadas neste trabalho, a esparsa, usada
+no agrupamento por semelhança, e a densa e contextual, usada na extração
+da estrutura argumentativa.
+
+A representação esparsa canônica é o TF-IDF (\emph{Term
+Frequency--Inverse Document Frequency}), que pondera a importância de um
+termo em um documento relativamente a um corpus (SALTON; BUCKLEY, 1988):
+
+\[\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D),\]
+
+em que \(\text{TF}(t, d)\) é a frequência do termo \(t\) no documento
+\(d\) e \(\text{IDF}(t, D) = \log \frac{|D|}{|\{d \in D : t \in d\}|}\)
+penaliza termos presentes em muitos documentos. É representação eficaz e
+barata, e é a que este trabalho adota para medir semelhança entre
+acórdãos, pela razão exposta no Capítulo~\ref{metodologia}: ela é
+inspecionável, e cada dimensão corresponde a um termo que se pode ler.
+
+Suas limitações, porém, são estruturais. Os vetores são esparsos e de
+alta dimensionalidade, não capturam relação semântica entre palavras
+distintas e ignoram a ordem em que aparecem. Superá-las exigiu
+representações densas, e é por elas que a exposição continua.
+
+\subsection{Representações distribuídas e seu
+limite}\label{word2vec-e-representauxe7uxf5es-distribuuxeddas}
+
+Em 2013, Mikolov et al.~(2013) propuseram o Word2Vec, método eficiente
+para aprender representações vetoriais densas de palavras a partir de
+grandes \emph{corpora}. O princípio, formulado por Firth (1957), é que
+``you shall know a word by the company it keeps'': o significado de uma
+palavra é determinado pelos contextos em que ela aparece. O resultado é
+um espaço vetorial em que palavras semanticamente relacionadas ocupam
+posições próximas e relações analógicas emergem de operações vetoriais.
+Desenvolvimentos posteriores incluíram o GloVe, de Pennington, Socher e
+Manning (2014), e o FastText, de Bojanowski et al.~(2017), que incorporou
+informação subpalavra, útil para línguas morfologicamente ricas como o
+português.
+
+O limite dessas abordagens interessa diretamente a este trabalho, porque
+é ele que separa a representação usada no agrupamento da representação
+usada na extração. São representações estáticas: cada palavra possui um
+único vetor, qualquer que seja o contexto. A palavra ``banco'' recebe a
+mesma representação como instituição financeira e como assento, e a
+palavra ``provimento'' a mesma como resultado de recurso e como
+provimento de cargo. Superar essa limitação exigiu representações
+contextuais, e foi o que a arquitetura seguinte tornou viável.
+
+\subsection{A arquitetura Transformer}\label{a-arquitetura-transformer}
+
+O artigo ``Attention Is All You Need'' (VASWANI et al., 2017) introduziu
+a arquitetura Transformer, base de praticamente todos os modelos de
+linguagem de grande porte subsequentes. Ela rompeu com as arquiteturas
+recorrentes e convolucionais que dominavam o PLN, substituindo-as por um
+mecanismo baseado inteiramente em atenção.
+
+O componente central é a autoatenção (\emph{scaled dot-product
+attention}). Dada uma sequência representada pela matriz \(X\), o
+mecanismo computa por projeções lineares aprendidas as matrizes Query
+(\(Q\)), Key (\(K\)) e Value (\(V\)), e calcula
+
+\[\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V,\]
+
+em que \(d_k\) é a dimensão das chaves. O produto \(QK^\top\) mede a
+similaridade entre cada par de posições da sequência, a divisão por
+\(\sqrt{d_k}\) impede que esses valores saturem a função \emph{softmax},
+e a multiplicação por \(V\) produz cada saída como média ponderada dos
+vetores de valor. É essa ponderação, calculada em função do próprio
+contexto, que torna a representação contextual: o mesmo token recebe
+vetores distintos conforme o que o cerca.
+
+Sobre esse núcleo, a arquitetura acrescenta a atenção multi-cabeça, que
+computa várias funções de atenção em paralelo, em subespaços distintos,
+para capturar simultaneamente relações sintáticas, de correferência e
+semânticas de longo alcance; e a codificação posicional, necessária
+porque a atenção é invariante à ordem dos tokens e opera como conjunto,
+não como sequência. O modelo original foi proposto como arquitetura
+\emph{encoder-decoder} para tradução automática, e as duas famílias que
+o sucederam adotaram subconjuntos dela.
+
+\subsection{BERT e GPT: as duas famílias}\label{bert-representauxe7uxf5es-bidirecionais}
+
+O BERT (DEVLIN et al., 2019) utiliza apenas o \emph{encoder} e é
+pré-treinado de forma bidirecional: cada token atende a todos os demais,
+à esquerda e à direita. O pré-treinamento mascara 15\% dos tokens e pede
+ao modelo que os recupere a partir do contexto, além de uma tarefa de
+predição de sentença seguinte cuja utilidade foi depois questionada
+(LIU et al., 2019). Mais relevante que a arquitetura foi o paradigma que
+o BERT consolidou: pré-treinamento em larga escala seguido de ajuste fino
+em tarefa específica. Em vez de treinar do zero para cada tarefa, passou
+a ser possível pré-treinar uma vez um modelo genérico e adaptá-lo depois
+com poucos exemplos anotados, o que reduziu drasticamente o custo de
+entrada em aplicações especializadas, entre elas as jurídicas.
+
+A família GPT (RADFORD et al., 2018, 2019) adota a parte \emph{decoder} e
+a modelagem autoregressiva: prediz o próximo token usando apenas o
+contexto à esquerda, maximizando
+
+\[\mathcal{L}(\theta) = \sum_{i=1}^{n} \log P(x_i \mid x_1, \ldots, x_{i-1}; \theta).\]
+
+O escalamento sucessivo dessa família produziu o resultado que este
+trabalho aproveita. O GPT-3 (BROWN et al., 2020), com 175 bilhões de
+parâmetros, mostrou que modelos suficientemente grandes realizam tarefas
+sem ajuste fino, apenas com exemplos fornecidos no \emph{prompt}, o
+paradigma de \emph{in-context learning}; o GPT-4 (OPENAI, 2023) e
+sucessores mantiveram a tendência. É essa capacidade, e não o ajuste fino,
+que torna viável a extração estruturada descrita no
+Capítulo~\ref{metodologia}: sem ela, obter os seis elementos de Toulmin
+exigiria um corpus anotado que não existe para o direito societário
+brasileiro.
+
+\subsection{Tokenização}\label{tokenizauxe7uxe3o-bpe-wordpiece-e-sentencepiece}
+
+A tokenização segmenta o texto em unidades processáveis pelo modelo. As
+abordagens modernas operam em nível de subpalavra, equilibrando
+vocabulário finito e cobertura de palavras raras: o \emph{Byte Pair
+Encoding} funde iterativamente os pares mais frequentes (SENNRICH;
+HADDOW; BIRCH, 2016) e é usado pelo GPT; o WordPiece seleciona fusões
+pela verossimilhança e é usado pelo BERT; o SentencePiece trata o texto
+como sequência de caracteres Unicode, sem exigir pré-tokenização por
+espaços (KUDO; RICHARDSON, 2018).
+
+O ponto que importa aqui é o custo dessa segmentação em texto jurídico
+brasileiro. Termos técnicos compostos (``litisconsórcio passivo
+necessário''), abreviações (``art.'', ``inc.'', ``\S''), referências
+legislativas e citações formatadas são fragmentados de maneiras que
+podem comprometer a representação, e nenhum dos algoritmos acima foi
+calibrado para esse vocabulário. É uma das razões pelas quais este
+trabalho não confia ao modelo a determinação da variável dependente,
+reservando-lhe a extração da estrutura argumentativa.
+
+\subsection{Estratégias de uso: zero-shot, few-shot e
+fine-tuning}\label{estratuxe9gias-de-uso-zero-shot-few-shot-e-fine-tuning}
+
+A partir da difusão dos LLMs, três estratégias principais se consolidaram para a
+aplicação desses modelos a tarefas específicas:
+
+\textbf{Zero-shot}: o modelo recebe apenas a descrição da tarefa, sem
+exemplos. Por exemplo: ``Classifique o seguinte argumento jurídico como
+sendo de autoridade, consequencialista ou sistemático.'' Essa abordagem
+explora o conhecimento adquirido durante o pré-treinamento e é viável
+quando a tarefa é bem definida e o modelo é suficientemente poderoso.
+
+\textbf{Few-shot (in-context learning)}: o modelo recebe um pequeno
+número de exemplos demonstrativos no prompt antes da instância a ser
+processada. Brown et al.~(2020) demonstraram que o GPT-3 podia atingir
+desempenho competitivo em diversas tarefas apenas com 1 a 32 exemplos no
+prompt, sem atualização de parâmetros.
+
+\textbf{Fine-tuning}: os parâmetros do modelo pré-treinado são
+atualizados usando um conjunto de dados específico da tarefa. Essa
+abordagem requer dados anotados e recursos computacionais para o
+treinamento, mas tipicamente produz os melhores resultados. Variantes
+eficientes como LoRA (\emph{Low-Rank Adaptation}) (HU et al.,
+2022) e QLoRA (DETTMERS et al., 2023) permitem o ajuste fino de
+modelos de bilhões de parâmetros com hardware acessível, atualizando
+apenas uma pequena fração dos parâmetros por meio de decomposição de
+baixo posto.
+
+A escolha entre essas estratégias depende de fatores como a
+disponibilidade de dados anotados, os recursos computacionais, a
+complexidade da tarefa e os requisitos de desempenho. Para tarefas de
+análise argumentativa em textos jurídicos, a combinação de few-shot
+prompting para prototipagem rápida com fine-tuning para desempenho final
+constitui uma abordagem viável.
+
+\subsection{A Regressão Logística como modelo de
+associação}\label{regressao-logistica-como-modelo-de-associacao}
+
+Este trabalho não prediz desfechos judiciais: mede associações entre
+características do acórdão e o resultado do recurso. A distinção não é
+terminológica. Um modelo de predição é avaliado pelo acerto fora da amostra e
+justifica-se pela utilidade operacional; um modelo de associação é avaliado
+pela magnitude e pela precisão das estimativas, e serve para responder se
+determinada característica está ou não relacionada ao desfecho. A Regressão
+Logística presta-se às duas finalidades, mas a leitura de seus resultados muda
+inteiramente conforme a pergunta.
+
+\textbf{Formulação.} Para um desfecho binário (recurso acolhido ou não),
+a Regressão Logística (HOSMER; LEMESHOW; STURDIVANT, 2013) modela a
+probabilidade de acolhimento como
+
+\[P(Y = 1 \mid \mathbf{x}) = \sigma(\mathbf{w}^\top \mathbf{x} + b)
+= \frac{1}{1 + e^{-(\mathbf{w}^\top \mathbf{x} + b)}},\]
+
+em que \(\sigma\) é a função logística, \(\mathbf{x}\) é o vetor de covariáveis
+do acórdão e \(\mathbf{w}\) o vetor de coeficientes. Os parâmetros são
+estimados por máxima verossimilhança (HOSMER; LEMESHOW; STURDIVANT, 2013),
+maximizando
+
+\[\ell(\mathbf{w}, b) = \sum_{i=1}^{N} \left[ y_i \log \hat{p}_i
++ (1 - y_i) \log(1 - \hat{p}_i) \right],\]
+
+com \(\hat{p}_i = P(Y = 1 \mid \mathbf{x}_i)\).
+
+\textbf{Interpretação: a razão de chances.} É aqui que reside a utilidade do
+modelo para a jurimetria. Exponenciando um coeficiente, obtém-se a razão de
+chances associada à covariável correspondente:
+
+\[\text{RC}_j = e^{w_j}.\]
+
+que exprime quantas vezes as chances de acolhimento se multiplicam quando
+\(x_j\) passa de 0 para 1, mantidas as demais covariáveis constantes. Uma razão
+de chances de 2 significa chances dobradas; de 0,5, chances reduzidas à metade;
+de 1, ausência de associação. O intervalo de confiança da razão de chances é o
+que efetivamente comunica o resultado: quando ele contém o valor 1, os dados são
+compatíveis com ausência de efeito, por mais sugestiva que a estimativa pontual
+possa parecer.
+
+\textbf{Ajuste do modelo e o que ele significa.} O pseudo-\(R^2\) de McFadden,
+
+\[R^2_{\text{McFadden}} = 1 - \frac{\ell(\hat{\mathbf{w}})}{\ell_0}.\]
+
+compara a log-verossimilhança do modelo ajustado com a do modelo que contém
+apenas o intercepto. Valores baixos indicam que as covariáveis disponíveis
+explicam pouco da variação do desfecho, o que, num estudo de associação, é
+resultado substantivo e não falha técnica: significa que aquilo que se consegue
+extrair do texto de um acórdão não determina como ele foi decidido.
+
+\textbf{Duas cautelas de estimação.} A primeira é a \emph{separação}: quando uma
+covariável determina perfeitamente o desfecho na amostra, a verossimilhança não
+tem máximo interior e a estimativa foge para o infinito. Reportar razão de
+chances nesse caso é reportar um artefato do desenho, não uma medida. A segunda
+é a \emph{colinearidade}: variáveis indicadoras linearmente dependentes tornam a
+matriz de desenho deficiente em posto e impedem a identificação dos
+coeficientes. Ambas exigem diagnóstico explícito antes da interpretação, e não
+depois.
+
+\textbf{Vazamento de dados.} Quando uma covariável carrega informação sobre o
+desfecho que não estaria disponível no momento da decisão, a associação estimada
+mede a própria variável dependente, e não uma relação substantiva. O fenômeno é
+sistemático na literatura aplicada de aprendizado de máquina, com recorrência documentada em dezenas de campos (KAPOOR; NARAYANAN, 2023), e assume
+forma particular em textos judiciais, em que a fórmula do dispositivo aparece
+repetida na ementa e no relatório. O tratamento adotado neste trabalho é a
+máscara derivada da regra de rotulagem, formalizada na Seção~\ref{subsec:mascara}.
+
+\textbf{Multiplicidade.} Um modelo com \(k\) covariáveis produz \(k\) testes
+simultâneos. Somados aos testes de heterogeneidade por grupo, o número total
+cresce rapidamente, e com ele a probabilidade de ao menos um falso positivo,
+\(1 - 0{,}95^m\) para \(m\) testes ao nível de 5\%. O tratamento adotado neste
+trabalho é o controle da taxa de descoberta falsa, formalizado na
+Seção~\ref{subsec:bh}; o ponto teórico a reter é que, em
+jurimetria aplicada, o valor-\(p\) de um coeficiente isolado não é
+interpretável sem o número de testes que o acompanham.
+
+\section{LLMs Aplicados ao Domínio
+Jurídico}\label{llms-aplicados-ao-domuxednio-juruxeddico}
+
+\subsection{O campo do PLN jurídico (Legal
+NLP)}\label{o-campo-do-pln-juruxeddico-legal-nlp}
+
+A aplicação de técnicas de PLN a textos jurídicos constitui um subcampo
+em rápido crescimento, frequentemente denominado \emph{Legal NLP} ou
+\emph{Legal AI}. A linguagem jurídica apresenta características que a
+distinguem da linguagem geral e que demandam modelos especializados:
+vocabulário técnico extenso, estruturas sintáticas complexas com
+períodos longos, referências cruzadas a legislação e jurisprudência, uso
+intensivo de conectores lógicos e expressões formulaicas, além de um
+grau de formalidade e precisão terminológica incomum em outros domínios
+(CHALKIDIS et al., 2020).
+
+O modelo LegalBERT, proposto por Chalkidis et al.~(2020), foi
+um dos primeiros esforços significativos de pré-treinamento de modelo de
+linguagem especificamente para o domínio jurídico. Os autores
+pré-treinaram um modelo BERT em um corpus de textos legais em inglês,
+incluindo legislação europeia, decisões judiciais e contratos, e
+demonstraram que a especialização de domínio resulta em ganhos
+significativos de desempenho em tarefas como classificação de textos
+jurídicos, reconhecimento de entidades nomeadas legais e \emph{legal
+judgment prediction}.
+
+Outros modelos do cenário internacional incluem o Custom Legal-BERT
+(ZHENG et al., 2021), depois popularizado sob o nome CaseLaw-BERT pelo
+\emph{benchmark} LexGLUE, treinado em cerca de 3,4 milhões de decisões
+judiciais norte-americanas, e diversos modelos especializados para sistemas
+jurídicos específicos, como o LEGAL-BERT chinês e variantes para o direito
+europeu.
+
+\subsection{Modelos para o português
+brasileiro}\label{modelos-para-o-portuguuxeas-brasileiro}
+
+O desenvolvimento de modelos de linguagem para o português, e
+especificamente para o domínio jurídico brasileiro, tem avançado
+significativamente nos últimos anos, embora permaneça defasado em
+relação aos recursos disponíveis para o inglês.
+
+O BERTimbau é um
+modelo BERT pré-treinado especificamente para o português brasileiro,
+utilizando o corpus BrWaC (\emph{Brazilian Web as Corpus}), que
+compreende aproximadamente 2,7 bilhões de tokens coletados da web
+brasileira. Disponível nas versões base (110M parâmetros) e large (335M
+parâmetros), o BERTimbau demonstrou ganhos consistentes sobre modelos
+BERT multilíngues em tarefas de PLN em português, incluindo
+reconhecimento de entidades nomeadas, inferência textual e análise de
+sentimentos. Trata-se do modelo de referência (\emph{baseline}) para
+qualquer aplicação de PLN em português brasileiro (SOUZA; NOGUEIRA;
+LOTUFO, 2020).
+
+Partindo do BERTimbau, o Legal-BERTimbau
+foi submetido a pré-treinamento contínuo (\emph{continued
+pre-training}) em um corpus de cerca de 30.000 documentos jurídicos em
+português disponíveis publicamente. O Legal-BERTimbau demonstrou melhorias em tarefas de
+classificação e extração de informação no domínio jurídico lusófono,
+evidenciando que a especialização de domínio complementa a
+especialização linguística (MELO, 2022).
+
+Polo e colaboradores
+desenvolveram um modelo BERT treinado especificamente em textos do
+domínio jurídico brasileiro, utilizando um corpus diversificado que
+inclui decisões judiciais, legislação e peças processuais. O trabalho
+demonstrou que o pré-treinamento em textos legais brasileiros melhora o
+desempenho em tarefas como a classificação de tipos documentais, a
+extração de informações processuais e a predição de movimentações. O
+estudo também disponibilizou conjuntos de dados anotados que se tornaram recursos
+valiosos para a comunidade (POLO et al., 2021).
+
+A Maritaca AI, empresa brasileira de
+inteligência artificial, desenvolveu a família de modelos
+Sabiá, especificamente otimizada para o português brasileiro.
+Diferentemente dos modelos baseados em BERT, os modelos Sabiá adotam uma
+arquitetura decoder similar à família GPT, porém com treinamento
+focalizado em dados em português. A família inclui modelos de diferentes
+tamanhos, adequados a distintas aplicações. O Sabiá-2 (ALMEIDA et al.,
+2024), em particular, demonstrou desempenho competitivo com modelos
+internacionais de muito maior porte em avaliações focalizadas no
+português brasileiro, sugerindo que a especialização linguística pode
+compensar a menor escala de parâmetros (PIRES et al., 2023).
+
+\subsection{Legal Judgment Prediction
+(LJP)}\label{legal-judgment-prediction-ljp}
+
+A predição de resultados judiciais (\emph{Legal Judgment Prediction},
+LJP) é a tarefa mais explorada do PLN jurídico: prever o resultado de um
+caso a partir de informação disponível antes da decisão. A revisão de
+Feng, Li e Ng (2022) identifica três gerações de abordagens, dos
+classificadores sobre atributos manuais às redes neurais e, hoje, aos
+modelos baseados em Transformers. No Brasil, Silva \emph{et al.}~(2018) trataram da
+classificação de tipos de documento no STF e Lage-Freitas \emph{et al.}~(2022),
+da predição de decisões do Tribunal de Justiça de Alagoas.
+
+Cabe delimitar a relação deste trabalho com esse campo, porque a
+proximidade é aparente: \textbf{o que aqui se faz não é predição}. Não há
+conjunto de treino e teste, não há modelo ajustado para antecipar
+desfecho, e o desfecho não é estimado, mas lido do dispositivo por regra
+determinística e auditado. O que se estima são associações entre
+características observadas e o resultado já proferido, o que é descrição
+retrospectiva, não previsão. A distinção importa porque as duas tarefas
+respondem a perguntas diferentes e enfrentam objeções éticas
+diferentes.
+
+Ainda assim, duas observações da literatura de LJP são pertinentes. A
+primeira é que no direito societário a aplicação permanece incipiente,
+porque as decisões dependem de conceitos jurídicos indeterminados
+(\emph{affectio societatis}, justa causa, falta grave) que não se
+reduzem a atributos categóricos, e porque o volume de decisões
+disponíveis é muito menor que o de litígios consumeristas ou
+trabalhistas. É essa escassez que torna atraente o uso de modelos
+pré-treinados sem anotação prévia, caminho seguido neste trabalho. A
+segunda é que modelos treinados em um sistema jurídico transferem mal
+para outro, dadas as diferenças entre tradições, legislação e prática
+processual, o que reforça a necessidade de recursos construídos sobre
+material brasileiro.
+
+\subsection{LLMs para geração e análise de textos
+jurídicos}\label{llms-para-gerauxe7uxe3o-e-anuxe1lise-de-textos-juruxeddicos}
+
+Além da predição de resultados, os LLMs têm sido aplicados a um espectro
+crescente de tarefas no domínio jurídico:
+
+Sumarização de textos legais. A sumarização automática de
+decisões judiciais, contratos e peças processuais é uma das aplicações
+com maior potencial de impacto prático. Modelos como GPT-4 e Claude têm
+demonstrado capacidade de produzir resumos coerentes de textos jurídicos
+longos, embora a avaliação da qualidade desses resumos, especialmente
+no que diz respeito à precisão técnico-jurídica, permaneça um desafio
+aberto (DEROY; GHOSH; GHOSH, 2025).
+
+Extração de informação e entidades. A identificação automática
+de entidades relevantes em textos jurídicos, nomes de partes, valores
+monetários, datas, referências legislativas, precedentes citados, é
+uma tarefa fundamental para a construção de bases de dados estruturadas
+a partir de texto livre. Modelos Transformer têm superado
+sistematicamente abordagens anteriores nessa tarefa (CARDELLINO et al.,
+2017).
+
+Geração de textos jurídicos. A capacidade generativa dos LLMs
+levantou a possibilidade de assistência na redação de peças processuais,
+pareceres e até minutas de decisões. Embora essa aplicação suscite
+questões éticas e regulatórias profundas, ela já é uma realidade prática
+em escritórios de advocacia e órgãos judiciais, demandando investigação
+sobre a qualidade e os riscos do texto gerado.
+
+Análise de similaridade entre casos. A computação de
+similaridade semântica entre decisões judiciais permite a identificação
+automática de precedentes relevantes, a detecção de inconsistências
+jurisprudenciais e a análise de como determinadas teses se propagam pelo
+sistema judicial.
+
+\subsection{A lacuna na análise retórica e
+argumentativa}\label{a-lacuna-na-anuxe1lise-retuxf3rica-e-argumentativa}
+
+Apesar do avanço expressivo nas aplicações mencionadas, uma constatação
+crítica emerge da revisão da literatura: a grande maioria dos trabalhos
+em PLN jurídico concentra-se em tarefas de classificação (tipo
+de ação, resultado, tema), extração (entidades, relações) e
+predição (resultado, duração). Há uma lacuna significativa no
+que diz respeito à análise retórica e argumentativa das
+decisões judiciais, isto é, a identificação e categorização dos tipos
+de argumentos empregados, a avaliação da estrutura lógica da
+fundamentação e a análise das estratégias persuasivas utilizadas pelos
+magistrados.
+
+Essa lacuna é especialmente pronunciada no campo do direito
+societário. Enquanto áreas como o direito do consumidor e o direito
+trabalhista já contam com estudos de PLN e LJP relativamente
+consolidados, beneficiados pelo grande volume de decisões
+padronizadas, os litígios societários permanecem praticamente
+intocados pela pesquisa em PLN jurídico. Isso é paradoxal, pois decisões
+sobre dissolução de sociedade e exclusão de sócio apresentam uma riqueza
+argumentativa singular: dois acórdãos podem chegar ao mesmo resultado
+(por exemplo, decretar a dissolução parcial), mas diferir radicalmente
+em sua fundamentação, um baseando-se na quebra da \emph{affectio
+societatis}, outro na configuração de falta grave, um terceiro no abuso
+de poder de controle. A análise de metadados e classificação de
+resultados não captura essas diferenças substantivas que são, na
+verdade, o cerne do debate jurídico societário.
+
+Trabalhos pioneiros na análise argumentativa computacional incluem os de
+Poudyal et al.~(2020), que exploraram a mineração de argumentos
+(\emph{argument mining}) em decisões de cortes europeias, e de Mochales
+e Moens (2011), que propuseram métodos para a detecção automática de
+premissas e conclusões em textos jurídicos. No entanto, esses trabalhos
+antecederam a era dos LLMs e foram conduzidos em contextos jurídicos
+distintos do brasileiro, sem qualquer foco em direito societário.
+
+No cenário brasileiro, a análise argumentativa automatizada de decisões
+judiciais em matéria societária permanece essencialmente inexplorada. A
+combinação de modelos de linguagem de grande porte, com sua
+capacidade de compreensão contextual profunda, com frameworks
+teóricos de argumentação, como os de Toulmin e Alexy, e com os
+institutos próprios do direito societário, como a \emph{affectio
+societatis}, a justa causa e a apuração de haveres, representa uma
+fronteira de pesquisa com potencial para transformar tanto a jurimetria
+quanto a prática jurídica empresarial.
+
+É nessa convergência, entre os dados do Judiciário brasileiro e os
+métodos da jurimetria (Capítulo~\ref{cap:direito-dados-argumentacao}),
+as teorias de argumentação jurídica, as capacidades dos LLMs e os
+modelos especializados em português jurídico
+(Capítulo~\ref{cap:pln-llm}) e os institutos do direito societário
+brasileiro (Capítulo~\ref{cap:societario}), que se situa a contribuição
+pretendida pelo presente trabalho.

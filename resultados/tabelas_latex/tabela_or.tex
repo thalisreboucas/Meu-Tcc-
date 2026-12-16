@@ -1,0 +1,20 @@
+\begin{table}
+\caption{Razões de chance ajustadas de acolhimento (regressão logística).}
+\label{tab:or}
+\begin{tabular}{llrrrrrr}
+\toprule
+variavel & tipo & coef & odds\_ratio & or\_ic\_inf & or\_ic\_sup & p\_valor & suspeita\_separacao \\
+\midrule
+tx\_exclusao\_falta\_grave & binaria & -0.219 & 0.803 & 0.421 & 1.532 & 0.506 & False \\
+tx\_dissolucao\_parcial & binaria & 0.398 & 1.489 & 0.818 & 2.710 & 0.193 & False \\
+tx\_quebra\_affectio & binaria & 0.134 & 1.144 & 0.597 & 2.190 & 0.686 & False \\
+tx\_apuracao\_haveres & binaria & 0.126 & 1.134 & 0.661 & 1.947 & 0.648 & False \\
+tx\_sociedade\_de\_fato & binaria & -0.351 & 0.704 & 0.303 & 1.633 & 0.413 & False \\
+capital & binaria & 0.254 & 1.289 & 0.766 & 2.167 & 0.339 & False \\
+cam\_4a\_camara\_direito\_privado & binaria & -0.146 & 0.864 & 0.503 & 1.482 & 0.595 & False \\
+cam\_1a\_camara\_direito\_privado & binaria & -0.071 & 0.931 & 0.504 & 1.722 & 0.821 & False \\
+cam\_3a\_camara\_direito\_privado & binaria & 0.598 & 1.818 & 0.967 & 3.417 & 0.063 & False \\
+ano\_c & continua & -0.120 & 0.887 & 0.817 & 0.963 & 0.004 & False \\
+\bottomrule
+\end{tabular}
+\end{table}

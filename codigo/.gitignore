@@ -1,0 +1,11 @@
+# Segredos
+.env
+*.key
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Dados volumosos / PDFs
+dados/pdfs/
+*.log

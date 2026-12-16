@@ -1,0 +1,135 @@
+{
+  "n_analisado": 422,
+  "n_validos": 384,
+  "classes": {
+    "n": 381,
+    "k": 142,
+    "X2": 22.13444417173571
+  },
+  "processos": {
+    "n_processos": 330,
+    "tamanho_medio": 1.1545454545454545,
+    "distribuicao_tamanhos": {
+      "1": 285,
+      "2": 40,
+      "3": 4,
+      "4": 1
+    }
+  },
+  "efeito_de_desenho": {
+    "ep_independencia": 0.024771691292829932,
+    "ep_agrupado": 0.025587287208430103,
+    "deff": 1.066933053192117,
+    "n_efetivo": 357.0983192057837,
+    "n_boot": 4000
+  },
+  "por_classe": [
+    {
+      "classe": "Conflito de competência cível",
+      "k": 4,
+      "n": 7,
+      "taxa": 0.5714285714285714,
+      "ic_wilson": [
+        0.2504583645276572,
+        0.8417801447485302
+      ],
+      "ic_bootstrap": [
+        0.16666666666666666,
+        1.0
+      ],
+      "razao_larguras": 1.4092721783764894
+    },
+    {
+      "classe": "Apelação Cível",
+      "k": 77,
+      "n": 165,
+      "taxa": 0.4666666666666667,
+      "ic_wilson": [
+        0.3921704102345302,
+        0.542679714392255
+      ],
+      "ic_bootstrap": [
+        0.38953335373317016,
+        0.5416724860335196
+      ],
+      "razao_larguras": 1.010828753423221
+    },
+    {
+      "classe": "Agravo de Instrumento",
+      "k": 48,
+      "n": 130,
+      "taxa": 0.36923076923076925,
+      "ic_wilson": [
+        0.2911386855184367,
+        0.45482941510164543
+      ],
+      "ic_bootstrap": [
+        0.2868217054263566,
+        0.4518599033816425
+      ],
+      "razao_larguras": 1.0082317940393333
+    },
+    {
+      "classe": "Agravo Interno Cível",
+      "k": 5,
+      "n": 27,
+      "taxa": 0.18518518518518517,
+      "ic_wilson": [
+        0.08180707142976529,
+        0.3669868361854843
+      ],
+      "ic_bootstrap": [
+        0.04343297101449277,
+        0.34782608695652173
+      ],
+      "razao_larguras": 1.0673727717068842
+    },
+    {
+      "classe": "Embargos de Declaração Cível",
+      "k": 8,
+      "n": 52,
+      "taxa": 0.15384615384615385,
+      "ic_wilson": [
+        0.08007685016780323,
+        0.27524085176410146
+      ],
+      "ic_bootstrap": [
+        0.043478260869565216,
+        0.288135593220339
+      ],
+      "razao_larguras": 1.2535986675291368
+    }
+  ],
+  "permutacao_blocos": {
+    "X2_observado": 22.13444417173571,
+    "p_valor": 4.999750012499375e-05,
+    "n_perm": 20000
+  },
+  "um_por_processo": {
+    "n_rep": 500,
+    "p_mediano": 0.002481800082617913,
+    "prop_p_menor_005": 1.0
+  },
+  "kappa_regra_ementa": {
+    "n": 321,
+    "concordancia": 0.9314641744548287,
+    "kappa": 0.8814941602899719,
+    "ic95": [
+      0.8327218881874573,
+      0.9234561982958266
+    ],
+    "n_boot": 2000
+  },
+  "kappa_regra_ementa_com_duplicatas": {
+    "n": 325,
+    "concordancia": 0.92,
+    "kappa": 0.8632243444480414,
+    "ic95": [
+      0.8116021186195821,
+      0.9110404794761389
+    ],
+    "n_boot": 2000
+  },
+  "semente": 42,
+  "base": "422 (sem duplicatas)"
+}

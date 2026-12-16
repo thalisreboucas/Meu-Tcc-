@@ -1,0 +1,37 @@
+# Núcleo — obrigatório
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.3
+matplotlib>=3.7
+cycler>=0.12
+requests>=2.31
+
+# Coleta: e-SAJ/TJCE (Selenium) e STJ/SCON (requests, com fallback Selenium)
+selenium>=4.15
+beautifulsoup4>=4.12
+pdfplumber>=0.10
+
+# Estatística inferencial (razões de chance)
+statsmodels>=0.14
+
+# Dossiê em HTML
+markdown>=3.5
+
+# ANONIMIZAÇÃO (capítulo 4.1) — obrigatório para 03_peca.py.
+# O script FALHA sem isso, de propósito: é o que impede a degradação
+# silenciosa que fez a v1 declarar anonimização e não anonimizar nada.
+#   pip install spacy
+#   python -m spacy download pt_core_news_lg     (recomendado, ~570 MB)
+#   python -m spacy download pt_core_news_sm     (mínimo aceitável, ~20 MB)
+spacy>=3.7
+
+# Documentos do caso em .docx
+python-docx>=1.1
+
+# Opcional, recomendado: melhora muito a qualidade dos tópicos de semelhança.
+# Sem isso o agrupamento cai para TF-IDF e o script avisa.
+sentence-transformers>=2.2
+
+# Opcional: OCR de PDF digitalizado é chamado via CLI, não via pip.
+#   sudo apt install ocrmypdf tesseract-ocr-por

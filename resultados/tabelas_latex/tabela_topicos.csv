@@ -1,0 +1,9 @@
+﻿id;topico;n;n_merito;acolhimento;ic_inf;ic_sup;coesao;camara_predominante;n_relatores;dispositivo_principal
+1;Apuracao Haveres;257;240;0.44166666666666665;0.3803;0.5049;0.055799998342990875;4ª Câmara Direito Privado;37;CPC art. 85
+2;Apuracao Haveres — grupo formado pelo rito (embargos de declaração);65;59;0.15254237288135594;0.0824;0.2652;0.0843999981880188;2ª Câmara Direito Privado;26;CPC art. 1022
+3;Apuracao Haveres (competencia);28;20;0.5;0.2993;0.7007;0.09759999811649323;2ª Câmara Direito Privado;16;CPC art. 612
+4;Quebra Affectio;16;16;0.3125;0.1416;0.556;0.06719999760389328;1ª Câmara Direito Privado;13;CPC art. 373
+5;Desconsideracao Pj;16;16;0.1875;0.0659;0.4301;0.08460000157356262;2ª Câmara Direito Privado;9;CC art. 1003
+6;Apuracao Haveres (contas);15;13;0.3076923076923077;0.1268;0.5763;0.12960000336170197;4ª Câmara Direito Privado;10;CPC art. 550
+7;Apuracao Haveres (judicial);13;9;0.5555555555555556;0.2667;0.8112;0.10379999876022339;2ª Câmara Direito Privado;4;CPC art. 932
+8;Exclusao Falta Grave;11;10;0.3;0.1078;0.6032;0.10760000348091125;1ª Câmara Direito Privado;6;CPC art. 535

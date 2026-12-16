@@ -1,0 +1,11 @@
+﻿variavel;tipo;coef;odds_ratio;or_ic_inf;or_ic_sup;p_valor;suspeita_separacao
+tx_exclusao_falta_grave;binaria;-0.2194;0.803;0.421;1.532;0.50573;False
+tx_dissolucao_parcial;binaria;0.3981;1.489;0.818;2.71;0.19266;False
+tx_quebra_affectio;binaria;0.1342;1.144;0.597;2.19;0.68569;False
+tx_apuracao_haveres;binaria;0.126;1.134;0.661;1.947;0.64758;False
+tx_sociedade_de_fato;binaria;-0.3514;0.704;0.303;1.633;0.4132;False
+capital;binaria;0.2535;1.289;0.766;2.167;0.33903;False
+cam_4a_camara_direito_privado;binaria;-0.1464;0.864;0.503;1.482;0.59487;False
+cam_1a_camara_direito_privado;binaria;-0.071;0.931;0.504;1.722;0.82094;False
+cam_3a_camara_direito_privado;binaria;0.5978;1.818;0.967;3.417;0.06332;False
+ano_c;continua;-0.1202;0.887;0.817;0.963;0.00425;False

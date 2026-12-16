@@ -1,0 +1,1320 @@
+{
+  "metadados": {
+    "gerado_em": "2026-08-26T12:37:38",
+    "n_apos_filtro_de_camada": 426,
+    "n_analisado": 422,
+    "duplicatas_removidas": 4,
+    "camadas": [
+      "nucleo"
+    ],
+    "hash_corpus": "1e21008dfa4aced0",
+    "fonte_texto": {
+      "pdf": 422
+    },
+    "qualidade_segmentacao": {
+      "completa": 345,
+      "sem_dispositivo": 70,
+      "ementa_e_dispositivo": 7
+    }
+  },
+  "global": {
+    "n_validos": 384,
+    "n_acolhidos": 143,
+    "taxa_acolhimento": 0.3724,
+    "ic95": [
+      0.3255,
+      0.4218
+    ],
+    "distribuicao_desfecho": {
+      "desprovido": 241,
+      "provido": 84,
+      "parcial": 59,
+      "nao_conhecido": 31,
+      "indeterminado": 7
+    },
+    "excluidos_do_denominador": 38,
+    "nota": "Denominador exclui 'indeterminado' e 'nao_conhecido': recurso não conhecido não tem mérito julgado e não pode entrar numa taxa de acolhimento."
+  },
+  "escopo_orgao": {
+    "criterio": "4 Câmaras de Direito Privado do TJCE",
+    "n_validos_no_escopo": 374,
+    "taxa_no_escopo": 0.3717,
+    "ic95_no_escopo": [
+      0.3242,
+      0.4217
+    ],
+    "taxa_todos_os_orgaos": 0.3724,
+    "delta_pontos_percentuais": -0.07,
+    "n_registros_fora_do_escopo": 10,
+    "orgaos_fora_do_escopo": {
+      "Seção de Direito Privado": 3,
+      "6ª Câmara Direito Privado": 2,
+      "8ª Câmara Direito Privado": 2,
+      "1ª Câmara Direito Público": 1,
+      "7ª Câmara Direito Privado": 1,
+      "3ª Câmara Direito Público": 1
+    },
+    "nota": "Câmara de Direito Público é matéria alheia; a Seção de Direito Privado julga rescisória e IRDR, que não são recursos de mérito; 6ª, 7ª e 8ª Câmara de Direito Privado não existem no TJCE e são resíduo de metadado do TJSP. A taxa publicada é a de todos os órgãos; esta linha diz quanto ela se move quando o escopo é respeitado."
+  },
+  "por_grupo": {
+    "relator": [
+      {
+        "relator": "CLEIDE ALVES DE AGUIAR",
+        "n": 6,
+        "k": 6.0,
+        "taxa": 1.0,
+        "ic_inf": 0.6096657120978346,
+        "ic_sup": 1.0
+      },
+      {
+        "relator": "JUCID PEIXOTO DO AMARAL",
+        "n": 5,
+        "k": 3.0,
+        "taxa": 0.6,
+        "ic_inf": 0.2307242812760128,
+        "ic_sup": 0.882379225767352
+      },
+      {
+        "relator": "PAULO AIRTON ALBUQUERQUE FILHO",
+        "n": 17,
+        "k": 10.0,
+        "taxa": 0.5882352941176471,
+        "ic_inf": 0.36005442642999785,
+        "ic_sup": 0.7838894320978518
+      },
+      {
+        "relator": "JOSE RICARDO VIDAL PATROCÍNIO",
+        "n": 18,
+        "k": 10.0,
+        "taxa": 0.5555555555555556,
+        "ic_inf": 0.33716415642042774,
+        "ic_sup": 0.7544048187299437
+      },
+      {
+        "relator": "MARIA VILAUBA FAUSTO LOPES",
+        "n": 8,
+        "k": 4.0,
+        "taxa": 0.5,
+        "ic_inf": 0.21521606221387757,
+        "ic_sup": 0.7847839377861224
+      },
+      {
+        "relator": "DURVAL AIRES FILHO",
+        "n": 20,
+        "k": 10.0,
+        "taxa": 0.5,
+        "ic_inf": 0.2992980081982123,
+        "ic_sup": 0.7007019918017877
+      },
+      {
+        "relator": "MARIA DAS GRAÇAS ALMEIDA DE QUENTAL",
+        "n": 6,
+        "k": 3.0,
+        "taxa": 0.5,
+        "ic_inf": 0.18761630648265054,
+        "ic_sup": 0.8123836935173494
+      },
+      {
+        "relator": "RAIMUNDO NONATO SILVA SANTOS",
+        "n": 13,
+        "k": 6.0,
+        "taxa": 0.46153846153846156,
+        "ic_inf": 0.232060678095383,
+        "ic_sup": 0.7085620428549398
+      },
+      {
+        "relator": "EVERARDO LUCENA SEGUNDO",
+        "n": 11,
+        "k": 4.0,
+        "taxa": 0.36363636363636365,
+        "ic_inf": 0.15166471095367576,
+        "ic_sup": 0.6461988254921511
+      },
+      {
+        "relator": "MARIA DE FÁTIMA DE MELO LOUREIRO",
+        "n": 31,
+        "k": 11.0,
+        "taxa": 0.3548387096774194,
+        "ic_inf": 0.21116659093865403,
+        "ic_sup": 0.5305204593563113
+      },
+      {
+        "relator": "ANDRÉ LUIZ DE SOUZA COSTA",
+        "n": 6,
+        "k": 2.0,
+        "taxa": 0.3333333333333333,
+        "ic_inf": 0.09677141110578041,
+        "ic_sup": 0.700006684861608
+      },
+      {
+        "relator": "FRANCISCO BEZERRA CAVALCANTE",
+        "n": 50,
+        "k": 16.0,
+        "taxa": 0.32,
+        "ic_inf": 0.20758216260656845,
+        "ic_sup": 0.45810297308144077
+      },
+      {
+        "relator": "FRANCISCO DARIVAL BESERRA PRIMO",
+        "n": 13,
+        "k": 4.0,
+        "taxa": 0.3076923076923077,
+        "ic_inf": 0.12680703655710515,
+        "ic_sup": 0.5763065681945096
+      },
+      {
+        "relator": "HERACLITO VIEIRA DE SOUSA NETO",
+        "n": 13,
+        "k": 4.0,
+        "taxa": 0.3076923076923077,
+        "ic_inf": 0.12680703655710515,
+        "ic_sup": 0.5763065681945096
+      },
+      {
+        "relator": "FRANCISCO MAURO FERREIRA LIBERATO",
+        "n": 13,
+        "k": 4.0,
+        "taxa": 0.3076923076923077,
+        "ic_inf": 0.12680703655710515,
+        "ic_sup": 0.5763065681945096
+      },
+      {
+        "relator": "EMANUEL LEITE ALBUQUERQUE",
+        "n": 14,
+        "k": 4.0,
+        "taxa": 0.2857142857142857,
+        "ic_inf": 0.11721378644576919,
+        "ic_sup": 0.5464908432989318
+      },
+      {
+        "relator": "LIRA RAMOS DE OLIVEIRA",
+        "n": 7,
+        "k": 2.0,
+        "taxa": 0.2857142857142857,
+        "ic_inf": 0.08221892400405678,
+        "ic_sup": 0.6410655481673808
+      },
+      {
+        "relator": "CARLOS ALBERTO MENDES FORTE",
+        "n": 45,
+        "k": 12.0,
+        "taxa": 0.26666666666666666,
+        "ic_inf": 0.1596490352106652,
+        "ic_sup": 0.4103883775313494
+      },
+      {
+        "relator": "CARLOS AUGUSTO GOMES CORREIA",
+        "n": 8,
+        "k": 2.0,
+        "taxa": 0.25,
+        "ic_inf": 0.071479212752109,
+        "ic_sup": 0.5907245696898311
+      },
+      {
+        "relator": "FRANCISCO JAIME MEDEIROS NETO",
+        "n": 9,
+        "k": 2.0,
+        "taxa": 0.2222222222222222,
+        "ic_inf": 0.06322510711784673,
+        "ic_sup": 0.5474110308930111
+      },
+      {
+        "relator": "FRANCISCO LUCÍDIO DE QUEIROZ JÚNIOR",
+        "n": 10,
+        "k": 2.0,
+        "taxa": 0.2,
+        "ic_inf": 0.05668215145437519,
+        "ic_sup": 0.5098375284633583
+      },
+      {
+        "relator": "JOSE EVANDRO NOGUEIRA LIMA FILHO",
+        "n": 10,
+        "k": 2.0,
+        "taxa": 0.2,
+        "ic_inf": 0.05668215145437519,
+        "ic_sup": 0.5098375284633583
+      },
+      {
+        "relator": "PAULO DE TARSO PIRES NOGUEIRA",
+        "n": 9,
+        "k": 1.0,
+        "taxa": 0.1111111111111111,
+        "ic_inf": 0.019890887638544935,
+        "ic_sup": 0.434999705576656
+      }
+    ],
+    "relator_heterogeneidade": {
+      "X2": 30.957304901010826,
+      "p_valor": 0.11244437778111094,
+      "p0": 0.36257309941520466,
+      "n_sim": 20000,
+      "graus_liberdade_nominal": 22,
+      "grupos_descartados_n_zero": 0
+    },
+    "camara": [
+      {
+        "camara": "3ª Câmara Direito Privado",
+        "n": 64,
+        "k": 30.0,
+        "taxa": 0.46875,
+        "ic_inf": 0.35175987425176036,
+        "ic_sup": 0.5892791294852899
+      },
+      {
+        "camara": "2ª Câmara Direito Privado",
+        "n": 125,
+        "k": 45.0,
+        "taxa": 0.36,
+        "ic_inf": 0.28118686524079173,
+        "ic_sup": 0.44716144499753974
+      },
+      {
+        "camara": "4ª Câmara Direito Privado",
+        "n": 112,
+        "k": 39.0,
+        "taxa": 0.3482142857142857,
+        "ic_inf": 0.2663473534270656,
+        "ic_sup": 0.44014805550397085
+      },
+      {
+        "camara": "1ª Câmara Direito Privado",
+        "n": 73,
+        "k": 25.0,
+        "taxa": 0.3424657534246575,
+        "ic_inf": 0.24394867339318554,
+        "ic_sup": 0.45673374007231865
+      }
+    ],
+    "camara_heterogeneidade": {
+      "X2": 3.186223139904199,
+      "p_valor": 0.5247737613119344,
+      "p0": 0.3716577540106952,
+      "n_sim": 20000,
+      "graus_liberdade_nominal": 3,
+      "grupos_descartados_n_zero": 0
+    },
+    "classe": [
+      {
+        "classe": "Conflito de competência cível",
+        "n": 7,
+        "k": 4.0,
+        "taxa": 0.5714285714285714,
+        "ic_inf": 0.2504583645276572,
+        "ic_sup": 0.8417801447485302
+      },
+      {
+        "classe": "Apelação Cível",
+        "n": 165,
+        "k": 77.0,
+        "taxa": 0.4666666666666667,
+        "ic_inf": 0.3921704102345302,
+        "ic_sup": 0.542679714392255
+      },
+      {
+        "classe": "Agravo de Instrumento",
+        "n": 130,
+        "k": 48.0,
+        "taxa": 0.36923076923076925,
+        "ic_inf": 0.2911386855184367,
+        "ic_sup": 0.45482941510164543
+      },
+      {
+        "classe": "Agravo Interno Cível",
+        "n": 27,
+        "k": 5.0,
+        "taxa": 0.18518518518518517,
+        "ic_inf": 0.08180707142976529,
+        "ic_sup": 0.3669868361854843
+      },
+      {
+        "classe": "Embargos de Declaração Cível",
+        "n": 52,
+        "k": 8.0,
+        "taxa": 0.15384615384615385,
+        "ic_inf": 0.08007685016780323,
+        "ic_sup": 0.27524085176410146
+      }
+    ],
+    "classe_heterogeneidade": {
+      "X2": 22.13444417173571,
+      "p_valor": 0.00039998000099995,
+      "p0": 0.37270341207349084,
+      "n_sim": 20000,
+      "graus_liberdade_nominal": 4,
+      "grupos_descartados_n_zero": 0
+    },
+    "comarca": [
+      {
+        "comarca": "Jijoca de Jericoacoara",
+        "n": 6,
+        "k": 3.0,
+        "taxa": 0.5,
+        "ic_inf": 0.18761630648265054,
+        "ic_sup": 0.8123836935173494
+      },
+      {
+        "comarca": "Massapê",
+        "n": 5,
+        "k": 2.0,
+        "taxa": 0.4,
+        "ic_inf": 0.11762077423264783,
+        "ic_sup": 0.769275718723987
+      },
+      {
+        "comarca": "Iguatu",
+        "n": 5,
+        "k": 2.0,
+        "taxa": 0.4,
+        "ic_inf": 0.11762077423264783,
+        "ic_sup": 0.769275718723987
+      },
+      {
+        "comarca": "Fortaleza",
+        "n": 293,
+        "k": 113.0,
+        "taxa": 0.3856655290102389,
+        "ic_inf": 0.33175293866849764,
+        "ic_sup": 0.44253734993815197
+      },
+      {
+        "comarca": "Juazeiro do Norte",
+        "n": 11,
+        "k": 4.0,
+        "taxa": 0.36363636363636365,
+        "ic_inf": 0.15166471095367576,
+        "ic_sup": 0.6461988254921511
+      }
+    ],
+    "comarca_heterogeneidade": {
+      "X2": 0.3570780048029541,
+      "p_valor": 0.9945002749862507,
+      "p0": 0.3875,
+      "n_sim": 20000,
+      "graus_liberdade_nominal": 4,
+      "grupos_descartados_n_zero": 0
+    },
+    "votacao": [
+      {
+        "votacao": "voto_vencido",
+        "n": 6,
+        "k": 5.0,
+        "taxa": 0.8333333333333334,
+        "ic_inf": 0.43649717781352987,
+        "ic_sup": 0.9699466302516935
+      },
+      {
+        "votacao": "unanimidade",
+        "n": 76,
+        "k": 32.0,
+        "taxa": 0.42105263157894735,
+        "ic_inf": 0.31648619118038757,
+        "ic_sup": 0.5332159538298973
+      },
+      {
+        "votacao": "",
+        "n": 300,
+        "k": 104.0,
+        "taxa": 0.3466666666666667,
+        "ic_inf": 0.2950585411049252,
+        "ic_sup": 0.40215197007060216
+      }
+    ],
+    "votacao_heterogeneidade": {
+      "X2": 7.082050991343459,
+      "p_valor": 0.06264686765661717,
+      "p0": 0.36910994764397903,
+      "n_sim": 20000,
+      "graus_liberdade_nominal": 2,
+      "grupos_descartados_n_zero": 0
+    },
+    "ano": [
+      {
+        "ano": 2016,
+        "n": 6,
+        "k": 4.0,
+        "taxa": 0.6666666666666666,
+        "ic_inf": 0.299993315138392,
+        "ic_sup": 0.9032285888942195
+      },
+      {
+        "ano": 2018,
+        "n": 23,
+        "k": 13.0,
+        "taxa": 0.5652173913043478,
+        "ic_inf": 0.3681137508501646,
+        "ic_sup": 0.743653646743258
+      },
+      {
+        "ano": 2017,
+        "n": 20,
+        "k": 10.0,
+        "taxa": 0.5,
+        "ic_inf": 0.2992980081982123,
+        "ic_sup": 0.7007019918017877
+      },
+      {
+        "ano": 2019,
+        "n": 28,
+        "k": 13.0,
+        "taxa": 0.4642857142857143,
+        "ic_inf": 0.2953156998279538,
+        "ic_sup": 0.6418731076553209
+      },
+      {
+        "ano": 2021,
+        "n": 21,
+        "k": 9.0,
+        "taxa": 0.42857142857142855,
+        "ic_inf": 0.24469968925375957,
+        "ic_sup": 0.6345344563069328
+      },
+      {
+        "ano": 2023,
+        "n": 54,
+        "k": 21.0,
+        "taxa": 0.3888888888888889,
+        "ic_inf": 0.27041933829116505,
+        "ic_sup": 0.5221170146179231
+      },
+      {
+        "ano": 2022,
+        "n": 44,
+        "k": 17.0,
+        "taxa": 0.38636363636363635,
+        "ic_inf": 0.2572120275052556,
+        "ic_sup": 0.5337642460762172
+      },
+      {
+        "ano": 2024,
+        "n": 103,
+        "k": 35.0,
+        "taxa": 0.33980582524271846,
+        "ic_inf": 0.2555700851446703,
+        "ic_sup": 0.4355610509868385
+      },
+      {
+        "ano": 2025,
+        "n": 51,
+        "k": 12.0,
+        "taxa": 0.23529411764705882,
+        "ic_inf": 0.14004948834462846,
+        "ic_sup": 0.36762225160165285
+      },
+      {
+        "ano": 2020,
+        "n": 29,
+        "k": 6.0,
+        "taxa": 0.20689655172413793,
+        "ic_inf": 0.09846070197841039,
+        "ic_sup": 0.38390090403867905
+      }
+    ],
+    "ano_heterogeneidade": {
+      "X2": 16.679147354277173,
+      "p_valor": 0.07884605769711514,
+      "p0": 0.36939313984168864,
+      "n_sim": 20000,
+      "graus_liberdade_nominal": 9,
+      "grupos_descartados_n_zero": 0
+    }
+  },
+  "shrinkage_relator": {
+    "alpha": 22.9448,
+    "beta": 37.5378,
+    "kappa": 60.48,
+    "convergiu": true,
+    "media_prior": 0.3794,
+    "dp_entre_relatores": 0.0619,
+    "lrt": {
+      "G2": 0.5556820815060632,
+      "p_valor": 0.228002624097076,
+      "loglik_h0": -253.5238970952725,
+      "loglik_bb": -253.24605605451947
+    },
+    "n_relatores": 43,
+    "tabela": [
+      {
+        "relator": "CLEIDE ALVES DE AGUIAR",
+        "y": 6.0,
+        "n": 6,
+        "taxa_bruta": 1.0,
+        "taxa_encolhida": 0.4353736737787229,
+        "cred_inf": 0.3193191837391213,
+        "cred_sup": 0.555113246499042
+      },
+      {
+        "relator": "PAULO AIRTON ALBUQUERQUE FILHO",
+        "y": 10.0,
+        "n": 17,
+        "taxa_bruta": 0.5882352941176471,
+        "taxa_encolhida": 0.4251893191710837,
+        "cred_inf": 0.31796168958036714,
+        "cred_sup": 0.536076839259395
+      },
+      {
+        "relator": "JOSE RICARDO VIDAL PATROCÍNIO",
+        "y": 10.0,
+        "n": 18,
+        "taxa_bruta": 0.5555555555555556,
+        "taxa_encolhida": 0.4197716948038568,
+        "cred_inf": 0.31352370294569776,
+        "cred_sup": 0.5298945370269527
+      },
+      {
+        "relator": "DURVAL AIRES FILHO",
+        "y": 10.0,
+        "n": 20,
+        "taxa_bruta": 0.5,
+        "taxa_encolhida": 0.4093403313907098,
+        "cred_inf": 0.30501306867422884,
+        "cred_sup": 0.5179372867235083
+      },
+      {
+        "relator": "JOSÉ LOPES DE ARAÚJO FILHO",
+        "y": 3.0,
+        "n": 4,
+        "taxa_bruta": 0.75,
+        "taxa_encolhida": 0.4023531037728881,
+        "cred_inf": 0.28687777932478925,
+        "cred_sup": 0.5235685461579078
+      },
+      {
+        "relator": "FRANCISCO GOMES DE MOURA",
+        "y": 3.0,
+        "n": 4,
+        "taxa_bruta": 0.75,
+        "taxa_encolhida": 0.4023531037728881,
+        "cred_inf": 0.28687777932478925,
+        "cred_sup": 0.5235685461579078
+      },
+      {
+        "relator": "VILMA FREIRE BELMINO TEIXEIRA",
+        "y": 2.0,
+        "n": 2,
+        "taxa_bruta": 1.0,
+        "taxa_encolhida": 0.3992275336088084,
+        "cred_inf": 0.28226020727435125,
+        "cred_sup": 0.522308305962438
+      },
+      {
+        "relator": "JUCID PEIXOTO DO AMARAL",
+        "y": 3.0,
+        "n": 5,
+        "taxa_bruta": 0.6,
+        "taxa_encolhida": 0.396208677299737,
+        "cred_inf": 0.28206001925056257,
+        "cred_sup": 0.516365297901711
+      },
+      {
+        "relator": "RAIMUNDO NONATO SILVA SANTOS",
+        "y": 6.0,
+        "n": 13,
+        "taxa_bruta": 0.46153846153846156,
+        "taxa_encolhida": 0.3938997036477129,
+        "cred_inf": 0.2860228653732832,
+        "cred_sup": 0.507249300420283
+      },
+      {
+        "relator": "MARIA VILAUBA FAUSTO LOPES",
+        "y": 4.0,
+        "n": 8,
+        "taxa_bruta": 0.5,
+        "taxa_encolhida": 0.3934543134937267,
+        "cred_inf": 0.2819291392731736,
+        "cred_sup": 0.5108765734176726
+      },
+      {
+        "relator": "MARIA GLADYS LIMA VIEIRA",
+        "y": 2.0,
+        "n": 3,
+        "taxa_bruta": 0.6666666666666666,
+        "taxa_encolhida": 0.39293876394812155,
+        "cred_inf": 0.27736662615692215,
+        "cred_sup": 0.51490334701823
+      },
+      {
+        "relator": "TEODORO SILVA SANTOS",
+        "y": 2.0,
+        "n": 3,
+        "taxa_bruta": 0.6666666666666666,
+        "taxa_encolhida": 0.39293876394812155,
+        "cred_inf": 0.27736662615692215,
+        "cred_sup": 0.51490334701823
+      },
+      {
+        "relator": "MARIA DAS GRAÇAS ALMEIDA DE QUENTAL",
+        "y": 3.0,
+        "n": 6,
+        "taxa_bruta": 0.5,
+        "taxa_encolhida": 0.3902490939352393,
+        "cred_inf": 0.27740294073010213,
+        "cred_sup": 0.509352436793124
+      },
+      {
+        "relator": "JANE RUTH MAIA DE QUEIROGA",
+        "y": 1.0,
+        "n": 1,
+        "taxa_bruta": 1.0,
+        "taxa_encolhida": 0.3894561131628319,
+        "cred_inf": 0.27241839958158204,
+        "cred_sup": 0.5133088646587323
+      },
+      {
+        "relator": "MARLUCIA DE ARAÚJO BEZERRA - PORT 1.713/2016",
+        "y": 1.0,
+        "n": 1,
+        "taxa_bruta": 1.0,
+        "taxa_encolhida": 0.3894561131628319,
+        "cred_inf": 0.27241839958158204,
+        "cred_sup": 0.5133088646587323
+      },
+      {
+        "relator": "PAULO FRANCISCO BANHOS PONTE",
+        "y": 1.0,
+        "n": 1,
+        "taxa_bruta": 1.0,
+        "taxa_encolhida": 0.3894561131628319,
+        "cred_inf": 0.27241839958158204,
+        "cred_sup": 0.5133088646587323
+      },
+      {
+        "relator": "MARCOS WILLIAM LEITE DE OLIVEIRA",
+        "y": 2.0,
+        "n": 4,
+        "taxa_bruta": 0.5,
+        "taxa_encolhida": 0.3868450474753155,
+        "cred_inf": 0.27264142313682327,
+        "cred_sup": 0.5076999732842954
+      },
+      {
+        "relator": "MARIA DO LIVRAMENTO ALVES MAGALHÃES",
+        "y": 1.0,
+        "n": 3,
+        "taxa_bruta": 0.3333333333333333,
+        "taxa_encolhida": 0.3771864194045485,
+        "cred_inf": 0.26299940067510996,
+        "cred_sup": 0.4987058618624265
+      },
+      {
+        "relator": "INACIO DE ALENCAR CORTEZ NETO",
+        "y": 1.0,
+        "n": 3,
+        "taxa_bruta": 0.3333333333333333,
+        "taxa_encolhida": 0.3771864194045485,
+        "cred_inf": 0.26299940067510996,
+        "cred_sup": 0.4987058618624265
+      },
+      {
+        "relator": "EVERARDO LUCENA SEGUNDO",
+        "y": 4.0,
+        "n": 11,
+        "taxa_bruta": 0.36363636363636365,
+        "taxa_encolhida": 0.37694172556382505,
+        "cred_inf": 0.26901082417941385,
+        "cred_sup": 0.49139726140157586
+      },
+      {
+        "relator": "ANDRÉ LUIZ DE SOUZA COSTA",
+        "y": 2.0,
+        "n": 6,
+        "taxa_bruta": 0.3333333333333333,
+        "taxa_encolhida": 0.37520756732074484,
+        "cred_inf": 0.26366219714007355,
+        "cred_sup": 0.4938671711536112
+      },
+      {
+        "relator": "HELENA LUCIA SOARES",
+        "y": 0.0,
+        "n": 1,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3731913523879701,
+        "cred_inf": 0.2576478804690875,
+        "cred_sup": 0.49655191361577844
+      },
+      {
+        "relator": "JOÃO EVERARDO MATOS BIERMANN",
+        "y": 0.0,
+        "n": 1,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3731913523879701,
+        "cred_inf": 0.2576478804690875,
+        "cred_sup": 0.49655191361577844
+      },
+      {
+        "relator": "VERA LÚCIA CORREIA LIMA",
+        "y": 0.0,
+        "n": 1,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3731913523879701,
+        "cred_inf": 0.2576478804690875,
+        "cred_sup": 0.49655191361577844
+      },
+      {
+        "relator": "FERNANDO LUIZ XIMENES ROCHA",
+        "y": 0.0,
+        "n": 1,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3731913523879701,
+        "cred_inf": 0.2576478804690875,
+        "cred_sup": 0.49655191361577844
+      },
+      {
+        "relator": "CARLOS RODRIGUES FEITOSA",
+        "y": 0.0,
+        "n": 1,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3731913523879701,
+        "cred_inf": 0.2576478804690875,
+        "cred_sup": 0.49655191361577844
+      },
+      {
+        "relator": "MARIA REGINA OLIVEIRA CAMARA",
+        "y": 0.0,
+        "n": 1,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3731913523879701,
+        "cred_inf": 0.2576478804690875,
+        "cred_sup": 0.49655191361577844
+      },
+      {
+        "relator": "MARIA DE FÁTIMA DE MELO LOUREIRO",
+        "y": 11.0,
+        "n": 31,
+        "taxa_bruta": 0.3548387096774194,
+        "taxa_encolhida": 0.37105170459915265,
+        "cred_inf": 0.27552480093770687,
+        "cred_sup": 0.47192044380033665
+      },
+      {
+        "relator": "LIRA RAMOS DE OLIVEIRA",
+        "y": 2.0,
+        "n": 7,
+        "taxa_bruta": 0.2857142857142857,
+        "taxa_encolhida": 0.36964750454317713,
+        "cred_inf": 0.25939261622395116,
+        "cred_sup": 0.4872232443742764
+      },
+      {
+        "relator": "ANTÔNIO ABELARDO BENEVIDES MORAES",
+        "y": 0.0,
+        "n": 2,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3672186292314479,
+        "cred_inf": 0.25312849060544806,
+        "cred_sup": 0.4893627450433459
+      },
+      {
+        "relator": "SÉRGIA MARIA MENDONÇA MIRANDA",
+        "y": 0.0,
+        "n": 2,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3672186292314479,
+        "cred_inf": 0.25312849060544806,
+        "cred_sup": 0.4893627450433459
+      },
+      {
+        "relator": "HERACLITO VIEIRA DE SOUSA NETO",
+        "y": 4.0,
+        "n": 13,
+        "taxa_bruta": 0.3076923076923077,
+        "taxa_encolhida": 0.3666823809996289,
+        "cred_inf": 0.2610419934288224,
+        "cred_sup": 0.479198593563431
+      },
+      {
+        "relator": "FRANCISCO DARIVAL BESERRA PRIMO",
+        "y": 4.0,
+        "n": 13,
+        "taxa_bruta": 0.3076923076923077,
+        "taxa_encolhida": 0.3666823809996289,
+        "cred_inf": 0.2610419934288224,
+        "cred_sup": 0.479198593563431
+      },
+      {
+        "relator": "FRANCISCO MAURO FERREIRA LIBERATO",
+        "y": 4.0,
+        "n": 13,
+        "taxa_bruta": 0.3076923076923077,
+        "taxa_encolhida": 0.3666823809996289,
+        "cred_inf": 0.2610419934288224,
+        "cred_sup": 0.479198593563431
+      },
+      {
+        "relator": "CARLOS AUGUSTO GOMES CORREIA",
+        "y": 2.0,
+        "n": 8,
+        "taxa_bruta": 0.25,
+        "taxa_encolhida": 0.36424982057959904,
+        "cred_inf": 0.25526020298294755,
+        "cred_sup": 0.48075186892594707
+      },
+      {
+        "relator": "EMANUEL LEITE ALBUQUERQUE",
+        "y": 4.0,
+        "n": 14,
+        "taxa_bruta": 0.2857142857142857,
+        "taxa_encolhida": 0.36175932092040763,
+        "cred_inf": 0.2572333875068464,
+        "cred_sup": 0.47331906935661133
+      },
+      {
+        "relator": "DJALMA TEIXEIRA BENEVIDES",
+        "y": 0.0,
+        "n": 3,
+        "taxa_bruta": 0.0,
+        "taxa_encolhida": 0.3614340748609755,
+        "cred_inf": 0.24876616971061608,
+        "cred_sup": 0.4823741239159204
+      },
+      {
+        "relator": "FRANCISCO JAIME MEDEIROS NETO",
+        "y": 2.0,
+        "n": 9,
+        "taxa_bruta": 0.2222222222222222,
+        "taxa_encolhida": 0.3590075045186818,
+        "cred_inf": 0.2512583931539062,
+        "cred_sup": 0.4744466202693656
+      },
+      {
+        "relator": "FRANCISCO LUCÍDIO DE QUEIROZ JÚNIOR",
+        "y": 2.0,
+        "n": 10,
+        "taxa_bruta": 0.2,
+        "taxa_encolhida": 0.3539139433294239,
+        "cred_inf": 0.24738103888081886,
+        "cred_sup": 0.46830137313916026
+      },
+      {
+        "relator": "JOSE EVANDRO NOGUEIRA LIMA FILHO",
+        "y": 2.0,
+        "n": 10,
+        "taxa_bruta": 0.2,
+        "taxa_encolhida": 0.3539139433294239,
+        "cred_inf": 0.24738103888081886,
+        "cred_sup": 0.46830137313916026
+      },
+      {
+        "relator": "FRANCISCO BEZERRA CAVALCANTE",
+        "y": 16.0,
+        "n": 50,
+        "taxa_bruta": 0.32,
+        "taxa_encolhida": 0.3524969083023605,
+        "cred_inf": 0.2665415935659317,
+        "cred_sup": 0.4435113607085666
+      },
+      {
+        "relator": "PAULO DE TARSO PIRES NOGUEIRA",
+        "y": 1.0,
+        "n": 9,
+        "taxa_bruta": 0.1111111111111111,
+        "taxa_encolhida": 0.3446154149012439,
+        "cred_inf": 0.23830863206929354,
+        "cred_sup": 0.4593964159618602
+      },
+      {
+        "relator": "CARLOS ALBERTO MENDES FORTE",
+        "y": 12.0,
+        "n": 45,
+        "taxa_bruta": 0.26666666666666666,
+        "taxa_encolhida": 0.33128473517965096,
+        "cred_inf": 0.24513606714443215,
+        "cred_sup": 0.4234938502988361
+      }
+    ],
+    "nota_metodologica": "Intervalo de credibilidade CONDICIONAL aos hiperparâmetros estimados — ignora a incerteza em (alpha, beta) e é portanto mais estreito que o correto. kappa é limitado a 5.000 por construção: sob homogeneidade verdadeira a verossimilhança marginal é maximizada com kappa → infinito, e um otimizador sem limite devolve valores não reprodutíveis entre versões do SciPy.",
+    "aviso": "kappa = 60 NÃO é interpretável como concentração (p_LRT = 0.228). Leia o resultado como HOMOGENEIDADE entre relatores: o encolhimento puxa todas as taxas para a média global, que é exatamente o comportamento esperado quando não há diferença real entre gabinetes. Não cite o valor de kappa no texto."
+  },
+  "unanimidade": {
+    "tabela": [
+      {
+        "votacao": "voto_vencido",
+        "n": 6,
+        "k": 5.0,
+        "taxa": 0.8333333333333334,
+        "ic_inf": 0.43649717781352987,
+        "ic_sup": 0.9699466302516935
+      },
+      {
+        "votacao": "unanimidade",
+        "n": 76,
+        "k": 32.0,
+        "taxa": 0.42105263157894735,
+        "ic_inf": 0.31648619118038757,
+        "ic_sup": 0.5332159538298973
+      }
+    ],
+    "proporcao_nao_unanime": 0.0237,
+    "cobertura_votacao": 0.2322,
+    "nota": "Proporção de decisões não unânimes é o indicador clássico de divergência colegiada e insumo direto de cabimento recursal. Não constava do trabalho anterior, embora o campo existisse."
+  },
+  "logit": {
+    "n": 384,
+    "taxa_base": 0.3724,
+    "pseudo_r2_mcfadden": 0.0335,
+    "convergiu": true,
+    "dummies_camara": [
+      "cam_4a_camara_direito_privado",
+      "cam_1a_camara_direito_privado",
+      "cam_3a_camara_direito_privado"
+    ],
+    "categoria_referencia_camara": "2ª Câmara Direito Privado",
+    "variaveis": [
+      {
+        "variavel": "tx_exclusao_falta_grave",
+        "tipo": "binaria",
+        "coef": -0.2194,
+        "odds_ratio": 0.803,
+        "or_ic_inf": 0.421,
+        "or_ic_sup": 1.532,
+        "p_valor": 0.50573,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "tx_dissolucao_parcial",
+        "tipo": "binaria",
+        "coef": 0.3981,
+        "odds_ratio": 1.489,
+        "or_ic_inf": 0.818,
+        "or_ic_sup": 2.71,
+        "p_valor": 0.19266,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "tx_quebra_affectio",
+        "tipo": "binaria",
+        "coef": 0.1342,
+        "odds_ratio": 1.144,
+        "or_ic_inf": 0.597,
+        "or_ic_sup": 2.19,
+        "p_valor": 0.68569,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "tx_apuracao_haveres",
+        "tipo": "binaria",
+        "coef": 0.126,
+        "odds_ratio": 1.134,
+        "or_ic_inf": 0.661,
+        "or_ic_sup": 1.947,
+        "p_valor": 0.64758,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "tx_sociedade_de_fato",
+        "tipo": "binaria",
+        "coef": -0.3514,
+        "odds_ratio": 0.704,
+        "or_ic_inf": 0.303,
+        "or_ic_sup": 1.633,
+        "p_valor": 0.4132,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "capital",
+        "tipo": "binaria",
+        "coef": 0.2535,
+        "odds_ratio": 1.289,
+        "or_ic_inf": 0.766,
+        "or_ic_sup": 2.167,
+        "p_valor": 0.33903,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "cam_4a_camara_direito_privado",
+        "tipo": "binaria",
+        "coef": -0.1464,
+        "odds_ratio": 0.864,
+        "or_ic_inf": 0.503,
+        "or_ic_sup": 1.482,
+        "p_valor": 0.59487,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "cam_1a_camara_direito_privado",
+        "tipo": "binaria",
+        "coef": -0.071,
+        "odds_ratio": 0.931,
+        "or_ic_inf": 0.504,
+        "or_ic_sup": 1.722,
+        "p_valor": 0.82094,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "cam_3a_camara_direito_privado",
+        "tipo": "binaria",
+        "coef": 0.5978,
+        "odds_ratio": 1.818,
+        "or_ic_inf": 0.967,
+        "or_ic_sup": 3.417,
+        "p_valor": 0.06332,
+        "suspeita_separacao": false
+      },
+      {
+        "variavel": "ano_c",
+        "tipo": "continua",
+        "coef": -0.1202,
+        "odds_ratio": 0.887,
+        "or_ic_inf": 0.817,
+        "or_ic_sup": 0.963,
+        "p_valor": 0.00425,
+        "suspeita_separacao": false
+      }
+    ],
+    "diagnostico_separacao": {
+      "tx_exclusao_falta_grave": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 202,
+            "1": 39
+          },
+          "1.0": {
+            "0": 120,
+            "1": 23
+          }
+        },
+        "celula_minima": 23
+      },
+      "tx_dissolucao_parcial": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 198,
+            "1": 43
+          },
+          "1.0": {
+            "0": 107,
+            "1": 36
+          }
+        },
+        "celula_minima": 36
+      },
+      "tx_quebra_affectio": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 204,
+            "1": 37
+          },
+          "1.0": {
+            "0": 119,
+            "1": 24
+          }
+        },
+        "celula_minima": 24
+      },
+      "tx_apuracao_haveres": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 181,
+            "1": 60
+          },
+          "1.0": {
+            "0": 103,
+            "1": 40
+          }
+        },
+        "celula_minima": 40
+      },
+      "tx_sociedade_de_fato": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 219,
+            "1": 22
+          },
+          "1.0": {
+            "0": 133,
+            "1": 10
+          }
+        },
+        "celula_minima": 10
+      },
+      "capital": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 61,
+            "1": 180
+          },
+          "1.0": {
+            "0": 30,
+            "1": 113
+          }
+        },
+        "celula_minima": 30
+      },
+      "unanime_i": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 1,
+            "1": 240
+          },
+          "1.0": {
+            "0": 7,
+            "1": 136
+          }
+        },
+        "celula_minima": 1,
+        "excluido": "celula_rara_risco_de_separacao"
+      },
+      "cam_4a_camara_direito_privado": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 168,
+            "1": 73
+          },
+          "1.0": {
+            "0": 104,
+            "1": 39
+          }
+        },
+        "celula_minima": 39
+      },
+      "cam_1a_camara_direito_privado": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 193,
+            "1": 48
+          },
+          "1.0": {
+            "0": 118,
+            "1": 25
+          }
+        },
+        "celula_minima": 25
+      },
+      "cam_3a_camara_direito_privado": {
+        "tipo": "binaria",
+        "tabela_2x2": {
+          "0.0": {
+            "0": 207,
+            "1": 34
+          },
+          "1.0": {
+            "0": 113,
+            "1": 30
+          }
+        },
+        "celula_minima": 30
+      },
+      "ano_c": {
+        "tipo": "continua",
+        "valores_distintos": 12
+      }
+    },
+    "nota_metodologica": "Modelo ASSOCIATIVO, não causal. Preditores são características do caso conforme enunciadas na ementa, e a ementa é redigida pelo próprio julgador depois de decidir — a direção causal não é identificável neste desenho. OR com IC amplo e célula pequena deve ser lido como ausência de evidência, não como efeito nulo. p-valores entram na correção de Benjamini-Hochberg global."
+  },
+  "multiplicidade": {
+    "metodo": "Benjamini-Hochberg (FDR 5%)",
+    "testes": [
+      {
+        "teste": "heterogeneidade_relator",
+        "p": 0.11244,
+        "q": 0.31859,
+        "rejeitada": false
+      },
+      {
+        "teste": "heterogeneidade_camara",
+        "p": 0.52477,
+        "q": 0.74343,
+        "rejeitada": false
+      },
+      {
+        "teste": "heterogeneidade_classe",
+        "p": 0.0004,
+        "q": 0.0068,
+        "rejeitada": true
+      },
+      {
+        "teste": "heterogeneidade_comarca",
+        "p": 0.9945,
+        "q": 0.9945,
+        "rejeitada": false
+      },
+      {
+        "teste": "heterogeneidade_votacao",
+        "p": 0.06265,
+        "q": 0.26808,
+        "rejeitada": false
+      },
+      {
+        "teste": "heterogeneidade_ano",
+        "p": 0.07885,
+        "q": 0.26808,
+        "rejeitada": false
+      },
+      {
+        "teste": "lrt_relator",
+        "p": 0.228,
+        "q": 0.48451,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_tx_exclusao_falta_grave",
+        "p": 0.50573,
+        "q": 0.74343,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_tx_dissolucao_parcial",
+        "p": 0.19266,
+        "q": 0.46788,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_tx_quebra_affectio",
+        "p": 0.68569,
+        "q": 0.77711,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_tx_apuracao_haveres",
+        "p": 0.64758,
+        "q": 0.77711,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_tx_sociedade_de_fato",
+        "p": 0.4132,
+        "q": 0.70244,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_capital",
+        "p": 0.33903,
+        "q": 0.6404,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_cam_4a_camara_direito_privado",
+        "p": 0.59487,
+        "q": 0.77711,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_cam_1a_camara_direito_privado",
+        "p": 0.82094,
+        "q": 0.87225,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_cam_3a_camara_direito_privado",
+        "p": 0.06332,
+        "q": 0.26808,
+        "rejeitada": false
+      },
+      {
+        "teste": "logit_ano_c",
+        "p": 0.00425,
+        "q": 0.03614,
+        "rejeitada": true
+      }
+    ],
+    "nota": "Sem esta correção, com m testes a 5% a chance de ao menos um falso positivo é 1-(0,95)^m. O trabalho anterior reportava todos os p-valores individualmente."
+  }
+}

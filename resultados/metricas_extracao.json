@@ -1,0 +1,338 @@
+{
+  "gerado_em_da_extracao": "2026-08-26T23:02:45",
+  "modelo": "qwen2.5:7b-instruct",
+  "temperatura": 0.0,
+  "prompt_sha256": "33650a048f53cb1b",
+  "n_submetidos": 426,
+  "validade": {
+    "n_submetidos": 426,
+    "n_validos": 389,
+    "pct_validos": 91.3,
+    "n_falhas": 37
+  },
+  "campos_invalidos_entre_validas": {
+    "tipo_acao": 13,
+    "criterio_haveres_rejeitado": 2,
+    "deveres_violados_fora_do_dominio": 22,
+    "respaldo_truncado": 5,
+    "qualificador_truncado": 2
+  },
+  "cobertura_toulmin": {
+    "por_elemento": {
+      "Alegacao": {
+        "n": 389,
+        "pct": 100.0
+      },
+      "Dados": {
+        "n": 389,
+        "pct": 100.0
+      },
+      "Garantia": {
+        "n": 389,
+        "pct": 100.0
+      },
+      "Respaldo": {
+        "n": 386,
+        "pct": 99.2
+      },
+      "Refutacao": {
+        "n": 386,
+        "pct": 99.2
+      },
+      "Qualificador": {
+        "n": 346,
+        "pct": 88.9
+      }
+    },
+    "media_pct": 97.9,
+    "denominador": 389,
+    "criterio": "campo com >= 3 palavras"
+  },
+  "ancoragem": {
+    "n_literais": 338,
+    "pct_literais": 86.9,
+    "sobreposicao_mediana": 1.0,
+    "motivos": {
+      "exato": 293,
+      "ngramas": 94,
+      "trecho_curto": 2
+    },
+    "denominador": 389
+  },
+  "concordancia_regra_llm": {
+    "n_comparaveis": 282,
+    "n_concordantes": 247,
+    "pct": 87.6,
+    "llm_acolhe_regra_nao": {
+      "n": 24,
+      "pct": 8.5
+    },
+    "regra_acolhe_llm_nao": {
+      "n": 11,
+      "pct": 3.9
+    },
+    "razao_assimetria": 2.18
+  },
+  "concordancia_inclusao_denominador": {
+    "n": 389,
+    "n_concordantes": 350,
+    "pct": 90.0
+  },
+  "concordancia_cinco_categorias": {
+    "n": 389,
+    "n_concordantes": 287,
+    "pct": 73.8
+  },
+  "taxa_sob_regra": {
+    "k": 119,
+    "n": 294,
+    "taxa": 0.4048,
+    "ic95": [
+      0.3502,
+      0.4617
+    ]
+  },
+  "taxa_sob_llm": {
+    "k": 142,
+    "n": 309,
+    "taxa": 0.4595,
+    "ic95": [
+      0.4048,
+      0.5153
+    ]
+  },
+  "diferenca_pp": 5.5,
+  "tres_leituras": {
+    "n": 248,
+    "regra_x_ementa": {
+      "n": 239,
+      "pct": 96.4
+    },
+    "ementa_x_llm": {
+      "n": 223,
+      "pct": 89.9
+    },
+    "regra_x_llm": {
+      "n": 220,
+      "pct": 88.7
+    },
+    "as_tres": {
+      "n": 217,
+      "pct": 87.5
+    }
+  },
+  "concordancia_papel": {
+    "n": 389,
+    "k": 246,
+    "pct": 63.2
+  },
+  "concordancia_criterio_haveres": {
+    "n": 63,
+    "k": 17,
+    "pct": 27.0
+  },
+  "conferencia": {
+    "itens": [
+      {
+        "metrica": "submetidos",
+        "calculado": 426,
+        "publicado": 426,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "validos",
+        "calculado": 389,
+        "publicado": 389,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "pct validos",
+        "calculado": 91.3,
+        "publicado": 91.3,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "falhas",
+        "calculado": 37,
+        "publicado": 37,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "dever societario fora do dominio",
+        "calculado": 22,
+        "publicado": 22,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "tipo de acao fora da taxonomia",
+        "calculado": 13,
+        "publicado": 13,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "respaldo truncado",
+        "calculado": 5,
+        "publicado": 5,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "criterio de haveres rejeitado",
+        "calculado": 2,
+        "publicado": 2,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "qualificador truncado",
+        "calculado": 2,
+        "publicado": 2,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "cobertura alegacao",
+        "calculado": 389,
+        "publicado": 389,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "cobertura dados",
+        "calculado": 389,
+        "publicado": 389,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "cobertura garantia",
+        "calculado": 389,
+        "publicado": 389,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "cobertura respaldo",
+        "calculado": 386,
+        "publicado": 386,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "cobertura refutacao",
+        "calculado": 386,
+        "publicado": 386,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "cobertura qualificador",
+        "calculado": 346,
+        "publicado": 346,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "cobertura media pct",
+        "calculado": 97.9,
+        "publicado": 97.9,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "ancoragem literais",
+        "calculado": 338,
+        "publicado": 338,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "ancoragem pct",
+        "calculado": 86.9,
+        "publicado": 86.9,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "ancoragem exatos",
+        "calculado": 293,
+        "publicado": 293,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "comparaveis",
+        "calculado": 282,
+        "publicado": 282,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "concordantes",
+        "calculado": 247,
+        "publicado": 247,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "concordancia pct",
+        "calculado": 87.6,
+        "publicado": 87.6,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "llm acolhe a mais",
+        "calculado": 24,
+        "publicado": 24,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "regra acolhe a mais",
+        "calculado": 11,
+        "publicado": 11,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "tres leituras n",
+        "calculado": 248,
+        "publicado": 248,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "regra x ementa",
+        "calculado": 239,
+        "publicado": 239,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "ementa x llm",
+        "calculado": 223,
+        "publicado": 223,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "regra x llm",
+        "calculado": 220,
+        "publicado": 220,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "as tres",
+        "calculado": 217,
+        "publicado": 217,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "papel concordantes",
+        "calculado": 246,
+        "publicado": 246,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "papel pct",
+        "calculado": 63.2,
+        "publicado": 63.2,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "criterio haveres n",
+        "calculado": 63,
+        "publicado": 63,
+        "situacao": "OK"
+      },
+      {
+        "metrica": "criterio haveres pct",
+        "calculado": 27.0,
+        "publicado": 27.0,
+        "situacao": "OK"
+      }
+    ],
+    "n_ok": 33,
+    "n_diverge": 0
+  }
+}

@@ -1,0 +1,742 @@
+\chapter{Metodologia}\label{metodologia}
+
+Este capítulo descreve o percurso metodológico da pesquisa: como o corpus foi
+constituído e auditado, como a estrutura argumentativa de cada acórdão foi
+extraída, como os resultados foram agregados e calibrados, e como o conjunto se
+converte em peça processual. A exposição segue as quatro etapas encadeadas do
+trabalho, cada uma com entrada, saída e critério de verificação explícitos.
+
+Duas escolhas atravessam o capítulo inteiro e conviria enunciá-las de saída,
+porque explicam decisões que de outro modo pareceriam excessivas.
+
+A primeira é que toda regra de extração precisa de âncora de
+identidade. Regras ancoradas em posição relativa no texto (``o último marcador'', ``o bloco final'') são indistinguíveis de heurísticas que acertam
+por acaso, e produziram nesta pesquisa dois defeitos opostos na variável
+dependente, documentados no Capítulo~\ref{cap:resultados}. O que os eliminou não
+foi refinamento da heurística, mas a exigência de que o metadado case com o
+identificador do próprio processo.
+
+A segunda é que nenhuma degradação é silenciosa. Quando uma etapa não
+pode ser executada com a qualidade pretendida (porque falta chave de modelo, porque o documento não tem voto, porque a anonimização não pôde ser assegurada), o \emph{pipeline} registra o fato ou interrompe, em vez de prosseguir e
+entregar resultado aparentemente normal. É a contrapartida operacional da
+exigência de auditabilidade.
+
+A implementação usa Python com \emph{scikit-learn} (PEDREGOSA \emph{et al.},
+2011) para vetorização, agrupamento e o modelo logístico, e \emph{spaCy}
+(HONNIBAL; MONTANI, 2017) para o reconhecimento de entidades da etapa de
+anonimização. O núcleo consiste em quatro arquivos: um módulo compartilhado, que
+concentra toda regra de decisão do projeto, e três executáveis correspondentes
+às etapas 1, 2--3 e 4; scripts auxiliares, numerados de 04 a 10, geram o painel
+do corpus e reproduzem verificações específicas (votação, citações, métricas da
+extração, dependência entre acórdãos e $\kappa$). O código, os dados processados
+e os resultados estão disponíveis em
+\url{https://github.com/thalisreboucas/Meu-Tcc-}. A concentração é deliberada: a versão anterior do
+\emph{pipeline} mantinha três definições diferentes de ``dispositivo citado'' e
+duas de ``desfecho'', de modo que tabelas do mesmo trabalho eram incomparáveis
+entre si. Com fonte única, essa classe de inconsistência torna-se impossível.
+
+\section{Delineamento: quatro etapas}\label{sec:delineamento}
+
+A pesquisa organiza-se em quatro etapas encadeadas, cada uma com entrada, saída e
+critério de verificação explícitos. A Tabela~\ref{tab:matriz} apresenta a matriz.
+
+\begin{table}[htb]
+\centering
+\caption{Matriz metodológica}
+\label{tab:matriz}
+\small
+\begin{tabular}{@{}p{1.6cm}p{3.4cm}p{3.4cm}p{4.0cm}@{}}
+\toprule
+Etapa & Entrada & Saída & Verificação \\
+\midrule
+1. Corpus & Consultas ao e-SAJ & 458 acórdãos curados, com texto segmentado & Cadeia de redução auditável; concordância desfecho $\times$ ementa \\
+2. Estrutura & Acórdão curado & Seis elementos de Toulmin por acórdão & Cobertura dos elementos; \emph{grounding} por sobreposição de $n$-gramas \\
+3. Agregação & Elementos de Toulmin & Tópicos de semelhança com IC e qualificador calibrado & Máscara anti-vazamento em duas condições; IC de Wilson \\
+4. Aplicação & Caso concreto & Peça com cotejo analítico e modalização calibrada & Auditoria de \emph{overclaim}; verificação de citações \\
+\bottomrule
+\end{tabular}
+
+\small Fonte: elaborada pelo autor (2026).
+\end{table}
+
+\section{Etapa 1: constituição e auditoria do corpus}\label{sec:etapa1}
+
+\subsection{Coleta}\label{subsec:coleta}
+
+A coleta é feita no Consultador de Jurisprudência do e-SAJ do TJCE, com doze
+expressões de busca entre aspas, cobrindo as denominações sob as quais a quebra
+do vínculo societário é litigada: exclusão de sócio, exclusão judicial de sócio,
+dissolução parcial de sociedade, dissolução parcial da sociedade, dissolução de sociedade, apuração de haveres,
+\emph{affectio societatis}, sócio remisso, quebra da \emph{affectio}, direito de
+retirada, resolução da sociedade e sociedade de fato.
+
+A amplitude da lista é decisão metodológica, não conveniência. O CPC/2015 nomeia
+o instituto como ``resolução da sociedade em relação a um sócio''; uma busca
+restrita a ``exclusão de sócio'' perderia sistematicamente os acórdãos que adotam
+a terminologia do código.
+
+A janela temporal é fatiada em intervalos de no máximo 365 dias, limite imposto
+pelo próprio sistema, com tratamento de ano bissexto. A automação usa navegador
+em modo visível, pois o e-SAJ emprega \emph{reCAPTCHA} v3 e detecta execução
+\emph{headless}. Cada página consultada é registrada em ponto de controle, de
+modo que a coleta é retomável.
+
+\subsection{Triagem temática}\label{subsec:triagem}
+
+A triagem combina três critérios independentes:
+
+\begin{enumerate}
+\item \textbf{Escore lexical ponderado}, com léxico de núcleo (termos inequívocos
+da quebra do vínculo, peso 3 a 1), léxico amplo (matéria societária em sentido
+lato) e marcadores de matéria diversa (criminal, família, consumidor,
+tributária). O peso das ocorrências na ementa é dobrado, por ser ela a síntese
+que o próprio relator faz do julgado.
+\item \textbf{Competência do órgão julgador}, aferida sobre o órgão lido do
+rodapé do e-SAJ (Seção~\ref{subsec:rodape}) e não sobre o metadado da listagem.
+\item \textbf{Sanidade do número CNJ}, verificando o segmento J.TR que identifica
+o tribunal.
+\end{enumerate}
+
+O resultado é uma classificação em três camadas (núcleo, amplo e descartado) com o motivo gravado registro a registro. Nenhum descarte é silencioso: o
+relatório de coleta preserva identificador, escores e cabeçalho de cada documento
+excluído, o que permite a qualquer leitor auditar a fronteira do corpus.
+
+A Figura~\ref{fig:fluxo-corpus} resume a cadeia de redução resultante e os
+motivos de descarte que a compõem.
+
+\begin{figure}[htb]
+\centering
+\caption{Cadeia de redução do corpus}
+\label{fig:fluxo-corpus}
+\includegraphics[width=0.92\textwidth]{figuras/fluxo_corpus.png}
+
+\small Fonte: elaborada pelo autor (2026), a partir de
+\texttt{01\_relatorio\_coleta.json}.
+\end{figure}
+
+\subsection{Metadados autoritativos: o rodapé do e-SAJ}\label{subsec:rodape}
+
+O e-SAJ encerra cada inteiro teor com um rodapé entre parênteses que traz classe,
+número do processo, relator, órgão julgador e datas de julgamento e publicação.
+Esse rodapé é adotado como fonte dos metadados sob condição estrita: só
+prevalece sobre os campos da listagem de resultados quando o bloco reconhecido
+cita o número do processo \emph{do próprio registro}. Não havendo esse casamento,
+valem os valores da listagem. Ambos são preservados em paralelo, com sufixo
+próprio, para que qualquer divergência permaneça auditável.
+
+A condição de identidade não é preciosismo. A expressão que reconhece o rodapé (bloco entre parênteses contendo ``data do julgamento: dd/mm/aaaa'') é
+também a forma exata com que o acórdão cita precedentes dentro do próprio
+voto. Sem a exigência de casamento, a regra lê os metadados do precedente
+citado, e não do documento: a Seção~\ref{subsec:cauda} reporta os 133 registros em que isso
+ocorreu, com turmas do Superior Tribunal de Justiça e câmaras do Tribunal de
+Justiça de São Paulo figurando como órgão julgador de acórdãos do TJCE.
+
+Formule-se como regra geral: toda regra de extração ancorada em posição
+relativa no texto (``o último bloco'', ``o rodapé final'') exige
+uma âncora de identidade que a valide. Sem ela, a regra é indistinguível de uma
+heurística que acerta por acaso.
+
+\subsection{Auditoria do texto e cauda espúria}\label{subsec:auditoria-texto}
+
+Antes de qualquer segmentação, o texto pode ser truncado ao fim do rodapé, mas
+apenas sob duas condições cumulativas: que o rodapé cite o número do
+processo do próprio registro, pela razão exposta na Seção~\ref{subsec:rodape}; e
+que a parte a remover apresente ao menos um sinal objetivo de espuriedade, participante repetido, provimento incompatível com a classe recursal, data
+genérica sem mês nem hora. Ausente qualquer das duas, o texto é preservado
+integralmente.
+
+O procedimento grava, por documento, um diagnóstico com o motivo da decisão e os
+sinais encontrados, de modo que tanto a exclusão quanto a preservação sejam
+justificadas por evidência registrada. Cada defeito corrigido tem caso de
+regressão nomeado no autoteste do módulo, o que impede que a correção de um erro
+reintroduza silenciosamente outro, risco que se materializou neste trabalho e
+que o Capítulo~\ref{cap:resultados} documenta.
+
+\subsection{Segmentação}\label{subsec:segmentacao-met}
+
+O acórdão é segmentado em ementa, relatório, voto e dispositivo por marcadores
+\emph{inline}, e não ancorados em início de linha: no texto entregue pelo e-SAJ
+os títulos vêm no meio do parágrafo, e marcadores ancorados em linha isolada
+falham sistematicamente.
+
+Duas decisões merecem registro. Primeiro, o dispositivo é buscado da metade final
+do documento para o fim, valendo a \emph{última} ocorrência, porque expressões
+como ``Ante o exposto'' aparecem no relatório quando o acórdão transcreve a
+sentença de primeiro grau. Segundo, o marcador de voto exige forma de título e
+rejeita o substantivo em ``nos termos do voto do Relator'', frase que encerra
+praticamente todo dispositivo do TJCE e que, sem esse cuidado, ancorava o início
+do voto a 92\% do documento.
+
+A qualidade da segmentação é classificada em quatro estados, e a distinção entre
+\emph{acórdão resumido} (ementa e fórmula decisória) e \emph{inteiro teor} (com
+voto) delimita o que cada análise pode afirmar.
+
+\subsection{Rotulagem do desfecho e verificação externa}\label{subsec:rotulagem}
+
+O desfecho é classificado por regra textual ordenada sobre o dispositivo
+segmentado, com cinco rótulos: provido, parcialmente provido, desprovido, não
+conhecido e indeterminado. A ordem das regras é significativa, e a cobertura
+inclui a forma substantiva do dispositivo colegiado brasileiro
+(``negaram provimento'', ``deram provimento''), ausente da versão anterior.
+
+Institui-se, como controle externo, a comparação entre o desfecho lido no
+dispositivo e o resultado declarado na ementa, que em regra encerra a
+síntese com proposição do tipo ``Recurso conhecido e desprovido''. A concordância
+entre as duas leituras é reportada, e as divergências são marcadas para
+conferência manual em vez de descartadas.
+
+Essa medida é o principal instrumento de verificação da variável dependente e foi
+o que permitiu detectar a contaminação descrita na Seção~\ref{subsec:cauda}.
+
+\section{Etapa 2: extração da estrutura argumentativa}\label{sec:etapa2}
+
+\subsection{Os seis elementos e o mapeamento jurídico}\label{subsec:seis}
+
+Cada acórdão é reduzido aos seis elementos de Toulmin, com o mapeamento jurídico
+da Tabela~\ref{tab:mapeamento}.
+
+\begin{table}[htb]
+\centering
+\caption{Mapeamento dos elementos de Toulmin ao acórdão}
+\label{tab:mapeamento}
+\small
+\begin{tabular}{@{}llp{7.0cm}@{}}
+\toprule
+Elemento & Correspondência & Onde se lê no acórdão \\
+\midrule
+\emph{Claim} & Alegação & A conclusão do dispositivo \\
+\emph{Data} & Dados & Os fatos que o voto reputa provados \\
+\emph{Warrant} & Garantia & A norma ou o princípio que autoriza a passagem dos fatos à conclusão \\
+\emph{Backing} & Respaldo & Lei, precedente ou doutrina que sustenta a garantia \\
+\emph{Qualifier} & Qualificador & A força com que a conclusão é afirmada \\
+\emph{Rebuttal} & Refutação & As condições em que a conclusão não valeria \\
+\bottomrule
+\end{tabular}
+
+\small Fonte: elaborada pelo autor (2026), a partir de Toulmin (2003).
+\end{table}
+
+A \emph{ratio decidendi} corresponde, nesse mapeamento, ao par garantia mais
+respaldo, e não ao conjunto do voto. A distinção importa porque é a garantia,
+e não a narrativa fática, que se transporta de um caso a outro.
+
+Registra-se ainda o papel do acórdão na argumentação: em matérias nas quais a lei não decide a questão (o critério de apuração de haveres é o exemplo canônico, pois o art.~606 do CPC manda apurar por balanço de determinação mas não resolve a disputa com o fluxo de caixa descontado), o precedente opera como \emph{garantia autônoma}, e não como mero respaldo da lei.
+
+
+\subsection{Definição operacional dos seis elementos}
+\label{subsec:toulmin-operacional}
+
+A extração automática exige que cada elemento tenha definição operacional
+fechada, e não apenas conceitual. A Tabela~\ref{tab:toulmin-op} reproduz as
+definições efetivamente empregadas, com o limite de extensão imposto a cada
+campo e o mapeamento para o vocabulário jurídico.
+
+\begin{table}[htb]
+\centering
+\caption{Definição operacional dos elementos de Toulmin na extração}
+\label{tab:toulmin-op}
+\small
+\begin{tabular}{@{}p{2.1cm}p{7.2cm}p{3.1cm}@{}}
+\toprule
+Elemento & Definição operacional & Correspondente jurídico \\
+\midrule
+Alegação
+& A conclusão que o colegiado sustentou, redigida como proposição aplicável a
+outros casos, sem nomes de partes nem número de processo. Máximo de 30 palavras.
+& Tese acolhida \\
+\addlinespace
+Dados
+& Os fatos e as provas que o colegiado tomou como base, sem valoração. Máximo de
+45 palavras.
+& Matéria fática e probatória \\
+\addlinespace
+Garantia
+& A regra que autoriza passar dos fatos à conclusão. Frequentemente implícita, e
+por isso o campo pede que seja enunciada mesmo quando o acórdão não a formule
+expressamente. Máximo de 35 palavras.
+& Regra de passagem \\
+\addlinespace
+Respaldo
+& A autoridade que valida a garantia: dispositivo legal, súmula, tema repetitivo
+ou precedente citado, na formulação que o acórdão usa. Máximo de 30 palavras.
+& Fundamento normativo \\
+\addlinespace
+Qualificador
+& O grau de força com que o próprio acórdão afirma a conclusão, citando a
+expressão modal empregada. Campo vazio quando o acórdão não modaliza. Máximo de
+25 palavras.
+& Expressão modal do voto \\
+\addlinespace
+Refutação
+& A exceção, ressalva ou condição que o próprio acórdão reconheceu como limite da
+conclusão, inclusive a tese da parte vencida, quando enfrentada. Campo vazio
+quando não houver. Máximo de 35 palavras.
+& Ressalva e tese vencida \\
+\bottomrule
+\end{tabular}
+
+\small Fonte: elaborada pelo autor (2026), a partir do \emph{prompt} de extração
+identificado pelo resumo SHA-256 \texttt{33650a048f53cb1b}.
+\end{table}
+
+Três decisões merecem registro. A primeira é que a \emph{ratio decidendi}
+corresponde ao par garantia mais respaldo, e não ao conjunto do voto, porque é a
+garantia que se transporta de um caso a outro. A segunda é que os limites de
+extensão não servem para truncar conteúdo, mas para detectar o caso em que o
+modelo escreveu um parágrafo onde se pediu uma proposição: o campo que excede o
+limite é marcado como inválido e o fato é reportado. A terceira é que o
+qualificador aqui extraído é o \emph{enunciado pelo tribunal}, objeto distinto do
+qualificador calibrado que a Seção~\ref{sec:etapa3} propõe, o qual deriva do
+limite inferior do intervalo de confiança e não do texto do acórdão.
+
+Além dos seis elementos, o \emph{prompt} exige um campo de citação literal e
+contínua, de doze a trinta palavras, copiada sem reescrita do acórdão, que
+sustente a garantia e a alegação. É esse campo que alimenta a verificação de
+ancoragem descrita a seguir.
+
+\subsection{Verificação da extração}\label{subsec:grounding}
+
+A extração por modelo de linguagem é submetida a duas verificações. A primeira é
+de cobertura: quantos dos seis elementos foram preenchidos com conteúdo
+substantivo. A segunda é de ancoragem (\emph{grounding}): mede-se a
+sobreposição de 5-gramas entre cada elemento extraído e o texto do acórdão de
+origem, de modo que afirmações sem correspondência textual sejam sinalizadas.
+
+Elementos que não passem na verificação não são silenciosamente aceitos: o
+registro é marcado como inválido e fica fora do agrupamento.
+
+\subsection{Registro de reprodutibilidade da extração}
+\label{subsec:reprodutibilidade-llm}
+
+A extração depende de um modelo de linguagem, e um resultado que dependa de
+modelo só é reprodutível se o modelo estiver identificado. Registram-se, por
+isso, os parâmetros exatos da execução cujos resultados constam da
+Seção~\ref{sec:extracao}: modelo \texttt{qwen2.5:7b-instruct}, servido
+localmente por \emph{Ollama}, temperatura 0,0, janela de contexto de 8.192
+\emph{tokens} e \emph{prompt} identificado pelo resumo criptográfico SHA-256
+\texttt{33650a048f53cb1b}. As respostas são armazenadas em cache indexado pelo
+resumo da tupla que reúne provedor, modelo, temperatura e \emph{prompt}, de modo
+que a troca de qualquer um desses elementos gera cache próprio e não mistura
+versões.
+
+Duas propriedades dessa escolha merecem registro. A primeira é que a execução
+com pesos fixos e temperatura nula é mais reprodutível do que a chamada a
+interface comercial, que substitui versões de modelo sem aviso e sem que o
+identificador citado no trabalho deixe de resolver. A segunda diz respeito à
+proteção de dados: nenhum documento do corpus é transmitido a terceiro, o que é
+coerente com o que a Seção~\ref{sec:etica} estabelece sobre tratamento
+automatizado de dados pessoais.
+
+A janela de 8.192 \emph{tokens} não é folga arbitrária. O \emph{prompt} desta
+etapa reúne o gabarito de resposta e o texto do acórdão, montado de modo a
+garantir ementa e dispositivo e a preencher o restante com o voto, e alcança
+cerca de 4.200 \emph{tokens}; a resposta admite até 1.400. Declarar a janela
+importa porque, omitida, o servidor aplica silenciosamente um limite histórico
+bem menor e descarta o excedente do \emph{prompt}, hipótese em que o modelo
+segue respondendo em tom assertivo sobre contexto amputado.
+
+\section{Etapa 3: agregação e calibração}\label{sec:etapa3}
+
+\subsection{Máscara anti-vazamento derivada da regra}\label{subsec:mascara}
+
+Ao agrupar acórdãos por semelhança textual quando a variável de interesse é o
+desfecho, incorre-se em circularidade: dois acórdãos que terminam em ``RECURSO
+DESPROVIDO'' compartilham $n$-gramas e sobem no \emph{ranking} por causa do
+desfecho, não da tese.
+
+A defesa é uma máscara derivada por construção da regra de rotulagem: o
+vocabulário que o classificador usa para decidir é o mesmo objeto que se remove
+do texto antes de qualquer cálculo de similaridade. Sendo o mesmo objeto no
+código, é impossível que divirjam ao longo do tempo.
+
+O controle é reportado em duas condições distintas (resíduo de token nos textos efetivamente usados, que deve ser nulo, e localização do vocabulário de desfecho no documento original), e ambas constam da Seção~\ref{sec:vazamento}.
+
+\subsection{Agrupamento}\label{subsec:agrupamento}
+
+O agrupamento é aglomerativo, com distância de cosseno e ligação média. O limiar
+de distância não é fixado por valor absoluto, mas buscado entre quantis
+da distribuição observada de distâncias, com seleção pelo escore que combina
+silhueta, cobertura e proximidade do número-alvo de tópicos. A razão é prática: a
+escala da distância de cosseno difere por ordem de grandeza entre representações
+esparsas e densas, e um intervalo fixo que funciona numa produz zero grupos na
+outra.
+
+Acórdãos que caiam em grupos menores que o mínimo são reportados como ``fora de
+tópico'', jamais descartados em silêncio.
+
+Detecta-se automaticamente a situação em que o grupo se forma pelo rito (vocabulário distintivo processual, como ``embargos'', ``omissão'', ``contradição''), e não pela tese de mérito. Nesses casos o tópico recebe rótulo
+e aviso próprios, pois sua taxa de acolhimento mede o sucesso daquele recurso, e
+não a aceitação da tese societária.
+
+\subsection{Calibração empírica do \emph{qualifier}}\label{subsec:calibracao}
+
+Esta é a contribuição central do trabalho. Seja $k$ o número de acolhimentos
+entre os $n$ precedentes do tópico e $[\,\hat{p}_{\text{inf}},
+\hat{p}_{\text{sup}}\,]$ o intervalo de Wilson (WILSON, 1927) da proporção. A
+faixa do qualificador é determinada pelo limite inferior:
+
+\begin{equation}
+\text{faixa} =
+\begin{cases}
+\text{imperativo}, & \hat{p}_{\text{inf}} \geq 0{,}85\\
+\text{forte}, & 0{,}70 \leq \hat{p}_{\text{inf}} < 0{,}85\\
+\text{provável}, & 0{,}55 \leq \hat{p}_{\text{inf}} < 0{,}70\\
+\text{minoritário}, & \hat{p}_{\text{sup}} < 0{,}50\\
+\text{controvertido}, & \text{caso contrário}
+\end{cases}.
+\label{eq:qualificador}
+\end{equation}
+
+com a ressalva de que $n < 5$ não autoriza qualificador algum, devolvendo-se a
+marca ``sem base empírica''.
+
+Governar pelo limite inferior, e não pela estimativa pontual, é o que torna a
+regra conservadora e a distingue de uma simples faixa de percentual: um tópico com
+50\% de acolhimento e $n = 6$ tem limite inferior de 18,8\% e não autoriza
+linguagem forte, ainda que a taxa pontual pareça favorável.
+
+A cada faixa correspondem duas listas: expressões admitidas e expressões
+vedadas. A etapa 4 injeta ambas no \emph{prompt} de redação e submete o
+texto gerado a auditoria de modalização, que sinaliza \emph{overclaim} quando
+expressão vedada é encontrada.
+
+\section{Etapa 4: do caso concreto à peça}\label{sec:etapa4}
+
+A etapa aplicada percorre cinco modos encadeados: extração dos fatos do caso;
+leitura das cláusulas do contrato social; recuperação de precedentes paradigma;
+geração adversarial da refutação; e redação da fundamentação jurídica.
+
+Dois pontos merecem registro metodológico.
+
+\textbf{Refutação adversarial.} A refutação não é pedida ao mesmo modelo que
+redige a tese, no mesmo passo. É gerada em chamada separada, com instrução
+adversarial e com precedentes \emph{desfavoráveis} recuperados de propósito. A
+razão é conhecida: solicitar a um modelo que aponte as fragilidades do argumento
+que ele mesmo acabou de construir produz autocrítica complacente.
+
+\textbf{Cotejo analítico verificável.} O art.~489, §1º, VI, do CPC exige que a
+decisão que deixe de seguir precedente demonstre a distinção. Operacionaliza-se
+esse cotejo como junção campo a campo entre os seis elementos do caso e os do
+paradigma, atribuindo a cada campo um estado, coincidente, divergente ou
+ausente. A comparação das \emph{refutações} é, ela própria, a operação de
+\emph{distinguish}: dois casos que sustentam a mesma conclusão por caminhos com
+limites diferentes distinguem-se ali.
+
+Ao final, verifica-se que toda citação presente no texto gerado existe no
+universo de precedentes recuperado, bloqueando-se a entrega quando houver
+citação espúria.
+
+\section{Anonimização}\label{sec:anonimizacao}
+
+Esta seção descreve o regime aplicado aos documentos do caso concreto
+submetidos à etapa 4, que não são públicos. O tratamento dado ao corpus de
+acórdãos, mais restrito porque a fonte já é pública, está descrito na
+Seção~\ref{sec:etica}.
+
+A anonimização é bloqueante: quando não é possível assegurar a substituição, o
+processamento falha, em vez de prosseguir com resultado degradado.
+
+Adotam-se pseudônimos estáveis, de modo que a mesma pessoa receba sempre o mesmo
+rótulo ao longo dos documentos, preservando a inteligibilidade da narrativa.
+Documentos de identificação são validados por dígito verificador antes da
+substituição, e números de processo, artigos de lei e súmulas recebem proteção
+por sentinela para que não sejam alterados.
+
+\section{Métodos Estatísticos Complementares}
+\label{sec:metodos-complementares}
+
+As análises jurimétricas do Capítulo~\ref{cap:resultados} exigem instrumentos
+adequados a contagens pequenas e desbalanceadas, em que testes assintóticos
+clássicos violam seus pressupostos. Esta seção formaliza os métodos
+complementares adotados, na ordem em que aparecem nos resultados.
+
+Todos os procedimentos que dependem de simulação usam semente fixa igual a 42,
+declarada no módulo compartilhado do \emph{pipeline}. O qui-quadrado por
+simulação de Monte Carlo emprega vinte mil réplicas; o intervalo do coeficiente
+$\kappa$ e os intervalos por \emph{bootstrap} de processo empregam,
+respectivamente, duas mil e quatro mil réplicas. A fixação da semente é condição
+para que os valores-$p$ simulados e os intervalos por reamostragem reportados no
+capítulo de resultados sejam reproduzíveis por terceiros a partir do mesmo
+corpus.
+
+No modelo logístico, o número de covariáveis foi mantido em dez para preservar
+razão adequada entre eventos e parâmetros: com 143 acolhimentos, há 14,3 eventos
+por covariável, acima do piso convencional de dez usualmente recomendado para
+estabilidade das estimativas. Cada preditor é submetido a diagnóstico de
+separação antes da estimação, e covariável cujo cruzamento com o desfecho
+apresente célula rala é excluída em vez de estimada.
+
+\subsection{Encolhimento empírico-bayesiano beta-binomial}
+
+Para a taxa de acolhimento por relator, adota-se o modelo hierárquico
+beta-binomial, em que $y_i$ acolhimentos em $n_i$ acórdãos do relator $i$
+seguem
+\begin{equation}
+y_i \mid p_i \sim \operatorname{Binomial}(n_i,\, p_i), \qquad
+p_i \sim \operatorname{Beta}(\alpha,\, \beta),
+\label{eq:beta-binomial}
+\end{equation}
+com hiperparâmetros $(\alpha, \beta)$ estimados por máxima verossimilhança
+marginal (abordagem bayesiana empírica; EFRON; MORRIS, 1975). A média a
+posteriori de $p_i$,
+\begin{equation}
+\hat{p}_i \;=\; \frac{\alpha + y_i}{\alpha + \beta + n_i},
+\label{eq:shrinkage}
+\end{equation}
+``encolhe'' a taxa bruta $y_i/n_i$ em direção à média geral, com intensidade
+inversamente proporcional a $n_i$, propriedade essencial quando o relator
+mais produtivo do corpus responde por 52 acórdãos e o menos, por um único. A heterogeneidade global é
+avaliada de duas formas: pelo teste da razão de verossimilhanças entre o
+modelo beta-binomial e o binomial homogêneo, cuja hipótese nula se situa na
+fronteira do espaço paramétrico e requer a mistura
+$\tfrac{1}{2}\chi^2_0 + \tfrac{1}{2}\chi^2_1$ como distribuição de
+referência (SELF; LIANG, 1987); e pelo qui-quadrado com $p$-valor obtido por
+simulação Monte Carlo, dispensando o pressuposto de frequência esperada
+mínima. A visualização adota o \textit{funnel plot} com limites de controle
+binomiais exatos, formato recomendado para comparação de desempenho entre
+unidades com volumes distintos (SPIEGELHALTER, 2005).
+
+\subsection{Similaridade textual e quase-duplicatas}
+
+A similaridade entre pares de acórdãos cumpre duas funções distintas: alimenta o
+agrupamento em tópicos da Seção~\ref{subsec:agrupamento} e identifica
+quase-duplicatas a remover antes das estatísticas. Em ambos os casos ela é
+calculada sobre o texto já mascarado pela regra da
+Seção~\ref{subsec:mascara}, do contrário, dois acórdãos ficariam próximos por
+compartilharem a fórmula do desfecho, e o agrupamento passaria a ser circular com
+a variável que se pretende explicar.
+
+A representação é TF-IDF
+(SALTON; BUCKLEY, 1988) em duas granularidades, palavras (1--2 gramas),
+que captura semelhança \emph{temática}, e $n$-gramas de caracteres
+($k = 5$), que captura semelhança de \emph{redação}, combinada à
+similaridade de cosseno
+\begin{equation}
+\operatorname{sim}(\mathbf{a}, \mathbf{b}) \;=\;
+\frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert\, \lVert \mathbf{b} \rVert}.
+\label{eq:cosseno}
+\end{equation}
+Pares com similaridade de redação acima de limiar (0,80, com análise de
+sensibilidade em 0,70 e 0,90) são tratados como quase-duplicatas; a
+concentração desses pares dentro de um mesmo gabinete é testada por
+permutação dos rótulos de relator (GOOD, 2005).
+
+\subsection{Termos distintivos por tópico}
+
+O vocabulário característico de cada tópico é identificado pelo método
+das razões de chances logarítmicas com \textit{a priori} de Dirichlet
+(``Fightin' Words''; MONROE; COLARESI; QUINN, 2008): para o termo $w$ no
+tópico $g$ contra o restante do corpus,
+\begin{equation}
+\hat{\delta}_w^{(g)} =
+\log \frac{c_w^{(g)} + \alpha_w}{n^{(g)} + \alpha_0 - c_w^{(g)} - \alpha_w}
+\;-\;
+\log \frac{c_w^{(\neg g)} + \alpha_w}{n^{(\neg g)} + \alpha_0 - c_w^{(\neg g)} - \alpha_w},
+\label{eq:fightin-words}
+\end{equation}
+padronizado pela variância aproximada
+$\sigma^2(\hat{\delta}_w) \approx 1/(c_w^{(g)}+\alpha_w) + 1/(c_w^{(\neg g)}+\alpha_w)$.
+O \textit{a priori} proporcional à frequência global regulariza termos
+raros, e os \textit{tokens} correspondentes a nomes de relatores e de partes são
+excluídos: num tópico pequeno, o termo que mais o distingue do resto do corpus
+tende a ser justamente o nome próprio que só aparece nele, o que é
+idiossincrasia do processo, não característica da tese.
+
+\subsection{Intervalo de confiança de Wilson}\label{subsec:wilson}
+
+Para proporções estimadas sobre amostras pequenas, adota-se o intervalo de
+Wilson (WILSON, 1927), e não o intervalo normal de Wald. A escolha não é
+estilística: com $n$ da ordem de algumas dezenas e proporções próximas de zero ou
+um, o intervalo de Wald produz limites fora de $[0,1]$ e cobertura muito abaixo do
+nominal (BROWN; CAI; DASGUPTA, 2001), exatamente o regime deste corpus, em que
+um tópico registra 3 acolhimentos em 16 casos.
+
+\subsection{Controle de multiplicidade}\label{subsec:bh}
+
+Todos os testes de hipótese computados no trabalho são reunidos e submetidos ao
+procedimento de Benjamini e Hochberg (1995) com taxa de descoberta falsa de 5\%.
+O conjunto abrange os testes de heterogeneidade por relator, câmara, classe
+processual, comarca, votação e ano; a razão de verossimilhança para o efeito de
+relator; e os dez coeficientes do modelo logístico, num total de dezessete
+testes.
+
+A decisão de reportar o valor-$q$ corrigido ao lado do valor-$p$ bruto é
+metodológica: em corpus pequeno, testar uma dezena de associações e relatar
+apenas a que atingiu $p < 0{,}05$ é o mecanismo pelo qual descobertas falsas
+entram na literatura aplicada.
+
+\subsection{Qui-quadrado por simulação}\label{subsec:mc}
+
+Os testes de heterogeneidade entre grupos usam qui-quadrado com valor-$p$ obtido
+por simulação de Monte Carlo, o que dispensa o pressuposto de frequência esperada
+mínima, violado sistematicamente quando há células com poucos acórdãos, como
+ocorre na estratificação por relator ou por classe processual.
+
+\section{Métricas e critérios de
+avaliação}\label{metricas-e-criterios-de-avaliacao}
+
+Como o trabalho não prediz desfechos, não há métricas de classificação a
+reportar, não há acurácia, revocação nem $F_1$. As métricas aqui consolidadas
+avaliam três coisas distintas: a integridade do corpus, a
+qualidade da extração e a força da evidência.
+
+\textbf{Integridade do corpus.} Três medidas, todas reportadas por documento e
+agregadas no relatório de coleta:
+
+\begin{description}
+\item[Cadeia de redução.] O número de documentos em cada degrau, do total
+coletado ao corpus analisado, com o motivo de cada descarte gravado
+individualmente. Nenhum descarte é silencioso.
+\item[Concordância desfecho $\times$ ementa.] A proporção de acórdãos em que o
+desfecho lido no dispositivo coincide com o resultado que a ementa declara. É a
+métrica mais importante do trabalho, porque é o único controle externo da
+variável dependente: ela acusou as duas contaminações descritas no
+Capítulo~\ref{cap:resultados} antes de qualquer teste ser computado.
+\item[Estado de segmentação.] A classificação de cada documento em completo,
+sem dispositivo ou resumido, que delimita o que cada análise pode afirmar,
+afirmações sobre fundamentação só valem para os acórdãos com voto.
+\end{description}
+
+\textbf{Qualidade da extração argumentativa.} Duas medidas:
+
+\begin{description}
+\item[Cobertura dos elementos.] A proporção dos seis elementos de Toulmin
+efetivamente localizados em cada acórdão. Elemento ausente é registrado como
+ausente, e não preenchido por inferência.
+\item[Ancoragem (\emph{grounding}).] A fração dos $n$-gramas de cada trecho
+extraído que existe no texto-fonte. Abaixo do limiar, o campo é descartado e o
+motivo fica gravado, de modo que a taxa de descarte é ela própria um dado
+auditável, e não um número escondido.
+\end{description}
+
+\textbf{Força da evidência.} Aqui a exigência é de forma, não só de valor:
+
+\begin{description}
+\item[Intervalo antes de estimativa pontual.] Toda proporção é reportada com
+intervalo de Wilson. Uma taxa sem intervalo, em corpus estratificado, não é
+resultado.
+\item[Tamanho de efeito ao lado do valor-$p$.] Testes de associação vêm
+acompanhados de $V$ de Cramér ou razão de chances com intervalo. Significância
+sem magnitude não informa se o efeito importa.
+\item[Valor-$q$ ao lado do valor-$p$.] Nenhum valor-$p$ é interpretado
+isoladamente, pela razão exposta na Seção~\ref{subsec:bh}.
+\item[Faixa do qualificador.] Para a etapa de redação, a métrica de saída é a
+faixa modal admitida, derivada do limite inferior do intervalo, e a lista de
+expressões vedadas que dela decorre.
+\end{description}
+
+\textbf{Critério de reprodutibilidade.} O módulo compartilhado traz autoteste
+executável (\texttt{python jurimetria.py -\/-teste}), com um caso de regressão
+nomeado para cada defeito já corrigido. O critério é binário: o autoteste passa
+ou o resultado não é publicável. Sua função não é provar que o código está
+correto, mas impedir que a correção de um erro reintroduza silenciosamente
+outro, risco que se materializou nesta pesquisa.
+
+\section{Considerações Éticas e
+Limitações}\label{sec:etica}\label{considerauxe7uxf5es-uxe9ticas-e-limitauxe7uxf5es}
+
+A condução desta pesquisa observa princípios éticos fundamentais no
+tratamento de dados judiciais e na aplicação de inteligência artificial
+ao domínio jurídico.
+
+\textbf{Conformidade com a LGPD.} Embora as decisões judiciais sejam
+documentos públicos, o tratamento massivo e automatizado dos dados pessoais
+nelas contidos enquadra-se nas disposições da Lei Geral de Proteção de Dados
+(BRASIL, 2018), o que exige medidas de proteção. Convém precisar o que foi
+aplicado a cada conjunto, porque o tratamento não é uniforme.
+
+No corpus de acórdãos, os identificadores fiscais são redigidos por regra
+determinística, com validação por dígito verificador: 18 CPF e 73 CNPJ foram
+substituídos, sem resíduo. Os nomes de magistrados são preservados, e essa é
+uma decisão deliberada: o relator e o órgão julgador são variáveis de análise
+do Capítulo~\ref{cap:resultados}, e constam da publicação oficial do acórdão.
+Nomes de partes não são removidos do corpus, de modo que ele permanece
+equivalente ao documento público de onde veio, acrescido da supressão dos
+identificadores fiscais.
+
+O regime pleno de pseudonimização descrito na Seção~\ref{sec:anonimizacao},
+com rótulos estáveis e falha bloqueante, aplica-se aos documentos do caso
+concreto submetidos à etapa 4, que não são públicos. No contexto societário
+essa distinção importa, pois a identificação de sócios e empresas em litígio
+pode acarretar consequências comerciais e reputacionais significativas.
+
+\textbf{Vieses nos dados.} Reconhece-se que os modelos de
+linguagem, tanto pré-treinados quanto ajustados, podem replicar e
+amplificar vieses presentes nos dados de treinamento (BENDER \emph{et al.},
+2021). No contexto desta pesquisa, isso inclui: vieses geográficos (as
+decisões refletem a jurisprudência específica do TJCE, que pode divergir
+de outros tribunais estaduais ou do STJ); vieses temporais (a
+indexação do sistema de consulta favorece os anos recentes, de modo que a
+composição do corpus não é homogênea ao longo da série); vieses de seleção (os termos de busca escolhidos podem não
+capturar todos os litígios societários relevantes, especialmente aqueles
+que utilizam terminologia diversa); e vieses socioeconômicos (o perfil
+das sociedades envolvidas em litígios perante o TJCE pode não ser
+representativo do universo das sociedades empresárias brasileiras).
+Essas limitações são explicitadas na discussão dos resultados.
+
+\textbf{Alucinações de LLMs.} A fabricação de jurisprudência por modelos de
+linguagem é fenômeno medido e não anecdótico: Dahl \emph{et al.} (2024)
+encontram taxas elevadas de alucinação jurídica mesmo em modelos de fronteira.
+Um risco inerente ao uso de modelos
+generativos é a produção de conteúdo factualmente incorreto, fenômeno
+amplamente documentado na literatura e conhecido como
+\emph{hallucination} (JI et al., 2023). No contexto do Direito
+Societário, esse risco é particularmente grave, pois pode
+materializar-se na citação de artigos inexistentes do Código Civil ou da
+Lei das Sociedades por Ações, referência a precedentes fabricados do STJ
+ou articulação de teses juridicamente insustentáveis sobre dissolução de
+sociedades e exclusão de sócios. Para mitigar esse risco, implementam-se
+verificações cruzadas das referências legais geradas pelos modelos,
+confrontando-as com bases de dados legislativas e jurisprudenciais.
+
+\textbf{IA como ferramenta de apoio.} Enfatiza-se que os modelos e
+ferramentas desenvolvidos nesta pesquisa são concebidos como
+instrumentos de apoio à atividade jurídica, jamais como
+substitutos do julgamento humano. A decisão judicial em matéria
+societária envolve dimensões de valoração ética, como a ponderação
+entre a preservação da empresa e a proteção dos direitos do sócio
+minoritário, sensibilidade social e responsabilidade institucional
+que transcendem a capacidade de modelos computacionais. Os resultados
+desta pesquisa devem ser interpretados como contribuições ao
+instrumental analítico disponível para profissionais do Direito e
+pesquisadores, não como propostas de automação do processo decisório.
+
+\textbf{Limitações do escopo.} Por fim, reconhecem-se as seguintes
+limitações inerentes ao recorte metodológico adotado:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tribunal único:} os resultados referem-se exclusivamente ao
+  TJCE, e sua generalização para outros tribunais estaduais ou para o
+  STJ requer validação específica;
+\item
+  \textbf{Área do Direito específica:} o foco no Direito Societário
+  implica que os padrões identificados podem não se aplicar a outras
+  áreas jurídicas com dinâmicas argumentativas distintas (Direito do
+  Consumidor, Direito Penal, Direito Tributário etc.);
+\item
+  \textbf{Período delimitado:} o recorte 2015--2026 oferece série longa o
+  bastante para comparar períodos, mas os primeiros anos têm poucos acórdãos
+  indexados, de modo que a inclinação da série reflete em parte a cobertura do
+  sistema de consulta, não apenas a litigiosidade;
+\item
+  \textbf{Estratos pequenos:} embora o corpus total dê potência confortável, os
+  tópicos menores e algumas classes processuais permanecem com intervalos
+  largos, e as afirmações que os envolvem são correspondentemente frágeis;
+\item
+  \textbf{Ausência do STJ:} a coleta no sistema de pesquisa do tribunal superior
+  não se completou, o que impede o cotejo entre o balanço de determinação do
+  art.~606 do CPC e o fluxo de caixa descontado admitido pela jurisprudência
+  superior;
+\item
+  \textbf{Natureza associativa:} todas as medidas reportadas são associativas.
+  O desfecho real depende de fatos, provas e circunstâncias que o acórdão não
+  expõe integralmente, e nenhuma afirmação causal é feita.
+\end{itemize}
+
+Essas limitações não invalidam os resultados da pesquisa, mas delimitam
+o espaço de generalização das conclusões e apontam direções para
+investigações futuras que ampliem o escopo geográfico, temático e
+temporal da análise.
+

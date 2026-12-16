@@ -1,0 +1,591 @@
+\chapter{Direito, Dados e Argumentação}\label{cap:direito-dados-argumentacao}
+
+Este capítulo estabelece os três pilares que sustentam a leitura empírica
+da decisão judicial adotada no trabalho. Inicia-se pela estrutura do
+Poder Judiciário brasileiro e pelas fontes de dados que ele gera, segue
+pela jurimetria enquanto disciplina que aplica métodos quantitativos ao
+Direito e encerra na teoria da argumentação jurídica, que fornece o
+vocabulário para descrever o que uma decisão afirma e com que força o
+afirma. O tratamento computacional desse material é objeto do
+Capítulo~\ref{cap:pln-llm}, e o regime jurídico dos institutos societários,
+do Capítulo~\ref{cap:societario}.
+
+\section{O Poder Judiciário Brasileiro e Seus
+Dados}\label{o-poder-judiciuxe1rio-brasileiro-e-seus-dados}
+
+\subsection{Estrutura e fluxo de
+dados}\label{estrutura-organizacional}
+
+O Poder Judiciário brasileiro está organizado pelo artigo 92 da
+Constituição Federal (BRASIL, 1988) em Justiça Comum, dividida em
+Estadual, com 27 Tribunais de Justiça que respondem pela maioria dos
+litígios cíveis e criminais, e Federal, com cinco Tribunais Regionais
+Federais; em Justiças Especializadas, do Trabalho, Eleitoral e Militar
+(SADEK, 2004); e nos tribunais superiores, com o STJ uniformizando a
+interpretação da legislação federal e o STF exercendo a guarda da
+Constituição. O Conselho Nacional de Justiça (CNJ), sem função
+jurisdicional, responde pela governança administrativa e, para os fins
+desta pesquisa, pela coleta e publicação dos dados de desempenho do
+sistema (CNJ, 2025). Este trabalho situa-se no segundo grau da Justiça
+Estadual, em que desembargadores julgam em grau recursal organizados em
+câmaras, e é essa organização que define as unidades de análise
+empregadas adiante.
+
+Cada processo gera, do protocolo ao trânsito em julgado, uma cadeia de
+registros. A digitalização promovida pela Lei 11.419/2006 e consolidada
+em sistemas como PJe, e-SAJ, PROJUDI e e-Proc converteu essa cadeia em
+dados nativamente digitais (CNJ, 2025). Do ponto de vista analítico, o
+que resulta divide-se em dados estruturados, como número, classe,
+assunto segundo as Tabelas Processuais Unificadas, data e resultado
+codificado; dados semiestruturados, como ementas e dispositivos; e dados
+não estruturados, o inteiro teor das peças e votos, redigido em
+linguagem natural com estrutura retórica própria. A distinção não é
+formal: ela separa o que a jurimetria já explora do que permanece
+inexplorado. Os dados estruturados sustentam há décadas análises
+descritivas e inferenciais, ao passo que o conteúdo argumentativo das
+decisões segue em grande parte fora do alcance de métodos quantitativos
+(NUNES, 2016). É desse último estrato que este trabalho se ocupa.
+
+\subsection{Fontes de dados: portais, DataJud e
+APIs}\label{fontes-de-dados-portais-datajud-e-apis}
+
+O acesso a dados judiciais ocorre por vias desiguais. Os portais dos
+tribunais oferecem consulta processual e pesquisa de jurisprudência, mas
+a heterogeneidade de sistemas e formatos entre os 91 tribunais sempre
+obstruiu a pesquisa em larga escala. A Resolução CNJ n.~331/2020
+instituiu o DataJud, Base Nacional de Dados do Poder Judiciário, que
+centraliza os dados estruturados de todos os tribunais padronizados
+segundo as Tabelas Processuais Unificadas e permitiu, pela primeira vez,
+comparação consistente entre segmentos da justiça (CNJ, 2020). O DataJud
+disponibiliza APIs REST para consulta programática de metadados.
+
+A limitação decisiva, para os fins deste trabalho, está no que o DataJud
+não cobre: ele entrega metadados, não inteiro teor. Obter o texto das
+decisões continua a exigir coleta nos portais de consulta pública,
+observadas as condições de uso e os limites da Lei Geral de Proteção de
+Dados (Lei 13.709/2018). É essa restrição que determina o desenho de
+coleta descrito no Capítulo~\ref{metodologia} e, com ele, a necessidade
+da auditoria de corpus que o trabalho reporta.
+
+\subsection{O Tribunal de Justiça do Estado do Ceará
+(TJCE)}\label{o-tribunal-de-justiuxe7a-do-estado-do-cearuxe1-tjce}
+
+O presente trabalho concentra-se em decisões do Tribunal de
+Justiça do Estado do Ceará (TJCE), que serve como estudo de caso
+representativo de um tribunal de justiça estadual de porte médio-grande.
+O TJCE atende a uma população de 8,8 milhões de habitantes, distribuída
+em 184 municípios (IBGE, 2023), com varas e juizados em primeira instância e
+câmaras cíveis e criminais em segunda instância.
+
+O recorte temático deste trabalho incide especificamente sobre
+\textbf{litígios de direito societário}, notadamente ações de dissolução
+parcial e total de sociedades e de exclusão de sócio. Tais demandas,
+embora quantitativamente menores que os litígios consumeristas ou de
+responsabilidade civil, possuem elevada complexidade argumentativa e
+impacto econômico significativo, envolvendo a aferição de conceitos
+jurídicos indeterminados como \emph{affectio societatis}, justa causa e
+apuração de haveres. No TJCE, esses processos tramitam predominantemente
+nas varas cíveis e empresariais em primeira instância e nas câmaras de
+direito privado em segunda instância.
+
+A escolha do TJCE justifica-se por múltiplos fatores: a disponibilidade
+de decisões em formato digital acessível via portal de jurisprudência; a
+representatividade regional, permitindo captar particularidades do
+sistema judiciário nordestino; e a viabilidade de coleta de dados em
+volume suficiente para análises estatísticas robustas. Além disso, o TJCE
+tem investido em iniciativas de modernização e transparência digital, o
+que facilita o acesso a dados processuais.
+
+\subsection{O panorama quantitativo: Justiça em Números
+2025}\label{o-panorama-quantitativo-justiuxe7a-em-nuxfameros-2025}
+
+O relatório Justiça em Números, publicado anualmente pelo CNJ,
+oferece o retrato estatístico mais abrangente do sistema judicial
+brasileiro. A edição de 2025, com dados referentes ao ano-base 2024,
+revela números que dimensionam o desafio informacional enfrentado por
+pesquisadores e gestores.
+
+Segundo o relatório, o Poder Judiciário brasileiro encerrou o ano de
+2024 com 80,6 milhões de processos pendentes, 5,3\% menos que em 2023,
+a maior redução de acervo da série histórica. No mesmo período foram
+baixados 44,8 milhões de processos, contra 39,4 milhões de casos novos,
+ambos os maiores valores já registrados. A taxa de congestionamento
+bruta caiu de 70,5\% para 64,3\%, o menor patamar em dezesseis anos.
+O quadro é, portanto, de produtividade recorde convivendo com um
+estoque que ainda supera oitenta milhões de processos, o que mantém
+elevados os tempos médios de tramitação (CNJ, 2025).
+
+A taxa de digitalização atingiu patamares expressivos: 99,4\% dos
+novos casos de 2024 foram ajuizados por meio eletrônico. Essa transformação digital ampliou substancialmente o volume de dados textuais nativos digitais, decisões, despachos, sentenças e acórdãos que
+existem primariamente como documentos eletrônicos, não mais como papel
+digitalizado por escaneamento.
+
+O relatório também evidencia a concentração temática dos litígios:
+direito civil (contratos, responsabilidade civil, direito do consumidor)
+e direito fiscal respondem por parcela majoritária do acervo. Dentro do
+universo cível, os litígios de natureza empresarial e societária, incluindo dissolução de sociedades, exclusão de sócios, apuração de
+haveres e disputas entre quotistas, representam parcela relevante e
+crescente, refletindo a dinâmica econômica e a ampliação do acesso à
+justiça por parte de pequenas e médias empresas. Embora
+quantitativamente inferiores aos litígios consumeristas, as ações
+societárias destacam-se pela complexidade argumentativa e pelo valor
+econômico envolvido, o que as torna objeto privilegiado para estudos
+jurimétricos que busquem ir além da análise de metadados e alcançar o conteúdo argumentativo das decisões.
+
+\subsection{O desafio dos dados textuais não
+estruturados}\label{o-desafio-dos-dados-textuais-nuxe3o-estruturados}
+
+O volume de texto produzido pelo Judiciário brasileiro é da ordem de centenas
+de milhões de páginas por ano, considerando-se todas as peças e movimentações
+de seus 80,6 milhões de processos pendentes (CNJ, 2025). Esse material textual
+contém a fundamentação das decisões, os argumentos, os precedentes
+invocados, as interpretações legais e os raciocínios aplicados, que
+constituem a substância intelectual do fenômeno jurídico.
+
+Tradicionalmente, a análise desse conteúdo ficou restrita a métodos
+qualitativos: leitura individual, fichamento manual, categorização
+artesanal. Tais métodos, embora profundos, são inerentemente limitados
+em escala. Um pesquisador pode ler e analisar cuidadosamente dezenas ou
+centenas de decisões, mas jamais milhares ou centenas de milhares. Essa
+limitação de escala compromete a generalização das conclusões e impede a
+detecção de padrões sutis que só se manifestam em grandes amostras.
+
+É nesse contexto que as técnicas de processamento de linguagem natural,
+em especial os grandes modelos de linguagem, oferecem a possibilidade de realizar análise de conteúdo textual em escala ampliada, combinando a profundidade da análise
+qualitativa com a amplitude da análise quantitativa.
+
+
+\section{Jurimetria}\label{jurimetria-a-anuxe1lise-quantitativa-do-direito}
+
+\subsection{Origem histórica e
+definição}\label{origem-histuxf3rica-e-definiuxe7uxe3o}
+
+O termo \emph{jurimetrics} foi cunhado pelo jurista e cientista
+norte-americano Lee Loevinger em seu artigo seminal publicado
+no \emph{Minnesota Law Review} em 1949, intitulado ``Jurimetrics: The
+Next Step Forward''. Loevinger propôs que o direito deveria se
+beneficiar dos métodos quantitativos e científicos que vinham
+transformando outras áreas do conhecimento, argumentando que ``the next
+step forward in the long path of man's progress must be from jurisprudence
+(which is mere speculation about law) to jurimetrics --- which is the
+scientific investigation of legal problems'' (LOEVINGER, 1949, p.~483).
+
+A jurimetria pode ser definida como a aplicação de métodos
+estatísticos e quantitativos ao estudo do fenômeno jurídico. Trata-se
+de uma abordagem interdisciplinar que se situa na interseção entre o
+Direito, a Estatística e a Ciência da Computação, buscando compreender o
+funcionamento do sistema de justiça a partir de evidências empíricas, em
+contraste com a tradição predominantemente hermenêutica e dogmática do
+pensamento jurídico (NUNES, 2016).
+
+Diferentemente da mera coleta de estatísticas descritivas sobre o
+Judiciário, o que se poderia chamar de ``estatística forense'', a
+jurimetria ambiciona realizar inferências causais, construir modelos
+preditivos e testar hipóteses sobre o comportamento de agentes
+jurídicos. Nesse sentido, ela compartilha o espírito da econometria em
+relação à economia e da bioestatística em relação às ciências da saúde:
+não se trata apenas de descrever, mas de compreender mecanismos e prever
+resultados.
+
+\subsection{Evolução no Brasil}\label{evoluuxe7uxe3o-no-brasil}
+
+No Brasil, a jurimetria ganhou impulso significativo a partir dos anos
+2010, impulsionada pela convergência de três fatores: a digitalização do
+Judiciário, que tornou os dados processuais acessíveis em larga escala;
+o amadurecimento de ferramentas estatísticas e computacionais de código
+aberto; e o surgimento de uma comunidade acadêmica e profissional
+dedicada ao tema.
+
+Um marco institucional foi a fundação, em 2011, da Associação
+Brasileira de Jurimetria (ABJ), liderada por Marcelo Guedes
+Nunes e colaboradores. A ABJ consolidou-se como principal polo de
+pesquisa e difusão da jurimetria no Brasil, desenvolvendo estudos
+empíricos sobre temas diversos, desde a duração de processos até a
+análise de padrões decisórios em tribunais específicos, e publicando
+relatórios técnicos de grande impacto na formulação de políticas
+judiciárias (NUNES, 2016; ABJ, 2023).
+
+O livro \emph{Jurimetria: Como a Estatística Pode Reinventar o Direito},
+de Marcelo Guedes Nunes (2016), representou um ponto de inflexão ao
+apresentar a disciplina de forma acessível a juristas e ao público em
+geral, argumentando que a tomada de decisão no mundo jurídico deveria
+ser informada por dados, não apenas por doutrina e jurisprudência
+selecionada ad hoc. Nunes sustenta que o Direito padece de um problema
+crônico de empirismo insuficiente: legisladores aprovam leis
+sem mensurar seus efeitos, advogados elaboram estratégias sem dados
+sobre probabilidades de sucesso e juízes decidem sem acesso a
+informações agregadas sobre o comportamento de seus pares.
+
+De especial relevância para o presente trabalho é a obra
+\emph{Jurimetria Aplicada ao Direito Societário}, na qual Nunes (2012)
+realizou o primeiro estudo jurimétrico dedicado especificamente à
+dissolução de sociedades no Brasil. Nesse trabalho pioneiro, o autor
+analisou quantitativamente decisões judiciais sobre dissolução parcial e
+exclusão de sócios em tribunais estaduais, identificando padrões
+estatísticos relativos à duração processual, aos fundamentos invocados e
+aos resultados obtidos. A pesquisa demonstrou que a jurimetria poderia
+ser aplicada com proveito a um nicho temático específico do direito
+empresarial, revelando regularidades que permaneciam ocultas à análise
+doutrinária tradicional. Essa contribuição estabelece um precedente
+metodológico direto para o presente estudo, que busca avançar a análise
+jurimétrica do direito societário por meio da incorporação de técnicas
+de processamento de linguagem natural e grandes modelos de linguagem.
+
+Outros grupos de pesquisa consolidaram contribuições relevantes. Na
+Universidade de São Paulo (USP), o Núcleo de Estudos Empíricos em
+Direito (NEED) e o grupo de pesquisa em Direito e Tecnologia
+desenvolveram estudos sobre padrões decisórios. Na Fundação Getulio
+Vargas (FGV Direito Rio), o projeto Supremo em Números sistematizou a
+análise quantitativa do acervo do STF em uma série de relatórios
+(FALCÃO \emph{et al.}, 2013). O laboratório de pesquisa em Machine
+Learning e Direito da Universidade Federal de Minas Gerais (UFMG), bem
+como grupos na PUC-Rio e na UFPE, também produziram contribuições
+significativas.
+
+No cenário cearense, a Universidade Federal do Ceará (UFC) tem ampliado
+progressivamente sua atuação nessa fronteira interdisciplinar, com
+trabalhos no Departamento de Estatística e Matemática Aplicada e no
+curso de Direito que buscam articular métodos quantitativos e análise
+jurídica.
+
+\subsection{Aplicações da
+jurimetria}\label{aplicauxe7uxf5es-da-jurimetria}
+
+As aplicações da jurimetria são vastas e crescentes. Dentre as
+principais, destacam-se:
+
+\textbf{Análise de tendências em tribunais.} A jurimetria permite
+identificar como a jurisprudência evolui ao longo do tempo sobre
+determinados temas. Por exemplo, é possível rastrear como os valores de
+indenizações por dano moral em relações de consumo variam entre
+diferentes câmaras de um tribunal, ou como a taxa de condenação em
+crimes de tráfico de drogas se alterou após mudanças legislativas. Essas
+análises longitudinais, impossíveis sem dados sistematizados, revelam
+dinâmicas ocultas no funcionamento do sistema de justiça.
+
+\textbf{Predição de resultados judiciais.} Uma das aplicações mais
+ambiciosas, e controversas, da jurimetria é a construção de
+modelos preditivos que estimam a probabilidade de determinado resultado
+processual com base nas características do caso. Estudos como os de
+Katz, Bommarito e Blackman (2017), que alcançaram acurácia de 70,2\% na
+predição de decisões da Suprema Corte dos Estados Unidos usando métodos
+de \emph{random forest}, demonstraram a viabilidade técnica dessa
+abordagem, ainda que levantem questões éticas e epistemológicas
+profundas.
+
+\textbf{Detecção de vieses sistêmicos.} A análise estatística de grandes
+volumes de decisões pode revelar disparidades de tratamento que não
+seriam visíveis em análises pontuais. Diferenças nos resultados
+processuais associadas a gênero, raça, classe social ou localização
+geográfica podem ser quantificadas e testadas estatisticamente,
+fornecendo evidências para políticas de equidade no sistema de justiça.
+
+\textbf{Otimização de recursos e gestão judiciária.} Do ponto de vista
+administrativo, a jurimetria auxilia na alocação de magistrados e
+servidores, na previsão de demanda, na identificação de gargalos
+processuais e na avaliação de políticas de gestão judiciária. O próprio
+relatório Justiça em Números do CNJ é, em essência, um exercício
+jurimétrico em escala nacional.
+
+\subsection{O risco do método: o caso
+COMPAS}\label{o-caso-compas-viuxe9s-algoruxedtmico-na-justiuxe7a-criminal}
+
+O caso mais emblemático dos riscos de aplicar métodos quantitativos ao
+Judiciário é o do COMPAS (\emph{Correctional Offender Management
+Profiling for Alternative Sanctions}), software proprietário de
+avaliação de risco usado em jurisdições norte-americanas para orientar
+decisões sobre liberdade condicional e sentença. Em 2016, investigação
+da ProPublica mostrou que a taxa de falsos positivos, isto é, de pessoas
+classificadas como de alto risco que não reincidiram, era de 44,9\% para
+réus negros contra 23,5\% para réus brancos (ANGWIN et al., 2016).
+
+Três lições do episódio orientam este trabalho. A primeira é a opacidade:
+o modelo é proprietário e não admite auditoria independente, o problema
+da \emph{black box}. A segunda é que não existe uma única noção de
+equidade algorítmica: Chouldechova (2017) demonstrou ser impossível
+satisfazer simultaneamente as definições usuais quando as taxas base
+diferem entre grupos, de modo que escolher um critério é escolher contra
+outro. A terceira é de devido processo, pois delegar avaliação a
+algoritmo afeta o direito do réu de compreender o que decide seu
+destino.
+
+A resposta metodológica adotada aqui decorre dessas lições e não é
+retórica: a variável dependente é produzida por regra explícita e
+auditável sobre o dispositivo, e não por modelo opaco; todos os critérios
+de classificação são publicados; e nenhuma inferência causal ou
+prognóstica é extraída das associações estimadas. O que o COMPAS
+demonstra é que a aplicação de método quantitativo ao Direito não é
+neutra, e a consequência prática é que a auditabilidade precisa ser
+projetada desde o início, não acrescentada ao fim.
+
+\subsection{Limitações da jurimetria tradicional e a lacuna
+argumentativa}\label{limitauxe7uxf5es-da-jurimetria-tradicional-e-a-lacuna-argumentativa}
+
+Apesar dos avanços significativos, a jurimetria tradicional apresenta
+uma limitação fundamental que motiva diretamente o presente trabalho:
+ela concentra-se predominantemente em metadados processuais, duração, resultado, classe, assunto, partes, mas raramente alcança o conteúdo argumentativo das decisões, isto é, os argumentos, os
+raciocínios jurídicos e as fundamentações que constituem a essência da
+atividade jurisdicional (ZABALA; SILVEIRA, 2014). O problema é conhecido na
+literatura de pesquisa empírica em direito: Epstein e King (2002) já apontavam
+que o rigor inferencial costuma ser o elo fraco dos estudos jurídicos
+quantitativos, e a produção brasileira sobre o tema (MACHADO, 2017) registra a
+mesma tensão entre acesso a dados e capacidade de interpretá-los. Reis e Gomes
+Neto (2025) acrescentam a advertência de que amostras de jurisprudência
+raramente representam o universo que se pretende descrever, razão pela qual
+este trabalho documenta a cadeia de redução do corpus degrau a degrau.
+
+Essa limitação não é acidental, mas estrutural. Os métodos estatísticos
+clássicos operam confortavelmente com variáveis numéricas e categóricas,
+mas enfrentam dificuldades com texto livre. Mesmo técnicas tradicionais
+de mineração de textos, como a análise de frequência de palavras ou a
+modelagem de tópicos por LDA (\emph{Latent Dirichlet Allocation}), capturam apenas aspectos superficiais do conteúdo textual, sendo
+incapazes de apreender a estrutura argumentativa, a lógica inferencial e
+as nuances retóricas das decisões judiciais (SURDEN, 2014).
+
+Essa lacuna tem consequências epistemológicas importantes. Ao limitar-se
+a metadados, a jurimetria pode dizer \emph{quantos} processos de
+determinado tipo resultaram em condenação, mas não \emph{por quê}. Pode
+estimar a duração média de um processo, mas não identificar os padrões
+argumentativos que tornam certas teses mais persuasivas que outras. Pode
+detectar que magistrados divergem sistematicamente em seus resultados,
+mas não discernir se essa divergência reflete diferenças interpretativas
+legítimas ou inconsistências injustificáveis.
+
+É nessa lacuna que se insere a combinação entre jurimetria e
+processamento de linguagem natural. A capacidade dos modelos de
+linguagem de processar e categorizar texto jurídico em escala permite
+estender a análise quantitativa para além de contagens e metadados,
+alcançando o conteúdo argumentativo das decisões.
+
+
+\section{Teoria da Argumentação e a Retórica
+Jurídica}\label{teoria-da-argumentauxe7uxe3o-e-a-retuxf3rica-juruxeddica}
+
+A análise da argumentação jurídica dispõe de mais de um arcabouço, e a
+escolha entre eles não é indiferente ao que se pretende medir. Este
+trabalho adota o modelo de Toulmin, exposto a seguir, e o faz por uma
+razão operacional: entre os modelos disponíveis, é o que decompõe o
+argumento em posições preenchíveis por trechos do próprio documento, o
+que o torna extraível de texto sem exigir juízo sobre a correção da
+decisão. As duas alternativas mais influentes, a Nova Retórica de
+Perelman e a teoria de Alexy, são discutidas adiante justamente para
+delimitar, por contraste, o que essa escolha ganha e o que ela deixa de
+fora. O uso de tipologias de argumento como esquema de anotação em texto
+jurídico tem precedente consolidado na literatura de \emph{argumentation
+mining} (MOCHALES; MOENS, 2011; WALTON; REED; MACAGNO, 2008).
+
+\subsection{O modelo de Toulmin}\label{o-modelo-de-toulmin}
+
+Em 1958, o filósofo britânico Stephen Toulmin publicou
+\emph{The Uses of Argument}, obra que reorientou a teoria da
+argumentação ao propor um modelo estrutural de argumento que transcende
+o silogismo formal da lógica clássica. O modelo de Toulmin decompõe um
+argumento em seis elementos (TOULMIN, 2003):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Claim} (alegação ou tese): a conclusão que se pretende
+  sustentar. No contexto jurídico, pode ser a tese de que o réu é
+  culpado, de que o contrato é nulo ou de que o dano moral deve ser
+  indenizado.
+\item
+  \textbf{Data} (dados ou evidências): os fatos apresentados como
+  suporte à alegação. No processo judicial, correspondem às provas
+  documentais, testemunhais, periciais e indiciárias.
+\item
+  \textbf{Warrant} (garantia): a regra geral que conecta os dados à
+  alegação. No Direito, as garantias são tipicamente normas jurídicas
+  (leis, princípios constitucionais, precedentes vinculantes) que
+  justificam a passagem dos fatos à conclusão.
+\item
+  \textbf{Backing} (fundamento): o suporte adicional que confere
+  credibilidade à garantia. Na argumentação jurídica, o backing pode ser
+  a doutrina que interpreta a norma, a jurisprudência consolidada que
+  confirma sua aplicação ou os princípios gerais do direito que a
+  sustentam.
+\item
+  \textbf{Qualifier} (qualificador): indicadores do grau de certeza da
+  alegação, termos como ``provavelmente'', ``possivelmente'',
+  ``certamente'', ``salvo prova em contrário''. No Direito, os
+  qualificadores refletem os diferentes padrões probatórios
+  (\emph{standards of proof}): ``preponderância de provas'' no cível
+  versus ``além da dúvida razoável'' no criminal.
+\item
+  \textbf{Rebuttal} (refutação): as condições excepcionais que poderiam
+  invalidar o argumento. No Direito, correspondem às excludentes de
+  ilicitude, às exceções legais e aos contra-argumentos da parte
+  adversa.
+\end{enumerate}
+
+A Figura~\ref{fig:esquema-toulmin} representa o encadeamento entre os seis
+elementos.
+
+\begin{figure}[htb]
+\centering
+\caption{O modelo de argumentação de Toulmin}
+\label{fig:esquema-toulmin}
+\includegraphics[width=0.90\textwidth]{figuras/esquema_toulmin.png}
+
+\small Fonte: elaborada pelo autor (2026), a partir de Toulmin (2003).
+\end{figure}
+
+O modelo de Toulmin é particularmente adequado para a análise de textos
+jurídicos porque captura a estrutura argumentativa de forma mais fiel do
+que o silogismo clássico. Decisões judiciais raramente se apresentam
+como silogismos puros; antes, são construções argumentativas complexas
+que articulam fatos, normas, doutrina, precedentes e ressalvas em uma
+trama textual sofisticada. A decomposição de Toulmin oferece um esquema
+de anotação já empregado na literatura para estruturar \emph{corpora} de
+argumentação jurídica (MOCHALES; MOENS, 2011; POUDYAL et al., 2020), e é
+nessa função que este trabalho o utiliza.
+
+\subsection{Perelman e Alexy: auditório e regras do
+discurso}\label{a-nova-retuxf3rica-de-perelman-e-olbrechts-tyteca}
+
+Duas contribuições posteriores delimitam, por contraste, o que o modelo
+de Toulmin oferece e o que ele deixa de fora.
+
+A \emph{Nova Retórica} de Perelman e Olbrechts-Tyteca (1958), publicada
+no mesmo ano da primeira edição da obra de Toulmin, desloca o eixo da estrutura para o
+destinatário: argumentar é sempre argumentar para alguém, e a eficácia
+de um argumento depende de sua adequação ao auditório, tendo por
+parâmetro normativo o \emph{auditório universal}, isto é, um auditório
+racional idealizado. A obra cataloga famílias de técnicas, dos
+argumentos quase-lógicos aos que se apoiam na estrutura do real e às
+técnicas de dissociação, entre elas a distinção entre letra e espírito
+da lei. A pertinência ao caso brasileiro é direta, porque a decisão
+judicial aqui não se limita a aplicar silogismo: ela constrói um caso
+persuasivo que articula normas, fatos, valores e consequências. Estudos
+de \emph{argumentation mining} em decisões de cortes já demonstraram a
+viabilidade de identificar tais técnicas automaticamente (POUDYAL et
+al., 2020).
+
+Alexy (2001), partindo da teoria do discurso prático de Habermas,
+sustenta que a argumentação jurídica é caso especial do discurso prático
+geral, sujeito a regras próprias, entre elas a universalidade das razões
+apresentadas, a coerência entre as afirmações, a exigência de que toda
+asserção possa ser justificada quando questionada e o tratamento igual de
+casos iguais. No plano especificamente jurídico, identifica formas
+recorrentes de argumento, da interpretação semântica à teleológica, cada
+uma correspondendo a um padrão que em princípio pode ser categorizado
+por método computacional, na linha do que Mochales e Moens (2011)
+fizeram com decisões da Corte Europeia de Direitos Humanos. O campo mais
+amplo dessas tentativas de formalização está mapeado em Feteris (2017) e
+sistematizado, quanto aos esquemas recorrentes, em Walton, Reed e
+Macagno (2008).
+
+A razão de este trabalho adotar Toulmin, e não Perelman ou Alexy, é
+operacional. Perelman descreve o efeito sobre o auditório, que não é
+observável no texto do acórdão; Alexy formula critérios normativos de
+racionalidade, que exigiriam julgar se a decisão é correta, e não
+descrever como ela se estrutura. Toulmin oferece seis posições
+preenchíveis por trechos do próprio documento, e é essa propriedade,
+tratada na seção seguinte, que torna o modelo extraível.
+
+\subsection{Estrutura argumentativa dos textos jurídicos
+brasileiros}\label{estrutura-argumentativa-dos-textos-juruxeddicos-brasileiros}
+
+Na prática forense brasileira, os textos jurídicos apresentam padrões
+argumentativos recorrentes que combinam elementos das tradições teóricas
+apresentadas acima. Uma decisão judicial típica de segundo grau
+(acórdão) no TJCE, por exemplo, apresenta a seguinte macroestrutura:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Ementa}: resumo dos pontos jurídicos decididos;
+\item
+  \textbf{Relatório}: exposição dos fatos processuais e dos argumentos
+  das partes;
+\item
+  \textbf{Fundamentação (voto)}: a parte argumentativa propriamente
+  dita, onde o desembargador articula normas, fatos, doutrina e
+  jurisprudência para chegar a uma conclusão;
+\item
+  \textbf{Dispositivo}: a decisão propriamente dita (dar provimento,
+  negar provimento, dar provimento parcial etc.).
+\end{enumerate}
+
+Na fundamentação, os argumentos mais frequentes incluem, de modo geral:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Silogismo jurídico}: aplicação de norma geral a fato concreto;
+\item
+  \textbf{Argumento de autoridade}: citação de doutrina ou
+  jurisprudência de tribunais superiores;
+\item
+  \textbf{Analogia}: aplicação de solução dada a caso semelhante;
+\item
+  \textbf{Argumento consequencialista}: avaliação dos efeitos práticos
+  de determinada interpretação;
+\item
+  \textbf{Argumento sistemático}: interpretação de norma à luz do
+  ordenamento jurídico como um todo;
+\item
+  \textbf{Argumento a fortiori}: se uma solução vale para um caso menos
+  evidente, vale com mais razão para o caso mais evidente;
+\item
+  \textbf{Distinção (distinguishing)}: diferenciação entre o caso em
+  análise e precedentes invocados pela parte adversa.
+\end{itemize}
+
+No domínio específico do direito societário, as decisões
+judiciais sobre dissolução de sociedades e exclusão de sócios apresentam
+um repertório argumentativo próprio, que reflete as peculiaridades desse
+ramo do direito privado. Dentre os argumentos mais recorrentes nessa
+seara, destacam-se:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Quebra da \emph{affectio societatis}}: argumento central em
+  ações de dissolução parcial, pelo qual se sustenta que a perda da
+  comunhão de vontades e do ânimo associativo entre os sócios torna
+  inviável a continuidade da sociedade. Trata-se de conceito jurídico
+  indeterminado, de origem doutrinária e jurisprudencial, cuja
+  verificação exige análise casuística e gera controvérsias
+  significativas na doutrina (COELHO, 2022; TOMAZETTE, 2023);
+\item
+  \textbf{Justa causa para exclusão de sócio}: fundamentado no art.
+  1.030 do Código Civil, esse argumento exige a demonstração de falta
+  grave no cumprimento das obrigações sociais ou de incapacidade
+  superveniente do sócio excluído. A definição do que constitui ``falta
+  grave'' é objeto de intensa construção jurisprudencial;
+\item
+  \textbf{Boa-fé objetiva}: princípio geral do direito privado (arts.
+  113, 187 e 422 do Código Civil) invocado tanto para fundamentar a
+  exclusão de sócio que age de forma desleal quanto para proteger o
+  sócio minoritário de exclusões arbitrárias;
+\item
+  \textbf{Abuso de direito e abuso de poder de controle}: argumento pelo
+  qual se impugna a conduta do sócio majoritário que utiliza sua posição
+  para prejudicar os interesses dos demais sócios ou da própria
+  sociedade, em violação ao art. 187 do Código Civil;
+\item
+  \textbf{Preservação da empresa}: princípio segundo o qual a empresa,
+  como atividade econômica organizada, deve ser preservada sempre que
+  possível, fundamentando a preferência pela dissolução parcial em
+  detrimento da dissolução total (art. 1.034 do Código Civil);
+\item
+  \textbf{Apuração de haveres e critérios de avaliação}: argumentos
+  técnico-contábeis sobre o método adequado para calcular o valor da
+  quota do sócio retirante ou excluído, envolvendo debates sobre a
+  adoção do balanço de determinação, a inclusão de ativos intangíveis e
+  a data-base da apuração.
+\end{itemize}
+
+Essa estrutura argumentativa específica do direito societário demanda
+categorias analíticas próprias que vão além das taxonomias genéricas de
+argumentação jurídica. A capacidade de um sistema computacional de
+identificar, classificar e quantificar esses padrões argumentativos em
+grandes volumes de decisões societárias abriria caminho para uma
+jurimetria substantiva, que analisa não apenas \emph{o que} os
+tribunais decidem em matéria societária, mas \emph{como} e \emph{por
+que} decidem, revelando, por exemplo, se a quebra da \emph{affectio
+societatis} é invocada como fundamento autônomo ou sempre acompanhada de
+outros argumentos, ou em que medida os tribunais acolhem critérios
+distintos de apuração de haveres.
